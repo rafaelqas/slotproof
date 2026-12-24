@@ -214,6 +214,62 @@ def question_for(key, options):
     return QUESTION[key]+'? Select the latest, never the superseded one.'
 
 
+def evidence(text, key, options):
+    """Extract role cues, keeping the full quote for conflicts and negation."""
+    notes = []
+    if key=='status':
+        patterns = [
+            (r'\b(?:no (?:class|workshop|session)|nenhuma (?:aula|oficina)|não há aula)\b', 'No booking'),
+            (r'\b(?:a confirmar|aguardando|talvez|pending|unconfirmed|sem confirmação)\b', 'Confirmation pending'),
+            (r'\b(?:still runs|is confirmed|nothing has changed|mantid[ao]|continua confirmad[ao])\b', 'Still on'),
+            (REVISION, 'Revision language'),
+        ]
+        for pattern,label in patterns:
+            match = re.search(pattern,text,re.I)
+            if match:
+                notes.append([label,match[0]])
+    if key=='bring':
+        for pattern,label in [(REQUEST,'Attendee instruction'),(SUPPLIED,'Organizer supplies')]:
+            match=re.search(pattern,text,re.I)
+            if match:
+                notes.append([label,match[0]])
+    if key in ('host','slot','room'):
+        for value in options:
+            if not value:
+                continue
+            pos=text.index(value)
+            left=text[:pos].rstrip()
+            right=text[pos+len(value):].lstrip()
+            label=None
+            if key=='host':
+                if re.search(r'\b(?:replaces?|instead of|no lugar de)$',left,re.I) or re.match(r'(?:was replaced|foi substitu[íi]d[ao])\b',right,re.I):
+                    label='Former teacher'
+                elif re.search(r'\b(?:replaced by|substitu[íi]d[ao] por)$',left,re.I) or re.match(r'(?:replaces?|takes over|substitui)\b',right,re.I):
+                    label='New teacher'
+                elif re.search(r'\b(?:contact|dúvidas com|sign up with|sent by)$',left,re.I):
+                    label='Contact only'
+                elif re.search(r'\b(?:com|with|by|por|instrutor|instructor)[: ]*$',left,re.I) or re.match(r'(?:teaches|ensina|leads|conduz|ministra)\b',right,re.I):
+                    label='Named instructor'
+            elif re.search(r'\b(?:from|instead of|não mais n[ao]|formerly in|no longer in|previously)$',left,re.I):
+                label='Earlier'
+            elif re.search(r'\b(?:para|para [ao]|to|agora n[ao]|new time|now at)$',left,re.I):
+                label='Updated'
+            elif re.match(r'para\b',right,re.I) and re.search(r'\bde$',left,re.I):
+                label='Earlier'
+            if label:
+                notes.append([label,value])
+    return notes
+
+
+def task(text, key, options):
+    question=question_for(key,options)
+    facts=evidence(text,key,options)
+    context=json.dumps(text,ensure_ascii=False)
+    if facts:
+        context+='\nRole clues: '+json.dumps(facts,ensure_ascii=False)
+    return question,context+'\n'+question+' Options: '+json.dumps(options,ensure_ascii=False)
+
+
 def answer_schema(options):
     return {"type":"object","properties":{"answer":{"type":"string","enum":options}},
             "required":["answer"],"additionalProperties":False}
@@ -224,8 +280,7 @@ def collect(notices):
     extra = []
     for i, item in enumerate(records, 1):
         for key, options in questions(item["text"], parsed(item, SCHEMA)):
-            question = question_for(key, options)
-            prompt = json.dumps(item["text"],ensure_ascii=False)+"\n"+question+" Options: "+json.dumps(options,ensure_ascii=False)
+            question,prompt = task(item["text"],key,options)
             result = query(prompt, FOCUS, answer_schema(options))
             extra.append(dict(notice=i, key=key, question=question, options=options, request=prompt, **result))
     return {"prompt": PROMPT, "schema": SCHEMA, "records": records,
@@ -248,8 +303,7 @@ def refine(item, original, checks):
         raise ValueError("Specialist calls do not match the source candidates")
     for check in checks:
         key = check['key']
-        question = question_for(key,check['options'])
-        request = json.dumps(text,ensure_ascii=False)+"\n"+question+" Options: "+json.dumps(check['options'],ensure_ascii=False)
+        question,request = task(text,key,check['options'])
         if check['question'] != question or check['request'] != request:
             raise ValueError("Unexpected specialist prompt")
         reply = parsed(check, answer_schema(check["options"]))
