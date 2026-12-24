@@ -216,9 +216,9 @@ $('file').onchange=async()=>{
     const restored=api.begin(data.rows)
     for(const r of restored) {
       const v=saved.rows[r.id-1]
-      if(v.id!==r.id||v.raw!==r.raw||typeof v.note!=='string'||!['pending','accepted','excluded'].includes(v.decision)) throw Error()
+      if(v.id!==r.id||v.raw!==r.raw||v.status!==r.status||typeof v.note!=='string'||!['pending','accepted','excluded'].includes(v.decision)) throw Error()
       for(const k of Object.keys(names)) {
-        if(typeof v.fields[k]!=='string') throw Error()
+        if(v.original[k]!==r.original[k] || typeof v.fields[k]!=='string'||/[\r\n\0]/.test(v.fields[k])) throw Error()
         r.fields[k]=v.fields[k]
       }
       r.note=v.note

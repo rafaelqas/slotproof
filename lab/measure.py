@@ -105,6 +105,24 @@ def transitions(expected, old, new):
     return out
 
 
+def specialist_only(folder,raw):
+    # Offline attribution only. Preserve first-pass values before deterministic repairs.
+    answers=[row[:] for row in raw]
+    attempts=abstained=accepted=0
+    for i,r in enumerate(read(folder/'agenda.json')['rows']):
+        for change in r.get('changes',[]):
+            if not change['reason'].startswith('Spark'):
+                continue
+            attempts+=1
+            abstained+=not change['proposed']
+            if change['applied']:
+                accepted+=1
+                k=KEYS.index(change['key'])
+                ensure(answers[i][k]==change['before'],'wrong initial field')
+                answers[i][k]=change['proposed']
+    return answers,dict(attempts=attempts,abstained=abstained,accepted=accepted)
+
+
 def compare(dataset,folder,arms):
     truth=labels(dataset)
     first=None
@@ -117,7 +135,12 @@ def compare(dataset,folder,arms):
         if first is None:
             first=(controls,raw,final)
         ensure(first[0]==controls,'mismatched controls')
+        specialist,counts=specialist_only(base,raw)
         output[arm]=dict(cost=cost,raw=score(truth,raw),desk=score(truth,final),
+                         specialist=score(truth,specialist),followUps=counts,
+                         specialistEffect=transitions(truth,raw,specialist),
+                         validationEffect=transitions(truth,specialist,final),
+                         sameFirstPass=first[1]==raw,
                          vsBase=transitions(truth,first[2],final),
                          rawVsBase=transitions(truth,first[1],raw),
                          afterSpark=transitions(truth,raw,final))

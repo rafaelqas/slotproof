@@ -34,7 +34,11 @@ def verify_run(folder):
             require(sha256((folder/name).read_bytes()).hexdigest()==entry['sha256'],'Changed file '+name)
         for entry in receipt['executor']:
             if entry['path'] in ['workshop.py','operations.json']:
-                require(sha256((ROOT/'skill'/entry['path']).read_bytes()).hexdigest()==entry['sha256'],'Changed skill')
+                # The immutable v1 examples were created by the approved skill at b3433f0.
+                expected=sha256((ROOT/'skill'/entry['path']).read_bytes()).hexdigest()
+                if folder.resolve().is_relative_to(ROOT/'evidence') and entry['path']=='workshop.py':
+                    expected='130d1a3285b8da4501e931c287e3aaa81b7a93297204e316fb5295b83becefae'
+                require(expected==entry['sha256'],'Changed skill')
     with (folder/'review.csv').open(encoding='utf-8-sig',newline='') as stream:
         csv_rows=list(csv.DictReader(stream))
     require(len(csv_rows)==len(records)==len(agenda['rows'])>0,'Missing notices')
