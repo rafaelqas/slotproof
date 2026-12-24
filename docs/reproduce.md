@@ -13,15 +13,17 @@ uv pip sync --python .venv/Scripts/python.exe requirements.txt
 .venv/Scripts/python -X utf8 lab/verify_release.py
 .venv/Scripts/python -X utf8 tools/verify.py
 .venv/Scripts/python -X utf8 tools/verify.py trials/demo
+.venv/Scripts/python -X utf8 tools/verify.py trials/maintenance
+./test/setup.ps1
 .venv/Scripts/python -X utf8 -m unittest discover test
 npm test
 ```
 
-The live Harness input-mutation test skips until the full runtime is installed. The first verifier checks the archived V1 project against its original skill digest. The demo verifier checks the current skill, slot values, decision log, CSV and ICS independently. The receipts establish byte consistency. They are not signatures or proof of who ran the code.
+The live Harness input-mutation test skips until the full runtime is installed. The release verifier checks the archived V1 and V2 projects against their original skill digests. It also checks the current skill, embedded UI, live control, slot values, decision logs, CSV and ICS files. The receipts establish byte consistency. They are not signatures or proof of who ran the code.
 
-## Run matched controls
+## Reproduce the V2.0 matched controls
 
-Start with [installation](../README.md). Use a fresh folder for outputs. If starting from the Git bundle, clone the enhanced branch with `git clone -b harness-engineering SlotProof-v2.bundle SlotProof`. The staging script exports four tracked paths for each host and shares the checked local runtime through NTFS links. Use new stage names if already present. No inputs or keys ship inside a staged host.
+Start with [installation](../README.md). Use a fresh folder for outputs. If starting from the Git bundle, clone the enhanced branch with `git clone SlotProof-v2.1.bundle SlotProof`. The staging script exports four tracked paths for each host and shares the checked local runtime through NTFS links. Use new stage names if already present. No inputs or keys ship inside a staged host.
 
 ```powershell
 ./lab/stage.ps1 -Revision b3433f0 -Name ref
@@ -40,6 +42,34 @@ The browser test needs installed Chrome, or set `$env:BROWSER_CHANNEL='msedge'`.
 After scoring, optionally run `node lab/calendar.mjs sealed runs/review --scripted-review choice` to replay three known edits in a separate assisted folder. The recorded handoff is checked by lab/verify_release.py. Keep this exercise out of the extraction metrics.
 
 To reproduce the ablation, stage b3433f0 as base, 532efa6 as roles, bbb9d03 as targeted and 99f2d3b as choice. Use lab/diagnostic.txt and a different output parent, then run `lab/measure.py diagnostic PARENT base roles targeted choice` with the venv Python. The final snapshot 7555a87 additionally checks restored journal state. No inference code differs from 99f2d3b. An untouched baseline can also be opened in a new folder with `git worktree add --detach ../SlotProof-v1 b3433f0`.
+
+## Reproduce the 2.1 regression checks and live control
+
+The [integrity report](integrity.md) explains why these results are separate from the earlier measurements. Use a clone with history and a completed setup. Chrome or Edge is required for the browser steps. Run the following from the repository root. Each host needs its own unused stage name and each inference requires a new output folder.
+
+```powershell
+./lab/stage.ps1 -Revision 6a1ea35 -Name full
+./lab/stage.ps1 -Revision 6a1ea35 -Name single
+.venv/Scripts/python -X utf8 lab/ablate.py single
+node .local/stage-full/run.mjs examples/studio.txt runs/check/studio
+node .local/stage-full/run.mjs examples/oficinas.txt runs/check/oficinas
+node .local/stage-full/run.mjs examples/oficinas.txt runs/check/oficinas-repeat
+node .local/stage-full/run.mjs examples/studio.txt runs/check/repeat
+node .local/stage-full/run.mjs examples/holdout.txt runs/check/holdout
+node .local/stage-full/run.mjs lab/sealed/input.txt runs/check/choice
+node .local/stage-single/run.mjs lab/sealed/input.txt runs/check/single
+node tools/walkthrough.mjs runs/check
+node lab/journal.mjs trials/demo --reproduce
+node lab/journal.mjs runs/check --record
+node tools/compare.mjs runs/check evidence/before
+node lab/calendar.mjs sealed runs/check choice single
+.venv/Scripts/python -X utf8 lab/check.py runs/check
+.venv/Scripts/python -X utf8 tools/verify.py runs/check
+.venv/Scripts/python -X utf8 tools/evaluate.py runs/check
+.venv/Scripts/python -X utf8 lab/integrity.py runs/check
+```
+
+With setup complete, use `npm run test:journal` for a quick offline browser regression on the shipped examples. The archived desk intentionally fails both journal scenarios. The reproduction test expects those failures. The corrected desk must preserve other approvals, reject an inconsistent import and restore the saved journal. The verification script expects the same raw decisions on this hardware and fails explicitly if they differ. To inspect the release bundle from the new clone, run `.venv/Scripts/python -X utf8 tools/bundle.py ../SlotProof-v2.1.bundle`. It tests a default clone in a temporary directory.
 
 ## Run the product demo
 

@@ -1,5 +1,7 @@
 # What still needs a coordinator?
 
+**V2.0 evaluation.** The links here open the measured versions. [V2.1 replication and live control](integrity.md) show how the current desk handles the same suggested values.
+
 In a new bilingual bulletin, 19 of 28 notices arrived with all eight values correct, up from 12. The largest gain was in workshop titles. A coordinator would still need to check all 28 notices. In particular, **notice 24 offers the old room for approval**. Try it in the [new desk](../trials/sealed/choice/review.html) and compare with the [original desk](../trials/sealed/base/review.html).
 
 [Field scores and costs](../trials/sealed/scores.md) · [Exact errors, transitions and controls](../trials/sealed/metrics.json) · [Reproduction](reproduce.md) · [Design experiments](experiments.md)
