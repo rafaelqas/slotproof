@@ -163,7 +163,7 @@ def questions(text, claim):
     uncertain = cue(r'\?|\b(?:pending|might|maybe|proposed|talvez|a confirmar|aguardando|possível|tbc|tbd|unconfirmed|provisório|sem confirma[çc][ãa]o)\b')
     if current_status=='tentative' and moving and not uncertain:
         yield 'status', ['change','tentative']
-    if current_status=='cancelled' and cue(r'\b(?:but|not|mas|não|still|confirmed|mantid[oa])\b'):
+    if current_status=='cancelled' and cue(r'\b(?:but|mas|still|confirmed|confirmad[ao]|mantid[oa]|(?:not|não) (?:a |foi )?cancel\w*)\b'):
         yield 'status', ['cancelled','confirmed']
     if current_status == 'confirmed':
         if uncertain:
@@ -176,7 +176,7 @@ def questions(text, claim):
             yield 'status', ['other','confirmed']
     if empty and not moving:
         return
-    if moving and not uncertain:
+    if moving and not uncertain and not cue(r'\b(?:or|ou|either|options?|alternativas?)\b'):
         slots = distinct(re.findall(RANGE, text, re.I))
         if len(slots)>1:
             yield 'slot', slots+['']
@@ -191,13 +191,19 @@ def questions(text, claim):
                 disputed |= bool(current and any(current.startswith(v+' ') for v in options))
             else:
                 disputed = bool(moving and any(v!=current for v in options))
+            if disputed and current in options and corroborated(text,key,current,options):
+                continue
             if options and (not current or current not in text or disputed):
                 yield key, distinct(options+([current] if current in text else []))+['']
     asked=cue(REQUEST)
-    if cue(SUPPLIED) and (claim['bring'] or asked):
-        yield 'bring',distinct([asked[1].strip() if asked else '',claim['bring'] if claim['bring'] in text else ''])+['PROVIDED','']
-    elif asked and not claim['bring']:
-        yield 'bring',[asked[1].strip(),'']
+    if asked and not re.search(r"(?:don't|not|não|never|no need to)\s*$",text[:asked.start()],re.I):
+        item=re.split(r',|\s+(?:but|mas|while|enquanto)\s+',asked[1],flags=re.I)[0].strip()
+        if item and not re.search(SUPPLIED,item,re.I) and (not claim['bring'] or
+                (cue(SUPPLIED) and claim['bring'] not in item)):
+            yield 'bring',[item,'']
+    elif cue(SUPPLIED) and claim['bring']:
+        # A noun copy is uninformative when no instruction to bring it is present.
+        yield 'bring',['PROVIDED','REQUIRED','']
 
 
 def question_for(key, options):
@@ -208,7 +214,9 @@ def question_for(key, options):
             return 'Is confirmation still needed (tentative) or final (confirmed)?'
         return 'Does this announce a revision or withdrawal? Intent?'
     if key=='bring':
-        return 'What must participants bring? If already supplied select PROVIDED.'
+        if 'PROVIDED' in options:
+            return 'Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.'
+        return 'Which item does the attendee need to bring?'
     if key=='host':
         return 'Named teacher of the class, even if cancelled? Exclude the former teacher or contact.'
     return QUESTION[key]+'? Select the latest, never the superseded one.'
@@ -217,23 +225,16 @@ def question_for(key, options):
 def evidence(text, key, options):
     """Extract role cues, keeping the full quote for conflicts and negation."""
     notes = []
-    if key=='status':
-        patterns = [
-            (r'\b(?:no (?:class|workshop|session)|nenhuma (?:aula|oficina)|não há aula)\b', 'No booking'),
-            (r'\b(?:a confirmar|aguardando|talvez|pending|unconfirmed|sem confirmação)\b', 'Confirmation pending'),
-            (r'\b(?:still runs|is confirmed|nothing has changed|mantid[ao]|continua confirmad[ao])\b', 'Still on'),
-            (REVISION, 'Revision language'),
-        ]
-        for pattern,label in patterns:
-            match = re.search(pattern,text,re.I)
-            if match:
-                notes.append([label,match[0]])
+    if key=='status' and 'tentative' in options:
+        pending=re.search(r'\b(?:a confirmar|aguardando|talvez|pending|unconfirmed|sem confirmação)\b',text,re.I)
+        if pending:
+            notes.append(['Confirmation pending',pending[0]])
     if key=='bring':
         for pattern,label in [(REQUEST,'Attendee instruction'),(SUPPLIED,'Organizer supplies')]:
             match=re.search(pattern,text,re.I)
             if match:
                 notes.append([label,match[0]])
-    if key in ('host','slot','room'):
+    if key in ('host','room'):
         for value in options:
             if not value:
                 continue
@@ -261,9 +262,18 @@ def evidence(text, key, options):
     return notes
 
 
+def corroborated(text, key, current, options):
+    """Skip only when the first reading already has an unopposed role cue."""
+    hints=evidence(text,key,options)
+    active={'New teacher','Named instructor','Updated'}
+    return ([v for role,v in hints if role in active]==[current] and
+            all(role in active or value!=current for role,value in hints) and
+            len(hints)==len(options))
+
+
 def task(text, key, options):
     question=question_for(key,options)
-    facts=evidence(text,key,options)
+    facts=evidence(text,key,options) if key in ('bring','status') else []
     context=json.dumps(text,ensure_ascii=False)
     if facts:
         context+='\nRole clues: '+json.dumps(facts,ensure_ascii=False)
@@ -307,9 +317,11 @@ def refine(item, original, checks):
         if check['question'] != question or check['request'] != request:
             raise ValueError("Unexpected specialist prompt")
         reply = parsed(check, answer_schema(check["options"]))
-        key = check["key"]
         value = reply["answer"] if reply else ""
-        provided = key=='bring' and value=='PROVIDED'
+        responsibility = key=='bring' and 'REQUIRED' in check['options']
+        provided = responsibility and value=='PROVIDED'
+        if responsibility and value=='REQUIRED':
+            value=claim['bring']
         if key=='slot':
             claim['slot']=''
         accept = provided or bool(value and (key=="status" or value in text))
@@ -377,6 +389,10 @@ def normalize(item, number, checks=None):
         times = re.findall(r"\d{1,2}:\d\d",claim["slot"])
         spans['slot'] = field(claim["slot"],source)
         flags.append("Verify the revised time range")
+    if any(not change['proposed'] and not change['applied'] for change in changes):
+        flags.append("Unresolved field check")
+    if re.search(r"\b(?:do not|don't|never|não|no need to)\s+(?:bring|traga|leve|trazer)\b",source,re.I):
+        flags.append("Check negative material instruction")
     if len(dates) > 1:
         flags.append("Multiple dates")
     if len(times) > 2:
@@ -393,7 +409,7 @@ def normalize(item, number, checks=None):
     cue_text = ''.join(c for c in unicodedata.normalize('NFD', source) if not unicodedata.combining(c))
     if re.search(r"\b(?:moved|moving|instead|rescheduled|update|changed?|correction|"
                  r"mudancas?|mudou|transferid[ao]s?|remarcad[ao]s?|alterad[ao]s?|alteracao|"
-                 r"reagendad[ao]s?|correcao|atualizacao|nova sala|novo horario)\b", cue_text, re.I):
+                 r"reagendad[ao]s?|correcao|atualizacao|nova sala|novo horario)\b", cue_text, re.I) or re.search(REVISION,source,re.I):
         flags.append("Check for an earlier version")
     if len(times) == 2 and not re.search(r"\d:\d\d\s*(?:[-–—]|to|until|às)\s*\d{1,2}:\d\d", source, re.I):
         flags.append("Check time pairing")

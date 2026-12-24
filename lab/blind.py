@@ -67,6 +67,7 @@ def validate_key(entries,slate,n):
 
 def grade(base, answers, digest, key_digest):
     # Run on the evaluator's machine after receiving the full frozen output directory.
+    ensure(__debug__,'Use standard Python with assertions enabled')
     from assessment import assessment
     base,answers=base.resolve(),answers.resolve()
     ensure(not (base/'assessment.json').exists(),'Keep the original grade')
