@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "fields": [
+      "Block Printing",
+      "Library",
+      "2027-05-14",
+      "10:30",
+      "11:30",
+      "Host: Anya"
+    ]
+  },
+  {
+    "id": 3,
+    "fields": [
+      "Escultura",
+      "Salão Leste",
+      "2027-05-15",
+      "08:30",
+      "09:15",
+      "Host: Douglas\nBring: um caderno"
+    ]
+  },
+  {
+    "id": 13,
+    "fields": [
+      "Seed Saving",
+      "Pavilion 4",
+      "2027-05-14",
+      "08:30",
+      "09:15",
+      "Host: Taylor\nBring: a folder"
+    ]
+  },
+  {
+    "id": 23,
+    "fields": [
+      "Cianotipia",
+      "Varanda",
+      "2027-05-15",
+      "09:30",
+      "10:20",
+      "Host: Nuno"
+    ]
+  },
+  {
+    "id": 25,
+    "fields": [
+      "Cestaria",
+      "Sala Jade",
+      "2027-05-15",
+      "10:30",
+      "11:30",
+      "Host: Vitória"
+    ]
+  },
+  {
+    "id": 28,
+    "fields": [
+      "Bookbinding",
+      "Annex 3",
+      "2027-05-14",
+      "09:30",
+      "10:20",
+      "Host: Paz"
+    ]
+  }
+]
