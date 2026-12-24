@@ -1,0 +1,57 @@
+[
+  {
+    "id": 7,
+    "fields": [
+      "Carpentry",
+      "Oak Pavilion",
+      "2027-08-10",
+      "14:00",
+      "15:00",
+      "Host: Dora"
+    ]
+  },
+  {
+    "id": 8,
+    "fields": [
+      "Retratos",
+      "Galeria Sul",
+      "2027-08-11",
+      "17:30",
+      "18:30",
+      "Host: Alice\nBring: lápis"
+    ]
+  },
+  {
+    "id": 9,
+    "fields": [
+      "Masks",
+      "Room 9",
+      "2027-08-10",
+      "15:00",
+      "16:00",
+      "Host: Bob\nBring: a scarf"
+    ]
+  },
+  {
+    "id": 10,
+    "fields": [
+      "Origami",
+      "Terraço",
+      "2027-08-11",
+      "18:30",
+      "19:30",
+      "Host: Beto"
+    ]
+  },
+  {
+    "id": 11,
+    "fields": [
+      "Etching",
+      "Main Hall",
+      "2027-08-10",
+      "17:00",
+      "17:50",
+      "Host: Lina"
+    ]
+  }
+]
