@@ -1,0 +1,10 @@
+.local/
+.venv/
+node_modules/
+runs/
+__pycache__/
+*.gguf
+*.zip
+*.bundle
+private/
+*.log

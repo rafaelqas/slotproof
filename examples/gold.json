@@ -1,0 +1,29 @@
+{
+  "studio": [
+    ["confirmed","Ink Lab","Studio A","Ana","gloves"],
+    ["confirmed","Paper Fold","Studio A","Jo","paper"],
+    ["change","Paper Fold","Studio B","Jo","paper"],
+    ["cancelled","Clay Time","Studio B","Mia",""],
+    ["tentative","Book Arts","Studio C","Leo",""],
+    ["confirmed","Screen Print","Studio A","Ana","an apron"],
+    ["other","","","",""]
+  ],
+  "holdout": [
+    ["confirmed","Solar Toys","Loft 2","Ravi","scissors"],
+    ["change","Solar Toys","Loft 3","Ravi","scissors"],
+    ["cancelled","Music in the Park","Park Hall","June",""],
+    ["tentative","Colagem","Sala Azul","Bia","cola"],
+    ["confirmed","Oficina de Papel","Sala Azul","Rui","tesoura"],
+    ["other","","","",""],
+    ["confirmed","Mending Circle","Bay 1","Noor",""],
+    ["tentative","Map Making","","Kim",""],
+    ["tentative","Wire Art","Bay 3","Kim",""],
+    ["confirmed","Paper Boats","Bay 4","Kim",""],
+    ["confirmed","Field Notes","Loft 2","Luz",""],
+    ["confirmed","Clay Birds","Loft 1","June",""],
+    ["confirmed","Mosaic","Hall A","Ari",""],
+    ["confirmed","Drawing","Hall B","Ali",""],
+    ["other","","","",""],
+    ["confirmed","Print Basics","Hall C","Sam","a mat"]
+  ]
+}
