@@ -1,0 +1,227 @@
+{
+  "studio": {
+    "notices": 7,
+    "exact": {
+      "status": 7,
+      "title": 7,
+      "room": 6,
+      "host": 5,
+      "bring": 6
+    },
+    "all_five": 3,
+    "baseline_status": 7,
+    "expected_nonempty": 22,
+    "correct_nonempty": 18,
+    "proposed_nonempty": 19,
+    "unsupported": 0,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "room": [
+            "Studio B",
+            ""
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "host": [
+            "Mia",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "host": [
+            "Leo",
+            ""
+          ]
+        }
+      ],
+      [
+        6,
+        {
+          "bring": [
+            "an apron",
+            "apron"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 30.253,
+    "total_seconds": 36.433,
+    "peak_server_MiB": 1403.4,
+    "median_request_seconds": 3.563,
+    "generated_tokens": 166,
+    "decode_tokens_per_second": 11.08
+  },
+  "repeat": {
+    "notices": 7,
+    "exact": {
+      "status": 7,
+      "title": 7,
+      "room": 6,
+      "host": 5,
+      "bring": 6
+    },
+    "all_five": 3,
+    "baseline_status": 7,
+    "expected_nonempty": 22,
+    "correct_nonempty": 18,
+    "proposed_nonempty": 19,
+    "unsupported": 0,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "room": [
+            "Studio B",
+            ""
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "host": [
+            "Mia",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "host": [
+            "Leo",
+            ""
+          ]
+        }
+      ],
+      [
+        6,
+        {
+          "bring": [
+            "an apron",
+            "apron"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 28.258,
+    "total_seconds": 34.479,
+    "peak_server_MiB": 1403.0,
+    "median_request_seconds": 3.39,
+    "generated_tokens": 166,
+    "decode_tokens_per_second": 11.08
+  },
+  "holdout": {
+    "notices": 16,
+    "exact": {
+      "status": 14,
+      "title": 12,
+      "room": 16,
+      "host": 13,
+      "bring": 15
+    },
+    "all_five": 8,
+    "baseline_status": 10,
+    "expected_nonempty": 46,
+    "correct_nonempty": 38,
+    "proposed_nonempty": 43,
+    "unsupported": 0,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "title": [
+            "Music in the Park",
+            "Music in the Park with June"
+          ],
+          "host": [
+            "June",
+            ""
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "status": [
+            "tentative",
+            "confirmed"
+          ],
+          "host": [
+            "Bia",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "title": [
+            "Oficina de Papel",
+            "Oficina de Papel com Rui"
+          ]
+        }
+      ],
+      [
+        6,
+        {
+          "status": [
+            "other",
+            "tentative"
+          ]
+        }
+      ],
+      [
+        7,
+        {
+          "title": [
+            "Mending Circle",
+            "Mending Circle with Noor"
+          ]
+        }
+      ],
+      [
+        8,
+        {
+          "host": [
+            "Kim",
+            ""
+          ]
+        }
+      ],
+      [
+        9,
+        {
+          "title": [
+            "Wire Art",
+            "Wire Art by Kim"
+          ]
+        }
+      ],
+      [
+        16,
+        {
+          "bring": [
+            "a mat",
+            "mat"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 64.875,
+    "total_seconds": 71.181,
+    "peak_server_MiB": 1403.6,
+    "median_request_seconds": 3.718,
+    "generated_tokens": 424,
+    "decode_tokens_per_second": 11.08
+  },
+  "studio_repeat_equal": true
+}

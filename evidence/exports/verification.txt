@@ -1,0 +1,7 @@
+studio: 7 notices, both receipt chains and field spans verified
+repeat: 7 notices, both receipt chains and field spans verified
+holdout: 16 notices, both receipt chains and field spans verified
+PASS  #1  2027-02-06  09:00–10:00  Ink Lab        Studio A   Ana
+PASS  #3  2027-02-06  10:15–11:00  Paper Fold     Studio B   Jo
+PASS  #6  2027-02-06  14:00–15:00  Screen Print   Studio A   Ana
+PASS  3 events. No obsolete, cancelled, incomplete or unrelated notice exported.

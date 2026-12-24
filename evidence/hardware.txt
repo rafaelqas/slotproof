@@ -1,0 +1,19 @@
+PowerShell 7.6.9 / .NET runtime CPU features
+AVX: True
+AVX2: False
+nvidia-smi snapshot (available memory varies)
+name, compute_cap, memory.free [MiB], driver_version
+NVIDIA GeForce GTX 960, 5.2, 611 MiB, 582.66
+llama-b13704-bin-win-vulkan-x64.zip / SHA-256
+A97903D12E071C6C0BFE2F2B3DA4F3B2F2521F296CC3733816694FD15BA0D932
+GGML_BACKEND_PATH set to bundled ggml-vulkan.dll / llama-server.exe --verbose --list-devices
+0.00.012.381 I load_backend: loaded RPC backend from <project>\.local\vulkan\ggml-rpc.dll
+0.00.072.742 I load_backend: loaded CPU backend from <project>\.local\vulkan\ggml-cpu-ivybridge.dll
+0.00.090.188 E load_backend: failed to initialize backend from <project>\.local\vulkan\ggml-vulkan.dll: ggml_backend_init returned NULL
+Available devices:
+  (none)
+llama-server.exe --device Vulkan0 -ngl 1 --offline -m <local weights>
+0.00.088.023 E load_backend: failed to initialize backend from <project>\.local\vulkan\ggml-vulkan.dll: ggml_backend_init returned NULL
+error while handling argument "--device": invalid device: Vulkan0
+
+usage:

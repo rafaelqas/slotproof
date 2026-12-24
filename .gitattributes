@@ -2,3 +2,4 @@
 *.png binary
 *.ics -text
 *.csv -text
+evidence/** -text whitespace=cr-at-eol
