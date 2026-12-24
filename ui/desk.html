@@ -9,7 +9,7 @@
 <header><strong><i></i>SlotProof</strong><span id="ref"></span><button id="save">Save decisions</button><button id="load">Restore</button><input id="file" type="file" accept=".json" hidden></header>
 <main>
   <section class="heading"><div><small>WORKSHOP COORDINATOR</small><h1>Check the programme</h1></div>
-    <div class="exports"><button id="csv">Approved CSV</button><button class="primary" id="ics">Download calendar</button></div>
+    <div class="exports"><button id="preview">Run sheet</button><button id="csv">Approved CSV</button><button class="primary" id="ics">Download calendar</button></div>
   </section>
   <div id="summary" role="status"></div>
   <div class="desk">
@@ -18,6 +18,13 @@
   </div>
   <footer>Times follow the venue clock. Check all messages for changes before sharing. Save decisions before closing this file.</footer>
 </main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="row"><small>SlotProof / Approved sessions</small><button id="close">Back to review</button></div>
+  <h1 id="sheetTitle">Workshop programme</h1>
+  <p>All times are local to the venue.</p>
+  <section id="events"></section>
+  <button id="print" class="primary">Print programme</button>
+</dialog>
 <script>/*LOGIC*/</script>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>/*INTERACTION*/</script>

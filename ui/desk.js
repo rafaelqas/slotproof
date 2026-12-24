@@ -33,7 +33,9 @@ function refresh() {
     $('summary').append(s)
   }
   $('summary').append(el('span',accepted.length?'Only approved sessions will be exported':'No sessions selected for export'))
-  $('ics').disabled=$('csv').disabled=!accepted.length
+  const clash=accepted.some(r=>api.blockers(r,rows).length)
+  if(clash) $('summary').lastChild.textContent='Resolve the new conflict to export.'
+  $('preview').disabled=$('ics').disabled=$('csv').disabled=!accepted.length||clash
   $('list').replaceChildren()
   for(const r of rows.filter(visible)) {
     const b=button('',()=>choose(r.id))
@@ -146,8 +148,29 @@ function download(name,text,type) {
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),10000)
 }
-$('filter').onchange=()=>{if(rows.some(visible)) choose(rows.find(visible).id);else refresh()}
+$('filter').onchange=()=>{
+  if(rows.some(visible)) choose(rows.find(visible).id)
+  else { refresh(); $('detail').replaceChildren(el('p','Change the filter to review another notice.')) }
+}
 $('ref').textContent='Local file / '+data.sourceHash.slice(0,8)
+$('preview').onclick=()=>{
+  $('events').replaceChildren()
+  let date
+  for(const {fields:f} of api.approved(rows)) {
+    if(f.date!==date) {
+      date=f.date
+      $('events').append(el('h2',date))
+    }
+    const item=el('article'), info=el('div')
+    info.append(el('h3',f.title),el('p',f.room+' · '+f.host))
+    if(f.bring) info.append(el('p','Bring '+f.bring))
+    item.append(el('b',f.start+' – '+f.end),info)
+    $('events').append(item)
+  }
+  $('sheet').showModal()
+}
+$('close').onclick=()=>$('sheet').close()
+$('print').onclick=()=>window.print()
 $('ics').onclick=()=>download('workshops.ics',api.calendar(rows,data.sourceHash),'text/calendar')
 $('csv').onclick=()=>download('approved.csv',api.csv(rows),'text/csv')
 $('save').onclick=()=>download('decisions.json',JSON.stringify({sourceHash:data.sourceHash,rows},null,2),'application/json')

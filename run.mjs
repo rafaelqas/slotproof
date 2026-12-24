@@ -127,7 +127,7 @@ try {
   proc.kill()
   fs.writeFileSync(here('server.log'),logs.replaceAll(key,'[redacted]').replaceAll(root,'<project>'))
 }
-info.runtime = logs.split('\n').filter(l=>/build:|build =|system_info|IvyBridge|ivybridge|model size|model type|model buffer size|CPU.*buffer|AVX |n_ctx\s+=|version:|build number/.test(l))
+info.runtime = logs.split('\n').filter(l=>/loading model '|threadpool init|n_ctx_slot|model loaded/.test(l))
   .map(l=>l.replaceAll(root,'<project>').replaceAll(local,'<runtime>').trim())
 fs.writeFileSync(here('desk.html'),desk)
 fs.writeFileSync(here('logic.js'),logic)
