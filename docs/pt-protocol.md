@@ -1,0 +1,3 @@
+# Additional Portuguese stress test
+
+A separate follow-up after the primary evaluation. Ten synthetic notices include a deliberate duplicate (1, 2), a reschedule (3), an original and withdrawal (4, 5), a nickname inside an update (6, 7), an explicit nonlocal time zone (8), a missing date (9) and alternatives (10). Frozen targets use the short name Foto for 7. Preserve all ten rows and the original prompt. Compare two runs. Inspect how well the interface accounts for old claims even when names vary. Reviewers must hold the timezone case until conversion has been confirmed. Never export a session automatically. Count all omitted predictions as misses when a field is expected. No claims about Portuguese performance beyond this small, purpose-built set.
