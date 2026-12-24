@@ -1,0 +1,17 @@
+# Release 2 evaluation contract
+
+Baseline is the unmodified b3433f0 (slotproof-v1-approved). The historical 7 + 16 + 10 paragraphs are a single **development** bulletin in that order, including the duplicate. They may guide design. Keep the full input order and compare fresh server processes on the same host. Pin weights, revision, Windows CPU executable, threads, context, JSON conditioning, seed, temperature and thinking setting. Document any differences in schema, instructions or extra calls. Count every request, including retries. Never substitute predictions or enable label access.
+
+Select the lowest-cost variant with a repeatable reduction in wrong delivered fields and more whole notices correct on development data, prioritizing nonempty exact hits and status accuracy. Reject any variant that silently inserts ungrounded values or releases an event without explicit approval. Prefer fewer calls when quality is comparable. Investigate the trade between selective re-reading and a single pass. Report separate prompt-only and postprocessing effects. A release should also improve delivered complete rows and filled hits on the reserved test, with no calendar leakage. Do not retune on that test. If it fails, keep the baseline as the recommendation.
+
+## Separation
+
+Freeze product code before authoring the final bilingual test bank. A separate local process will sample names, venues, topics and phrase alternatives and create the key without importing the app. Commit the protocol, fixture digests and key digest before either test run. The inference directory contains only source text before extraction. Neither optimizer nor inference reads the key. Open the scored outputs only after both runs. This is procedural separation with the same author, not independent human adjudication. No retrospective relabeling.
+
+## Scores
+
+The same five labels apply to each paragraph. Scheduled, rescheduled, withdrawn, uncertain and non-event mean confirmed, change, cancelled, tentative, other. Use the currently asserted class and roles, excluding guests, senders, obsolete venues, supplied materials and teacher suffixes. A material includes articles but no verb. Other has no fields. Missing literal title/host in an implicit update stays blank in the five-field score. Grade earlier-notice links separately. Never carry a venue forward as fact without evidence. Score one ISO date and local start/end separately where unambiguous.
+
+Compare raw JSON and delivered fields independently before review. Exact after casefold and whitespace normalization. Report status accuracy, each field's exact matches, nonempty precision and recall, five-label and eight-value whole rows, filled hits, blank recoveries, correct-to-wrong changes, and omissions. Invalid output is an error. A correct missing value counts only toward exact match, never a filled hit. Count mismatching rows as requiring content correction and report gate holds separately. Every export requires a decision even for correct content. No human productivity extrapolation.
+
+For calendar checks, preselect safe source IDs before each test. Attempt only those approvals without editing fields. Count blocks, wrong exports, omissions and extras against the key using a separate calendar parser. Keep any scripted corrected handoff separate. Compare calls, prompt tokens (including cached tokens), generated tokens, latency from server spawn to disk checks and server peak working set. Report individual conditions rather than infer a speedup from one observation.
