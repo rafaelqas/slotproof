@@ -335,7 +335,7 @@ def refine(item, original, checks):
         if material:
             record("bring", material[1], "Keep the requested noun phrase", True)
     # Restore a clipped heading only with a paragraph-initial person separator.
-    prefix = re.match(rf"^({PERSON})\s+(?:with|com|by)\s+", text)
+    prefix = re.match(rf"^(?!(?:The|A|An|O|Os|As|Um|Uma|Workshop|Oficina)\s)({PERSON})\s+(?:with|com|by)\s+", text)
     if prefix and claim["title"] and prefix[1].endswith(' '+claim["title"]):
         record("title",prefix[1],"Restore the full heading before the instructor",True)
     return claim, changes
