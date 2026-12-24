@@ -1,0 +1,8 @@
+# SlotProof 2.1 replication plan
+
+Freeze product code at 6a1ea35. Retain the approved b3433f0 outputs and all measured 70c8df3 files unchanged. All examples here have already been opened. The objective is regression testing and attribution, with no independent generalization claim and no retuning on these examples.
+
+1. Repeat the five historical bulletins with the full product. Verify real Harness receipts, first and second readings on the duplicate runs, fresh browser downloads and offline journal restore. Exercise both reported collisions on the measured desk and on the new desk. The affected approval must be revoked immediately and unrelated approvals must survive a round trip.
+2. Replicate the 28-message comparison with the full product. Require identical inputs, runtime controls, raw claims, specialist prompts, answers and delivered values to the measured V2. Report alerts, initial holds and calendar correctness separately. Never award credit to a new warning for an incorrect value.
+3. Run the identical bulletin with a separate staged control that disables only the question generator. It must run genuine first readings with unchanged deterministic reconciliation. Compare all delivered labels, complete rows, nonempty hits, regressions and costs to the full product. This estimates the contribution of extra model calls with reconciliation in place. Do not add this effect to an estimate with reconciliation absent.
+4. Keep separate directories for measurements and calendar readback. Use the pre-existing release slate, with no edited fields. Only the complete app is shipped for operator use. Report time and peak server memory as single observations.
