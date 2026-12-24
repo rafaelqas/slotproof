@@ -1,0 +1,2358 @@
+{
+  "dataset": "diagnostic",
+  "n": 33,
+  "controls": {
+    "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz",
+    "ramBytes": 34295250944,
+    "build": "10.0.19045",
+    "node": "v24.17.0",
+    "python": "Python 3.12.10",
+    "serverSha256": "f47b1d8f3d84cecea11cc2ed4ae0e44ff204373a2a67c51502fc93294b474366",
+    "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "sampler": {
+      "seed": 17,
+      "temperature": 0,
+      "enable_thinking": false
+    },
+    "version": "version: 1.2.0-dev (build 13704, commit 0fd7adf8e)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "args": [
+      "llama-server",
+      "-m",
+      "Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "--alias",
+      "Spark-X2.6-1.7B-Q4_K_M",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "PORT",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-ngl",
+      "0",
+      "-c",
+      "4096",
+      "-np",
+      "1",
+      "--offline",
+      "--no-webui",
+      "--reasoning",
+      "off",
+      "--no-context-shift"
+    ],
+    "source": "2203b31391f1203e72971d9645120a7f01005f7302cf6558b20fcdc1f67e5c77"
+  },
+  "arms": {
+    "base": {
+      "cost": {
+        "calls": 33,
+        "prompt": 7202,
+        "cached": 5578,
+        "generated": 858,
+        "seconds": 134.271,
+        "extract": 128.072,
+        "peakMiB": 1404.9
+      },
+      "raw": {
+        "byField": {
+          "status": {
+            "exact": 30,
+            "hit": 30,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 31,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 26,
+            "omitted": 2
+          },
+          "host": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 24,
+            "omitted": 6
+          },
+          "bring": {
+            "exact": 31,
+            "hit": 11,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 116,
+          "hit": 85,
+          "expected": 101,
+          "proposed": 93,
+          "omitted": 8
+        },
+        "five": 17,
+        "needFive": 16,
+        "allValues": 17,
+        "errors": {
+          "3": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Leo",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "12": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "14": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "23": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          },
+          "26": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "28": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "desk": {
+        "byField": {
+          "status": {
+            "exact": 30,
+            "hit": 30,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 29,
+            "omitted": 1
+          },
+          "room": {
+            "exact": 31,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 26,
+            "omitted": 2
+          },
+          "host": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 24,
+            "omitted": 6
+          },
+          "bring": {
+            "exact": 31,
+            "hit": 11,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 116,
+          "hit": 85,
+          "expected": 101,
+          "proposed": 92,
+          "omitted": 9
+        },
+        "five": 17,
+        "needFive": 16,
+        "allValues": 17,
+        "errors": {
+          "3": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Leo",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "12": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "14": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "23": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          },
+          "26": {
+            "title": [
+              "Gravura",
+              ""
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "28": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "specialist": {
+        "byField": {
+          "status": {
+            "exact": 30,
+            "hit": 30,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 31,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 26,
+            "omitted": 2
+          },
+          "host": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 24,
+            "omitted": 6
+          },
+          "bring": {
+            "exact": 31,
+            "hit": 11,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 116,
+          "hit": 85,
+          "expected": 101,
+          "proposed": 93,
+          "omitted": 8
+        },
+        "five": 17,
+        "needFive": 16,
+        "allValues": 17,
+        "errors": {
+          "3": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Leo",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "12": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "14": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "23": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          },
+          "26": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "28": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "followUps": {
+        "attempts": 0,
+        "abstained": 0,
+        "accepted": 0
+      },
+      "specialistEffect": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "validationEffect": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": [
+          "26.title"
+        ]
+      },
+      "sameFirstPass": true,
+      "vsBase": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "rawVsBase": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "afterSpark": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": [
+          "26.title"
+        ]
+      }
+    },
+    "roles": {
+      "cost": {
+        "calls": 33,
+        "prompt": 12845,
+        "cached": 11050,
+        "generated": 1195,
+        "seconds": 175.902,
+        "extract": 169.998,
+        "peakMiB": 1457.0
+      },
+      "raw": {
+        "byField": {
+          "status": {
+            "exact": 24,
+            "hit": 24,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 31,
+            "hit": 29,
+            "expected": 30,
+            "proposed": 31,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 28,
+            "hit": 24,
+            "expected": 28,
+            "proposed": 25,
+            "omitted": 4
+          },
+          "host": {
+            "exact": 32,
+            "hit": 30,
+            "expected": 30,
+            "proposed": 31,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 22,
+            "hit": 10,
+            "expected": 13,
+            "proposed": 21,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 113,
+          "hit": 93,
+          "expected": 101,
+          "proposed": 108,
+          "omitted": 4
+        },
+        "five": 13,
+        "needFive": 20,
+        "allValues": 13,
+        "errors": {
+          "3": {
+            "bring": [
+              "paper",
+              "Bring paper"
+            ]
+          },
+          "4": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "5": {
+            "room": [
+              "Studio C",
+              ""
+            ],
+            "bring": [
+              "",
+              "Waiting on a finish time"
+            ]
+          },
+          "7": {
+            "status": [
+              "other",
+              "confirmed"
+            ],
+            "title": [
+              "",
+              "Metal Art"
+            ],
+            "room": [
+              "",
+              "Lab 3"
+            ],
+            "host": [
+              "",
+              "Nia"
+            ],
+            "bring": [
+              "",
+              "a mask"
+            ]
+          },
+          "9": {
+            "status": [
+              "change",
+              "confirmed"
+            ]
+          },
+          "10": {
+            "status": [
+              "cancelled",
+              "other"
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "bring": [
+              "cola",
+              "Traga cola"
+            ]
+          },
+          "12": {
+            "bring": [
+              "tesoura",
+              "Traga tesoura"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "14": {
+            "bring": [
+              "",
+              "Mending Circle with Noor in Bay 1 on 2027-02-29, 09:00-10:00"
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ],
+            "bring": [
+              "",
+              "Another flyer says 18:00-19:0 "
+            ]
+          },
+          "17": {
+            "room": [
+              "Bay 4",
+              ""
+            ]
+          },
+          "19": {
+            "bring": [
+              "",
+              " taught by June in Loft 1"
+            ]
+          },
+          "20": {
+            "bring": [
+              "",
+              "Mosaic with Ari still runs on 2027-03-19, 10:00-11:00 in Hall A"
+            ]
+          },
+          "22": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "26": {
+            "status": [
+              "change",
+              "confirmed"
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "30": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "bring": [
+              "",
+              "2027-04-10, das 16:00 às 17:00"
+            ]
+          },
+          "31": {
+            "bring": [
+              "",
+              "Dani conduz Costura na Sala Sul, 2027-04-10, 18:00-19:00 UTC"
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          }
+        }
+      },
+      "desk": {
+        "byField": {
+          "status": {
+            "exact": 24,
+            "hit": 24,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 32,
+            "hit": 29,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 29,
+            "hit": 24,
+            "expected": 28,
+            "proposed": 24,
+            "omitted": 4
+          },
+          "host": {
+            "exact": 33,
+            "hit": 30,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 20,
+            "hit": 7,
+            "expected": 13,
+            "proposed": 17,
+            "omitted": 3
+          }
+        },
+        "nonempty": {
+          "exact": 114,
+          "hit": 90,
+          "expected": 101,
+          "proposed": 101,
+          "omitted": 7
+        },
+        "five": 11,
+        "needFive": 22,
+        "allValues": 11,
+        "errors": {
+          "3": {
+            "bring": [
+              "paper",
+              "Bring paper"
+            ]
+          },
+          "4": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "5": {
+            "room": [
+              "Studio C",
+              ""
+            ],
+            "bring": [
+              "",
+              "Waiting on a finish time"
+            ]
+          },
+          "7": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "9": {
+            "status": [
+              "change",
+              "confirmed"
+            ]
+          },
+          "10": {
+            "status": [
+              "cancelled",
+              "other"
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "bring": [
+              "cola",
+              "Traga cola"
+            ]
+          },
+          "12": {
+            "bring": [
+              "tesoura",
+              "Traga tesoura"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "14": {
+            "bring": [
+              "",
+              "Mending Circle with Noor in Bay 1 on 2027-02-29, 09:00-10:00"
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ],
+            "bring": [
+              "",
+              "Another flyer says 18:00-19:0"
+            ]
+          },
+          "17": {
+            "room": [
+              "Bay 4",
+              ""
+            ]
+          },
+          "19": {
+            "bring": [
+              "",
+              "taught by June in Loft 1"
+            ]
+          },
+          "20": {
+            "bring": [
+              "",
+              "Mosaic with Ari still runs on 2027-03-19, 10:00-11:00 in Hall A"
+            ]
+          },
+          "22": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "24": {
+            "bring": [
+              "luvas",
+              ""
+            ]
+          },
+          "25": {
+            "bring": [
+              "luvas",
+              ""
+            ]
+          },
+          "26": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "bring": [
+              "luvas",
+              ""
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "30": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "bring": [
+              "",
+              "2027-04-10, das 16:00 às 17:00"
+            ]
+          },
+          "31": {
+            "bring": [
+              "",
+              "Dani conduz Costura na Sala Sul, 2027-04-10, 18:00-19:00 UTC"
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          }
+        }
+      },
+      "specialist": {
+        "byField": {
+          "status": {
+            "exact": 24,
+            "hit": 24,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 31,
+            "hit": 29,
+            "expected": 30,
+            "proposed": 31,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 28,
+            "hit": 24,
+            "expected": 28,
+            "proposed": 25,
+            "omitted": 4
+          },
+          "host": {
+            "exact": 32,
+            "hit": 30,
+            "expected": 30,
+            "proposed": 31,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 22,
+            "hit": 10,
+            "expected": 13,
+            "proposed": 21,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 113,
+          "hit": 93,
+          "expected": 101,
+          "proposed": 108,
+          "omitted": 4
+        },
+        "five": 13,
+        "needFive": 20,
+        "allValues": 13,
+        "errors": {
+          "3": {
+            "bring": [
+              "paper",
+              "Bring paper"
+            ]
+          },
+          "4": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "5": {
+            "room": [
+              "Studio C",
+              ""
+            ],
+            "bring": [
+              "",
+              "Waiting on a finish time"
+            ]
+          },
+          "7": {
+            "status": [
+              "other",
+              "confirmed"
+            ],
+            "title": [
+              "",
+              "Metal Art"
+            ],
+            "room": [
+              "",
+              "Lab 3"
+            ],
+            "host": [
+              "",
+              "Nia"
+            ],
+            "bring": [
+              "",
+              "a mask"
+            ]
+          },
+          "9": {
+            "status": [
+              "change",
+              "confirmed"
+            ]
+          },
+          "10": {
+            "status": [
+              "cancelled",
+              "other"
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "bring": [
+              "cola",
+              "Traga cola"
+            ]
+          },
+          "12": {
+            "bring": [
+              "tesoura",
+              "Traga tesoura"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "14": {
+            "bring": [
+              "",
+              "Mending Circle with Noor in Bay 1 on 2027-02-29, 09:00-10:00"
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ],
+            "bring": [
+              "",
+              "Another flyer says 18:00-19:0 "
+            ]
+          },
+          "17": {
+            "room": [
+              "Bay 4",
+              ""
+            ]
+          },
+          "19": {
+            "bring": [
+              "",
+              " taught by June in Loft 1"
+            ]
+          },
+          "20": {
+            "bring": [
+              "",
+              "Mosaic with Ari still runs on 2027-03-19, 10:00-11:00 in Hall A"
+            ]
+          },
+          "22": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "26": {
+            "status": [
+              "change",
+              "confirmed"
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "30": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "bring": [
+              "",
+              "2027-04-10, das 16:00 às 17:00"
+            ]
+          },
+          "31": {
+            "bring": [
+              "",
+              "Dani conduz Costura na Sala Sul, 2027-04-10, 18:00-19:00 UTC"
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          }
+        }
+      },
+      "followUps": {
+        "attempts": 0,
+        "abstained": 0,
+        "accepted": 0
+      },
+      "specialistEffect": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "validationEffect": {
+        "fixed": [
+          "7.title",
+          "7.room",
+          "7.host",
+          "7.bring"
+        ],
+        "regressed": [
+          "24.bring",
+          "25.bring",
+          "26.bring"
+        ],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "sameFirstPass": false,
+      "vsBase": {
+        "fixed": [
+          "3.room",
+          "4.host",
+          "5.host",
+          "6.bring",
+          "10.title",
+          "10.host",
+          "11.host",
+          "12.title",
+          "14.title",
+          "15.host",
+          "23.bring",
+          "26.title",
+          "28.host",
+          "32.title"
+        ],
+        "regressed": [
+          "3.bring",
+          "4.room",
+          "5.room",
+          "5.bring",
+          "7.status",
+          "9.status",
+          "10.status",
+          "11.bring",
+          "12.bring",
+          "14.bring",
+          "16.bring",
+          "17.room",
+          "19.bring",
+          "20.bring",
+          "22.status",
+          "24.bring",
+          "25.bring",
+          "26.status",
+          "26.bring",
+          "30.status",
+          "30.bring",
+          "31.bring"
+        ],
+        "recovered": [
+          "3.room",
+          "4.host",
+          "5.host",
+          "10.host",
+          "11.host",
+          "15.host",
+          "26.title",
+          "28.host"
+        ],
+        "changedWrong": [
+          "13.status"
+        ]
+      },
+      "rawVsBase": {
+        "fixed": [
+          "3.room",
+          "4.host",
+          "5.host",
+          "6.bring",
+          "10.title",
+          "10.host",
+          "11.host",
+          "12.title",
+          "14.title",
+          "15.host",
+          "23.bring",
+          "26.title",
+          "28.host",
+          "32.title"
+        ],
+        "regressed": [
+          "3.bring",
+          "4.room",
+          "5.room",
+          "5.bring",
+          "7.status",
+          "7.title",
+          "7.room",
+          "7.host",
+          "7.bring",
+          "9.status",
+          "10.status",
+          "11.bring",
+          "12.bring",
+          "14.bring",
+          "16.bring",
+          "17.room",
+          "19.bring",
+          "20.bring",
+          "22.status",
+          "26.status",
+          "30.status",
+          "30.bring",
+          "31.bring"
+        ],
+        "recovered": [
+          "3.room",
+          "4.host",
+          "5.host",
+          "10.host",
+          "11.host",
+          "15.host",
+          "28.host"
+        ],
+        "changedWrong": [
+          "13.status"
+        ]
+      },
+      "afterSpark": {
+        "fixed": [
+          "7.title",
+          "7.room",
+          "7.host",
+          "7.bring"
+        ],
+        "regressed": [
+          "24.bring",
+          "25.bring",
+          "26.bring"
+        ],
+        "recovered": [],
+        "changedWrong": []
+      }
+    },
+    "targeted": {
+      "cost": {
+        "calls": 45,
+        "prompt": 9485,
+        "cached": 7140,
+        "generated": 1152,
+        "seconds": 202.818,
+        "extract": 196.965,
+        "peakMiB": 1442.5
+      },
+      "raw": {
+        "byField": {
+          "status": {
+            "exact": 30,
+            "hit": 30,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 31,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 26,
+            "omitted": 2
+          },
+          "host": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 24,
+            "omitted": 6
+          },
+          "bring": {
+            "exact": 31,
+            "hit": 11,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 116,
+          "hit": 85,
+          "expected": 101,
+          "proposed": 93,
+          "omitted": 8
+        },
+        "five": 17,
+        "needFive": 16,
+        "allValues": 17,
+        "errors": {
+          "3": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Leo",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "12": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "14": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "23": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          },
+          "26": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "28": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "desk": {
+        "byField": {
+          "status": {
+            "exact": 30,
+            "hit": 30,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 31,
+            "hit": 28,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 31,
+            "hit": 27,
+            "expected": 28,
+            "proposed": 29,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 29,
+            "hit": 26,
+            "expected": 30,
+            "proposed": 27,
+            "omitted": 3
+          },
+          "bring": {
+            "exact": 33,
+            "hit": 13,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 124,
+          "hit": 94,
+          "expected": 101,
+          "proposed": 99,
+          "omitted": 3
+        },
+        "five": 25,
+        "needFive": 8,
+        "allValues": 25,
+        "errors": {
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              "Colagem com Bia na Sala Azul, 2027-03-19, 14:00-15:00"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "tentative"
+            ],
+            "room": [
+              "",
+              "Doors open at 08:00. Coffee is free. No booking needed."
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "26": {
+            "title": [
+              "Gravura",
+              "A oficina Gravura"
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              "Bia ensina Bordado no Ateliê em 2027-04-10"
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          }
+        }
+      },
+      "specialist": {
+        "byField": {
+          "status": {
+            "exact": 30,
+            "hit": 30,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 31,
+            "hit": 27,
+            "expected": 28,
+            "proposed": 29,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 29,
+            "hit": 26,
+            "expected": 30,
+            "proposed": 27,
+            "omitted": 3
+          },
+          "bring": {
+            "exact": 31,
+            "hit": 11,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 118,
+          "hit": 88,
+          "expected": 101,
+          "proposed": 99,
+          "omitted": 3
+        },
+        "five": 20,
+        "needFive": 13,
+        "allValues": 20,
+        "errors": {
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              "Colagem com Bia na Sala Azul, 2027-03-19, 14:00-15:00"
+            ]
+          },
+          "12": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "tentative"
+            ],
+            "room": [
+              "",
+              "Doors open at 08:00. Coffee is free. No booking needed."
+            ]
+          },
+          "14": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "23": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          },
+          "26": {
+            "title": [
+              "Gravura",
+              "A oficina Gravura"
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              "Bia ensina Bordado no Ateliê em 2027-04-10"
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "followUps": {
+        "attempts": 12,
+        "abstained": 2,
+        "accepted": 7
+      },
+      "specialistEffect": {
+        "fixed": [
+          "3.room",
+          "5.host",
+          "28.host"
+        ],
+        "regressed": [
+          "13.room"
+        ],
+        "recovered": [
+          "3.room",
+          "5.host",
+          "28.host"
+        ],
+        "changedWrong": [
+          "11.host",
+          "26.title",
+          "27.room"
+        ]
+      },
+      "validationEffect": {
+        "fixed": [
+          "6.bring",
+          "12.title",
+          "14.title",
+          "16.title",
+          "23.bring",
+          "32.title"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "sameFirstPass": true,
+      "vsBase": {
+        "fixed": [
+          "3.room",
+          "5.host",
+          "6.bring",
+          "12.title",
+          "14.title",
+          "16.title",
+          "23.bring",
+          "28.host",
+          "32.title"
+        ],
+        "regressed": [
+          "13.room"
+        ],
+        "recovered": [
+          "3.room",
+          "5.host",
+          "28.host"
+        ],
+        "changedWrong": [
+          "11.host",
+          "26.title",
+          "27.room"
+        ]
+      },
+      "rawVsBase": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "afterSpark": {
+        "fixed": [
+          "3.room",
+          "5.host",
+          "6.bring",
+          "12.title",
+          "14.title",
+          "16.title",
+          "23.bring",
+          "28.host",
+          "32.title"
+        ],
+        "regressed": [
+          "13.room"
+        ],
+        "recovered": [
+          "3.room",
+          "5.host",
+          "28.host"
+        ],
+        "changedWrong": [
+          "11.host",
+          "26.title",
+          "27.room"
+        ]
+      }
+    },
+    "choice": {
+      "cost": {
+        "calls": 43,
+        "prompt": 9126,
+        "cached": 6802,
+        "generated": 922,
+        "seconds": 158.512,
+        "extract": 152.559,
+        "peakMiB": 1442.0
+      },
+      "raw": {
+        "byField": {
+          "status": {
+            "exact": 30,
+            "hit": 30,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 31,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 26,
+            "omitted": 2
+          },
+          "host": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 24,
+            "omitted": 6
+          },
+          "bring": {
+            "exact": 31,
+            "hit": 11,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 116,
+          "hit": 85,
+          "expected": 101,
+          "proposed": 93,
+          "omitted": 8
+        },
+        "five": 17,
+        "needFive": 16,
+        "allValues": 17,
+        "errors": {
+          "3": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Leo",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "12": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "13": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "14": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "23": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          },
+          "26": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "27": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "28": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "desk": {
+        "byField": {
+          "status": {
+            "exact": 31,
+            "hit": 31,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 32,
+            "hit": 29,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 33,
+            "hit": 28,
+            "expected": 28,
+            "proposed": 28,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 29,
+            "hit": 26,
+            "expected": 30,
+            "proposed": 26,
+            "omitted": 4
+          },
+          "bring": {
+            "exact": 33,
+            "hit": 13,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 127,
+          "hit": 96,
+          "expected": 101,
+          "proposed": 97,
+          "omitted": 4
+        },
+        "five": 27,
+        "needFive": 6,
+        "allValues": 27,
+        "errors": {
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "28": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          }
+        }
+      },
+      "specialist": {
+        "byField": {
+          "status": {
+            "exact": 31,
+            "hit": 31,
+            "expected": 33,
+            "proposed": 33,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 27,
+            "hit": 24,
+            "expected": 30,
+            "proposed": 30,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 33,
+            "hit": 28,
+            "expected": 28,
+            "proposed": 28,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 29,
+            "hit": 26,
+            "expected": 30,
+            "proposed": 26,
+            "omitted": 4
+          },
+          "bring": {
+            "exact": 31,
+            "hit": 11,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 120,
+          "hit": 89,
+          "expected": 101,
+          "proposed": 97,
+          "omitted": 4
+        },
+        "five": 21,
+        "needFive": 12,
+        "allValues": 21,
+        "errors": {
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          },
+          "10": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "11": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          },
+          "12": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "14": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "15": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "16": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "23": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          },
+          "26": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "28": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "32": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "followUps": {
+        "attempts": 10,
+        "abstained": 3,
+        "accepted": 5
+      },
+      "specialistEffect": {
+        "fixed": [
+          "3.room",
+          "5.host",
+          "11.host",
+          "13.status",
+          "27.room"
+        ],
+        "regressed": [],
+        "recovered": [
+          "3.room",
+          "5.host",
+          "11.host",
+          "27.room"
+        ],
+        "changedWrong": []
+      },
+      "validationEffect": {
+        "fixed": [
+          "6.bring",
+          "12.title",
+          "14.title",
+          "16.title",
+          "23.bring",
+          "26.title",
+          "32.title"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "sameFirstPass": true,
+      "vsBase": {
+        "fixed": [
+          "3.room",
+          "5.host",
+          "6.bring",
+          "11.host",
+          "12.title",
+          "13.status",
+          "14.title",
+          "16.title",
+          "23.bring",
+          "26.title",
+          "27.room",
+          "32.title"
+        ],
+        "regressed": [],
+        "recovered": [
+          "3.room",
+          "5.host",
+          "11.host",
+          "26.title",
+          "27.room"
+        ],
+        "changedWrong": []
+      },
+      "rawVsBase": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "afterSpark": {
+        "fixed": [
+          "3.room",
+          "5.host",
+          "6.bring",
+          "11.host",
+          "12.title",
+          "13.status",
+          "14.title",
+          "16.title",
+          "23.bring",
+          "26.title",
+          "27.room",
+          "32.title"
+        ],
+        "regressed": [],
+        "recovered": [
+          "3.room",
+          "5.host",
+          "11.host",
+          "27.room"
+        ],
+        "changedWrong": []
+      }
+    }
+  }
+}

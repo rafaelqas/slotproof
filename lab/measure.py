@@ -27,7 +27,11 @@ def labels(dataset):
     if dataset == 'diagnostic':
         g = read(ROOT/'examples/gold.json')
         return g['studio']+g['holdout']+read(ROOT/'examples/oficinas-gold.json')
-    return [r['labels'] for r in read(ROOT/'lab'/dataset/'key.json')]
+    directory=ROOT/'lab'/dataset
+    lock=read(directory/'lock.json')
+    for name,digest in lock['sha256'].items():
+        ensure(sha256((directory/name).read_bytes()).hexdigest()==digest,'Changed fixture '+name)
+    return [r['labels'] for r in read(directory/'key.json')]
 
 
 def presentation(folder):
@@ -144,6 +148,13 @@ def compare(dataset,folder,arms):
                          vsBase=transitions(truth,first[2],final),
                          rawVsBase=transitions(truth,first[1],raw),
                          afterSpark=transitions(truth,raw,final))
+        if dataset!='diagnostic':
+            languages=[item['language'] for item in read(ROOT/'lab'/dataset/'key.json')]
+            by_language={}
+            for language in sorted(set(languages)):
+                subset=[i for i,l in enumerate(languages) if l==language]
+                by_language[language]=score([truth[i] for i in subset],[final[i] for i in subset])
+            output[arm]['languages']=by_language
     return dict(dataset=dataset,n=len(truth),controls=first[0],arms=output)
 
 
