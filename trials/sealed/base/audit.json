@@ -1,0 +1,140 @@
+{
+  "count": 28,
+  "ready": [
+    1,
+    3,
+    13,
+    15,
+    17,
+    24,
+    25,
+    28
+  ],
+  "held": [
+    [
+      2,
+      "Excluded from scheduling by Spark status · Missing title · Missing room · Missing host · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      4,
+      "Record a verification note"
+    ],
+    [
+      5,
+      "Missing host · Check start and end · Record a verification note"
+    ],
+    [
+      6,
+      "Missing room · Competing notice · #7 · Record a verification note"
+    ],
+    [
+      7,
+      "Excluded from scheduling by Spark status · Missing room · Missing host · Check start and end · Competing notice · #6 · Record a verification note"
+    ],
+    [
+      8,
+      "Missing host · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      9,
+      "Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      10,
+      "Missing title · Missing room · Missing host · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      11,
+      "Competing notice · #12"
+    ],
+    [
+      12,
+      "Excluded from scheduling by Spark status · Missing room · Check start and end · Competing notice · #11 · Record a verification note"
+    ],
+    [
+      14,
+      "Missing room · Missing host · Record a verification note"
+    ],
+    [
+      16,
+      "Missing title · Missing host · Record a verification note"
+    ],
+    [
+      18,
+      "Missing title · Missing room · Missing host · Record a verification note"
+    ],
+    [
+      19,
+      "Check start and end · Record a verification note"
+    ],
+    [
+      20,
+      "Excluded from scheduling by Spark status · Missing title · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      21,
+      "Excluded from scheduling by Spark status · Missing title · Missing room · Missing host · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      22,
+      "Excluded from scheduling by Spark status · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      23,
+      "Missing room"
+    ],
+    [
+      26,
+      "Record a verification note"
+    ],
+    [
+      27,
+      "Excluded from scheduling by Spark status · Missing title · Missing room · Missing host · Supply a valid date · Check start and end · Record a verification note"
+    ]
+  ],
+  "links": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
+    "5": [],
+    "6": [
+      7
+    ],
+    "7": [
+      6
+    ],
+    "8": [],
+    "9": [],
+    "10": [],
+    "11": [
+      12
+    ],
+    "12": [
+      11
+    ],
+    "13": [],
+    "14": [],
+    "15": [],
+    "16": [],
+    "17": [],
+    "18": [],
+    "19": [],
+    "20": [],
+    "21": [],
+    "22": [],
+    "23": [],
+    "24": [],
+    "25": [],
+    "26": [],
+    "27": [],
+    "28": []
+  },
+  "approved": [
+    1,
+    3,
+    13,
+    25,
+    28
+  ]
+}

@@ -33,7 +33,7 @@ def audit(dataset,base):
     return dict(held=len(desk['held']),ready=desk['ready'],referenceTargets=len(related),linked=found,
                 expected=len(slate),exported=len(actual),correct=sum(slate.get(i)==e for i,e in actual.items()),
                 omitted=sorted(slate.keys()-actual.keys()),unexpected=sorted(actual.keys()-slate.keys()),
-                wrong={k:v for k,v in actual.items() if k in slate and v!=slate[k]})
+                wrong={str(k):v for k,v in actual.items() if k in slate and v!=slate[k]})
 
 
 if __name__=='__main__':

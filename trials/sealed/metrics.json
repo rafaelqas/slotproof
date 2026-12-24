@@ -1,0 +1,1733 @@
+{
+  "dataset": "sealed",
+  "n": 28,
+  "controls": {
+    "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz",
+    "ramBytes": 34295250944,
+    "build": "10.0.19045",
+    "node": "v24.17.0",
+    "python": "Python 3.12.10",
+    "serverSha256": "f47b1d8f3d84cecea11cc2ed4ae0e44ff204373a2a67c51502fc93294b474366",
+    "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "sampler": {
+      "seed": 17,
+      "temperature": 0,
+      "enable_thinking": false
+    },
+    "version": "version: 1.2.0-dev (build 13704, commit 0fd7adf8e)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "args": [
+      "llama-server",
+      "-m",
+      "Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "--alias",
+      "Spark-X2.6-1.7B-Q4_K_M",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "PORT",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-ngl",
+      "0",
+      "-c",
+      "4096",
+      "-np",
+      "1",
+      "--offline",
+      "--no-webui",
+      "--reasoning",
+      "off",
+      "--no-context-shift"
+    ],
+    "source": "810a987f7aa7decc55d0837bc3de22e0109d3eaba1a682744a01576aae5b3dc6"
+  },
+  "arms": {
+    "base": {
+      "cost": {
+        "calls": 28,
+        "prompt": 6013,
+        "cached": 4671,
+        "generated": 733,
+        "seconds": 116.883,
+        "extract": 110.904,
+        "peakMiB": 1388.6
+      },
+      "raw": {
+        "byField": {
+          "status": {
+            "exact": 26,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 28,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 20,
+            "hit": 14,
+            "expected": 22,
+            "proposed": 22,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 23,
+            "hit": 17,
+            "expected": 22,
+            "proposed": 19,
+            "omitted": 3
+          },
+          "host": {
+            "exact": 23,
+            "hit": 17,
+            "expected": 22,
+            "proposed": 18,
+            "omitted": 4
+          },
+          "bring": {
+            "exact": 24,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 90,
+          "hit": 48,
+          "expected": 68,
+          "proposed": 63,
+          "omitted": 7
+        },
+        "five": 12,
+        "needFive": 16,
+        "allValues": 12,
+        "errors": {
+          "3": {
+            "bring": [
+              "um caderno",
+              "caderno"
+            ]
+          },
+          "5": {
+            "title": [
+              "Paisagem Urbana",
+              "Paisagem Urbana com André"
+            ],
+            "host": [
+              "André",
+              ""
+            ]
+          },
+          "6": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "room": [
+              "Red Studio",
+              "Red Studio 2027-05-14"
+            ]
+          },
+          "7": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "host": [
+              "Sasha",
+              ""
+            ]
+          },
+          "8": {
+            "host": [
+              "Paula",
+              ""
+            ]
+          },
+          "10": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "13": {
+            "title": [
+              "Seed Saving",
+              "Seed Saving with Taylor"
+            ],
+            "bring": [
+              "a folder",
+              "folder"
+            ]
+          },
+          "14": {
+            "title": [
+              "Tear Manual",
+              "Manual"
+            ],
+            "room": [
+              "Pátio",
+              ""
+            ],
+            "host": [
+              "Elisa",
+              ""
+            ]
+          },
+          "15": {
+            "host": [
+              "Sara",
+              "Sara conduz"
+            ]
+          },
+          "18": {
+            "room": [
+              "West Shed",
+              ""
+            ]
+          },
+          "19": {
+            "title": [
+              "Street Maps",
+              "Street Maps with Morgan"
+            ]
+          },
+          "20": {
+            "title": [
+              "Restauro",
+              "Oficina Restauro"
+            ]
+          },
+          "23": {
+            "room": [
+              "Varanda",
+              ""
+            ],
+            "bring": [
+              "",
+              "Material incluso"
+            ]
+          },
+          "24": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "room": [
+              "Sala Coral",
+              "Sala 7"
+            ]
+          },
+          "26": {
+            "title": [
+              "Weaving",
+              "Weaving with Max"
+            ]
+          },
+          "28": {
+            "bring": [
+              "",
+              "Supplies"
+            ]
+          }
+        }
+      },
+      "desk": {
+        "byField": {
+          "status": {
+            "exact": 26,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 28,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 20,
+            "hit": 14,
+            "expected": 22,
+            "proposed": 21,
+            "omitted": 1
+          },
+          "room": {
+            "exact": 23,
+            "hit": 17,
+            "expected": 22,
+            "proposed": 18,
+            "omitted": 4
+          },
+          "host": {
+            "exact": 23,
+            "hit": 17,
+            "expected": 22,
+            "proposed": 18,
+            "omitted": 4
+          },
+          "bring": {
+            "exact": 24,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 28,
+            "hit": 20,
+            "expected": 20,
+            "proposed": 20,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 28,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "end": {
+            "exact": 28,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 90,
+          "hit": 48,
+          "expected": 68,
+          "proposed": 61,
+          "omitted": 9
+        },
+        "five": 12,
+        "needFive": 16,
+        "allValues": 12,
+        "errors": {
+          "3": {
+            "bring": [
+              "um caderno",
+              "caderno"
+            ]
+          },
+          "5": {
+            "title": [
+              "Paisagem Urbana",
+              "Paisagem Urbana com André"
+            ],
+            "host": [
+              "André",
+              ""
+            ]
+          },
+          "6": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "room": [
+              "Red Studio",
+              ""
+            ]
+          },
+          "7": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "host": [
+              "Sasha",
+              ""
+            ]
+          },
+          "8": {
+            "host": [
+              "Paula",
+              ""
+            ]
+          },
+          "10": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "13": {
+            "title": [
+              "Seed Saving",
+              "Seed Saving with Taylor"
+            ],
+            "bring": [
+              "a folder",
+              "folder"
+            ]
+          },
+          "14": {
+            "title": [
+              "Tear Manual",
+              "Manual"
+            ],
+            "room": [
+              "Pátio",
+              ""
+            ],
+            "host": [
+              "Elisa",
+              ""
+            ]
+          },
+          "15": {
+            "host": [
+              "Sara",
+              "Sara conduz"
+            ]
+          },
+          "18": {
+            "room": [
+              "West Shed",
+              ""
+            ]
+          },
+          "19": {
+            "title": [
+              "Street Maps",
+              "Street Maps with Morgan"
+            ]
+          },
+          "20": {
+            "title": [
+              "Restauro",
+              ""
+            ]
+          },
+          "23": {
+            "room": [
+              "Varanda",
+              ""
+            ],
+            "bring": [
+              "",
+              "Material incluso"
+            ]
+          },
+          "24": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "room": [
+              "Sala Coral",
+              "Sala 7"
+            ]
+          },
+          "26": {
+            "title": [
+              "Weaving",
+              "Weaving with Max"
+            ]
+          },
+          "28": {
+            "bring": [
+              "",
+              "Supplies"
+            ]
+          }
+        }
+      },
+      "specialist": {
+        "byField": {
+          "status": {
+            "exact": 26,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 28,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 20,
+            "hit": 14,
+            "expected": 22,
+            "proposed": 22,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 23,
+            "hit": 17,
+            "expected": 22,
+            "proposed": 19,
+            "omitted": 3
+          },
+          "host": {
+            "exact": 23,
+            "hit": 17,
+            "expected": 22,
+            "proposed": 18,
+            "omitted": 4
+          },
+          "bring": {
+            "exact": 24,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 90,
+          "hit": 48,
+          "expected": 68,
+          "proposed": 63,
+          "omitted": 7
+        },
+        "five": 12,
+        "needFive": 16,
+        "allValues": 12,
+        "errors": {
+          "3": {
+            "bring": [
+              "um caderno",
+              "caderno"
+            ]
+          },
+          "5": {
+            "title": [
+              "Paisagem Urbana",
+              "Paisagem Urbana com André"
+            ],
+            "host": [
+              "André",
+              ""
+            ]
+          },
+          "6": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "room": [
+              "Red Studio",
+              "Red Studio 2027-05-14"
+            ]
+          },
+          "7": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "host": [
+              "Sasha",
+              ""
+            ]
+          },
+          "8": {
+            "host": [
+              "Paula",
+              ""
+            ]
+          },
+          "10": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "13": {
+            "title": [
+              "Seed Saving",
+              "Seed Saving with Taylor"
+            ],
+            "bring": [
+              "a folder",
+              "folder"
+            ]
+          },
+          "14": {
+            "title": [
+              "Tear Manual",
+              "Manual"
+            ],
+            "room": [
+              "Pátio",
+              ""
+            ],
+            "host": [
+              "Elisa",
+              ""
+            ]
+          },
+          "15": {
+            "host": [
+              "Sara",
+              "Sara conduz"
+            ]
+          },
+          "18": {
+            "room": [
+              "West Shed",
+              ""
+            ]
+          },
+          "19": {
+            "title": [
+              "Street Maps",
+              "Street Maps with Morgan"
+            ]
+          },
+          "20": {
+            "title": [
+              "Restauro",
+              "Oficina Restauro"
+            ]
+          },
+          "23": {
+            "room": [
+              "Varanda",
+              ""
+            ],
+            "bring": [
+              "",
+              "Material incluso"
+            ]
+          },
+          "24": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "room": [
+              "Sala Coral",
+              "Sala 7"
+            ]
+          },
+          "26": {
+            "title": [
+              "Weaving",
+              "Weaving with Max"
+            ]
+          },
+          "28": {
+            "bring": [
+              "",
+              "Supplies"
+            ]
+          }
+        }
+      },
+      "followUps": {
+        "attempts": 0,
+        "abstained": 0,
+        "accepted": 0
+      },
+      "specialistEffect": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "validationEffect": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": [
+          "6.room",
+          "20.title"
+        ]
+      },
+      "sameFirstPass": true,
+      "vsBase": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "rawVsBase": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "afterSpark": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": [
+          "6.room",
+          "20.title"
+        ]
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 13,
+              "hit": 13,
+              "expected": 14,
+              "proposed": 14,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 9,
+              "hit": 6,
+              "expected": 11,
+              "proposed": 11,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 12,
+              "hit": 9,
+              "expected": 11,
+              "proposed": 9,
+              "omitted": 2
+            },
+            "host": {
+              "exact": 13,
+              "hit": 10,
+              "expected": 11,
+              "proposed": 10,
+              "omitted": 1
+            },
+            "bring": {
+              "exact": 12,
+              "hit": 0,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 14,
+              "hit": 10,
+              "expected": 10,
+              "proposed": 10,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 14,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 14,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 46,
+            "hit": 25,
+            "expected": 34,
+            "proposed": 32,
+            "omitted": 3
+          },
+          "five": 6,
+          "needFive": 8,
+          "allValues": 6,
+          "errors": {
+            "4": {
+              "title": [
+                "Wood Turning",
+                "Wood Turning with Sasha"
+              ],
+              "room": [
+                "Red Studio",
+                ""
+              ]
+            },
+            "5": {
+              "title": [
+                "Wood Turning",
+                "Wood Turning with Sasha"
+              ],
+              "host": [
+                "Sasha",
+                ""
+              ]
+            },
+            "7": {
+              "status": [
+                "other",
+                "confirmed"
+              ]
+            },
+            "8": {
+              "title": [
+                "Seed Saving",
+                "Seed Saving with Taylor"
+              ],
+              "bring": [
+                "a folder",
+                "folder"
+              ]
+            },
+            "10": {
+              "room": [
+                "West Shed",
+                ""
+              ]
+            },
+            "11": {
+              "title": [
+                "Street Maps",
+                "Street Maps with Morgan"
+              ]
+            },
+            "13": {
+              "title": [
+                "Weaving",
+                "Weaving with Max"
+              ]
+            },
+            "14": {
+              "bring": [
+                "",
+                "Supplies"
+              ]
+            }
+          }
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 13,
+              "hit": 13,
+              "expected": 14,
+              "proposed": 14,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 11,
+              "hit": 8,
+              "expected": 11,
+              "proposed": 10,
+              "omitted": 1
+            },
+            "room": {
+              "exact": 11,
+              "hit": 8,
+              "expected": 11,
+              "proposed": 9,
+              "omitted": 2
+            },
+            "host": {
+              "exact": 10,
+              "hit": 7,
+              "expected": 11,
+              "proposed": 8,
+              "omitted": 3
+            },
+            "bring": {
+              "exact": 12,
+              "hit": 0,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 14,
+              "hit": 10,
+              "expected": 10,
+              "proposed": 10,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 14,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 14,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 44,
+            "hit": 23,
+            "expected": 34,
+            "proposed": 29,
+            "omitted": 6
+          },
+          "five": 6,
+          "needFive": 8,
+          "allValues": 6,
+          "errors": {
+            "1": {
+              "bring": [
+                "um caderno",
+                "caderno"
+              ]
+            },
+            "2": {
+              "title": [
+                "Paisagem Urbana",
+                "Paisagem Urbana com André"
+              ],
+              "host": [
+                "André",
+                ""
+              ]
+            },
+            "3": {
+              "host": [
+                "Paula",
+                ""
+              ]
+            },
+            "6": {
+              "title": [
+                "Tear Manual",
+                "Manual"
+              ],
+              "room": [
+                "Pátio",
+                ""
+              ],
+              "host": [
+                "Elisa",
+                ""
+              ]
+            },
+            "7": {
+              "host": [
+                "Sara",
+                "Sara conduz"
+              ]
+            },
+            "9": {
+              "title": [
+                "Restauro",
+                ""
+              ]
+            },
+            "11": {
+              "room": [
+                "Varanda",
+                ""
+              ],
+              "bring": [
+                "",
+                "Material incluso"
+              ]
+            },
+            "12": {
+              "status": [
+                "change",
+                "confirmed"
+              ],
+              "room": [
+                "Sala Coral",
+                "Sala 7"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "choice": {
+      "cost": {
+        "calls": 34,
+        "prompt": 7166,
+        "cached": 5351,
+        "generated": 774,
+        "seconds": 130.781,
+        "extract": 124.569,
+        "peakMiB": 1440.5
+      },
+      "raw": {
+        "byField": {
+          "status": {
+            "exact": 26,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 28,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 20,
+            "hit": 14,
+            "expected": 22,
+            "proposed": 22,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 23,
+            "hit": 17,
+            "expected": 22,
+            "proposed": 19,
+            "omitted": 3
+          },
+          "host": {
+            "exact": 23,
+            "hit": 17,
+            "expected": 22,
+            "proposed": 18,
+            "omitted": 4
+          },
+          "bring": {
+            "exact": 24,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 90,
+          "hit": 48,
+          "expected": 68,
+          "proposed": 63,
+          "omitted": 7
+        },
+        "five": 12,
+        "needFive": 16,
+        "allValues": 12,
+        "errors": {
+          "3": {
+            "bring": [
+              "um caderno",
+              "caderno"
+            ]
+          },
+          "5": {
+            "title": [
+              "Paisagem Urbana",
+              "Paisagem Urbana com André"
+            ],
+            "host": [
+              "André",
+              ""
+            ]
+          },
+          "6": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "room": [
+              "Red Studio",
+              "Red Studio 2027-05-14"
+            ]
+          },
+          "7": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "host": [
+              "Sasha",
+              ""
+            ]
+          },
+          "8": {
+            "host": [
+              "Paula",
+              ""
+            ]
+          },
+          "10": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "13": {
+            "title": [
+              "Seed Saving",
+              "Seed Saving with Taylor"
+            ],
+            "bring": [
+              "a folder",
+              "folder"
+            ]
+          },
+          "14": {
+            "title": [
+              "Tear Manual",
+              "Manual"
+            ],
+            "room": [
+              "Pátio",
+              ""
+            ],
+            "host": [
+              "Elisa",
+              ""
+            ]
+          },
+          "15": {
+            "host": [
+              "Sara",
+              "Sara conduz"
+            ]
+          },
+          "18": {
+            "room": [
+              "West Shed",
+              ""
+            ]
+          },
+          "19": {
+            "title": [
+              "Street Maps",
+              "Street Maps with Morgan"
+            ]
+          },
+          "20": {
+            "title": [
+              "Restauro",
+              "Oficina Restauro"
+            ]
+          },
+          "23": {
+            "room": [
+              "Varanda",
+              ""
+            ],
+            "bring": [
+              "",
+              "Material incluso"
+            ]
+          },
+          "24": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "room": [
+              "Sala Coral",
+              "Sala 7"
+            ]
+          },
+          "26": {
+            "title": [
+              "Weaving",
+              "Weaving with Max"
+            ]
+          },
+          "28": {
+            "bring": [
+              "",
+              "Supplies"
+            ]
+          }
+        }
+      },
+      "desk": {
+        "byField": {
+          "status": {
+            "exact": 26,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 28,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 26,
+            "hit": 20,
+            "expected": 22,
+            "proposed": 22,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 24,
+            "hit": 18,
+            "expected": 22,
+            "proposed": 19,
+            "omitted": 3
+          },
+          "host": {
+            "exact": 26,
+            "hit": 20,
+            "expected": 22,
+            "proposed": 21,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 26,
+            "hit": 2,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 28,
+            "hit": 20,
+            "expected": 20,
+            "proposed": 20,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 28,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "end": {
+            "exact": 28,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 102,
+          "hit": 60,
+          "expected": 68,
+          "proposed": 66,
+          "omitted": 4
+        },
+        "five": 19,
+        "needFive": 9,
+        "allValues": 19,
+        "errors": {
+          "6": {
+            "room": [
+              "Red Studio",
+              ""
+            ]
+          },
+          "7": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "host": [
+              "Sasha",
+              ""
+            ]
+          },
+          "10": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "14": {
+            "title": [
+              "Tear Manual",
+              "Manual"
+            ]
+          },
+          "15": {
+            "host": [
+              "Sara",
+              "Sara conduz"
+            ]
+          },
+          "18": {
+            "room": [
+              "West Shed",
+              ""
+            ]
+          },
+          "23": {
+            "room": [
+              "Varanda",
+              ""
+            ],
+            "bring": [
+              "",
+              "Material incluso"
+            ]
+          },
+          "24": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "room": [
+              "Sala Coral",
+              "Sala 7"
+            ]
+          },
+          "28": {
+            "bring": [
+              "",
+              "Supplies"
+            ]
+          }
+        }
+      },
+      "specialist": {
+        "byField": {
+          "status": {
+            "exact": 26,
+            "hit": 26,
+            "expected": 28,
+            "proposed": 28,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 20,
+            "hit": 14,
+            "expected": 22,
+            "proposed": 22,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 24,
+            "hit": 18,
+            "expected": 22,
+            "proposed": 20,
+            "omitted": 2
+          },
+          "host": {
+            "exact": 26,
+            "hit": 20,
+            "expected": 22,
+            "proposed": 21,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 24,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 94,
+          "hit": 52,
+          "expected": 68,
+          "proposed": 67,
+          "omitted": 3
+        },
+        "five": 13,
+        "needFive": 15,
+        "allValues": 13,
+        "errors": {
+          "3": {
+            "bring": [
+              "um caderno",
+              "caderno"
+            ]
+          },
+          "5": {
+            "title": [
+              "Paisagem Urbana",
+              "Paisagem Urbana com André"
+            ]
+          },
+          "6": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "room": [
+              "Red Studio",
+              "Red Studio 2027-05-14"
+            ]
+          },
+          "7": {
+            "title": [
+              "Wood Turning",
+              "Wood Turning with Sasha"
+            ],
+            "host": [
+              "Sasha",
+              ""
+            ]
+          },
+          "10": {
+            "status": [
+              "other",
+              "confirmed"
+            ]
+          },
+          "13": {
+            "title": [
+              "Seed Saving",
+              "Seed Saving with Taylor"
+            ],
+            "bring": [
+              "a folder",
+              "folder"
+            ]
+          },
+          "14": {
+            "title": [
+              "Tear Manual",
+              "Manual"
+            ]
+          },
+          "15": {
+            "host": [
+              "Sara",
+              "Sara conduz"
+            ]
+          },
+          "18": {
+            "room": [
+              "West Shed",
+              ""
+            ]
+          },
+          "19": {
+            "title": [
+              "Street Maps",
+              "Street Maps with Morgan"
+            ]
+          },
+          "20": {
+            "title": [
+              "Restauro",
+              "Oficina Restauro"
+            ]
+          },
+          "23": {
+            "room": [
+              "Varanda",
+              ""
+            ],
+            "bring": [
+              "",
+              "Material incluso"
+            ]
+          },
+          "24": {
+            "status": [
+              "change",
+              "confirmed"
+            ],
+            "room": [
+              "Sala Coral",
+              "Sala 7"
+            ]
+          },
+          "26": {
+            "title": [
+              "Weaving",
+              "Weaving with Max"
+            ]
+          },
+          "28": {
+            "bring": [
+              "",
+              "Supplies"
+            ]
+          }
+        }
+      },
+      "followUps": {
+        "attempts": 6,
+        "abstained": 1,
+        "accepted": 4
+      },
+      "specialistEffect": {
+        "fixed": [
+          "5.host",
+          "8.host",
+          "14.room",
+          "14.host"
+        ],
+        "regressed": [],
+        "recovered": [
+          "5.host",
+          "8.host",
+          "14.room",
+          "14.host"
+        ],
+        "changedWrong": []
+      },
+      "validationEffect": {
+        "fixed": [
+          "3.bring",
+          "5.title",
+          "6.title",
+          "13.title",
+          "13.bring",
+          "19.title",
+          "20.title",
+          "26.title"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": [
+          "6.room"
+        ]
+      },
+      "sameFirstPass": true,
+      "vsBase": {
+        "fixed": [
+          "3.bring",
+          "5.title",
+          "5.host",
+          "6.title",
+          "8.host",
+          "13.title",
+          "13.bring",
+          "14.room",
+          "14.host",
+          "19.title",
+          "20.title",
+          "26.title"
+        ],
+        "regressed": [],
+        "recovered": [
+          "5.host",
+          "8.host",
+          "14.room",
+          "14.host",
+          "20.title"
+        ],
+        "changedWrong": []
+      },
+      "rawVsBase": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "afterSpark": {
+        "fixed": [
+          "3.bring",
+          "5.title",
+          "5.host",
+          "6.title",
+          "8.host",
+          "13.title",
+          "13.bring",
+          "14.room",
+          "14.host",
+          "19.title",
+          "20.title",
+          "26.title"
+        ],
+        "regressed": [],
+        "recovered": [
+          "5.host",
+          "8.host",
+          "14.room",
+          "14.host"
+        ],
+        "changedWrong": [
+          "6.room"
+        ]
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 13,
+              "hit": 13,
+              "expected": 14,
+              "proposed": 14,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 13,
+              "hit": 10,
+              "expected": 11,
+              "proposed": 11,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 12,
+              "hit": 9,
+              "expected": 11,
+              "proposed": 9,
+              "omitted": 2
+            },
+            "host": {
+              "exact": 13,
+              "hit": 10,
+              "expected": 11,
+              "proposed": 10,
+              "omitted": 1
+            },
+            "bring": {
+              "exact": 13,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 14,
+              "hit": 10,
+              "expected": 10,
+              "proposed": 10,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 14,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 14,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 51,
+            "hit": 30,
+            "expected": 34,
+            "proposed": 32,
+            "omitted": 3
+          },
+          "five": 9,
+          "needFive": 5,
+          "allValues": 9,
+          "errors": {
+            "4": {
+              "room": [
+                "Red Studio",
+                ""
+              ]
+            },
+            "5": {
+              "title": [
+                "Wood Turning",
+                "Wood Turning with Sasha"
+              ],
+              "host": [
+                "Sasha",
+                ""
+              ]
+            },
+            "7": {
+              "status": [
+                "other",
+                "confirmed"
+              ]
+            },
+            "10": {
+              "room": [
+                "West Shed",
+                ""
+              ]
+            },
+            "14": {
+              "bring": [
+                "",
+                "Supplies"
+              ]
+            }
+          }
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 13,
+              "hit": 13,
+              "expected": 14,
+              "proposed": 14,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 13,
+              "hit": 10,
+              "expected": 11,
+              "proposed": 11,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 12,
+              "hit": 9,
+              "expected": 11,
+              "proposed": 10,
+              "omitted": 1
+            },
+            "host": {
+              "exact": 13,
+              "hit": 10,
+              "expected": 11,
+              "proposed": 11,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 13,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 14,
+              "hit": 10,
+              "expected": 10,
+              "proposed": 10,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 14,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 14,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 51,
+            "hit": 30,
+            "expected": 34,
+            "proposed": 34,
+            "omitted": 1
+          },
+          "five": 10,
+          "needFive": 4,
+          "allValues": 10,
+          "errors": {
+            "6": {
+              "title": [
+                "Tear Manual",
+                "Manual"
+              ]
+            },
+            "7": {
+              "host": [
+                "Sara",
+                "Sara conduz"
+              ]
+            },
+            "11": {
+              "room": [
+                "Varanda",
+                ""
+              ],
+              "bring": [
+                "",
+                "Material incluso"
+              ]
+            },
+            "12": {
+              "status": [
+                "change",
+                "confirmed"
+              ],
+              "room": [
+                "Sala Coral",
+                "Sala 7"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

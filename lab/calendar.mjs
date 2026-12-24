@@ -6,11 +6,18 @@ import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 
 const [dataset,folder,...arms]=process.argv.slice(2)
+const assisted=arms[0]==='--scripted-review'
+if (assisted) {
+  assert.deepEqual([dataset,...arms],['sealed','--scripted-review','choice'])
+  arms.shift()
+}
 const schedule=JSON.parse(fs.readFileSync(path.join('lab',dataset,'calendar.json'),'utf8'))
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true})
 try {
   for (const arm of arms) {
     const root=path.resolve(folder,arm)
+    const output=assisted?path.resolve(folder,'assisted'):root
+    if(assisted) fs.mkdirSync(output,{recursive:true})
     const page=await browser.newPage({offline:true,locale:'en-GB'})
     page.setDefaultTimeout(8000)
     const errors=[]
@@ -30,17 +37,29 @@ try {
     }
     for(const id of schedule.map(s=>s.id)){
       await open(id)
+      // Optional post-score simulation. Never run these edits for either measured arm.
+      if(assisted && (id===23 || id===28)){
+        if(id===23){
+          assert.equal(await byId('room').inputValue(),'')
+          await byId('room').fill('Varanda')
+        }
+        assert.equal(await byId('bring').inputValue(),id===23?'Material incluso':'Supplies')
+        await byId('bring').fill('')
+        await byId('note').fill(id===23?'Varanda is the venue. Materials are included.':'Supplies included. Nothing to bring.')
+      }
       if(await byId('approve').isDisabled()) continue
       await byId('approve').click()
       approved.push(id)
     }
     if(approved.length) {
-      const [file]=await Promise.all([page.waitForEvent('download'),byId('ics').click()])
-      await file.saveAs(path.join(root,'audit.ics'))
+      for(const name of assisted?['ics','csv','save']:['ics']) {
+        const [file]=await Promise.all([page.waitForEvent('download'),byId(name).click()])
+        await file.saveAs(path.join(output,name==='ics'?'audit.ics':file.suggestedFilename()))
+      }
     } else assert.ok(await byId('ics').isDisabled())
     assert.deepEqual(errors,[])
-    fs.writeFileSync(path.join(root,'audit.json'), JSON.stringify({count,ready,held,links,approved},null,2)+'\n')
-    console.log(arm, {count,ready,approved})
+    fs.writeFileSync(path.join(output,'audit.json'), JSON.stringify({count,ready,held,links,approved,assisted:assisted||undefined},null,2)+'\n')
+    console.log(path.basename(output), {count,ready,approved})
     await page.close()
   }
 } finally {await browser.close()}
