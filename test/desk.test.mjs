@@ -39,6 +39,19 @@ test('calendar-invalid and inverted sessions never pass',()=>{
     assert.ok(api.blockers(rows[0],rows).length)
   }
 })
+test('a source reference catches changed and unsupported titles without substring matches',()=>{
+  const rows=claims(), [a,b]=rows
+  a.fields.title='Arte'
+  b.status='change'
+  b.source='Mudança para Parte'
+  assert.deepEqual(api.conflicts(a,rows),[])
+  b.source='Mudança (apelido de Arte).'
+  for(const title of ['Art','']){
+    b.fields.title=title
+    assert.equal(api.conflicts(a,rows)[0].why,'Possible revision')
+    assert.equal(api.conflicts(b,rows)[0].why,'Possible revision')
+  }
+})
 test('changes and uncertainty require evidence of review',()=>{
   const rows=claims(), r=rows[0]
   r.fields.room='Updated'

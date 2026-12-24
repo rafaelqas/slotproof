@@ -92,7 +92,7 @@ def verify_exports(studio, exports):
 if __name__=='__main__':
     root=Path(sys.argv[1] if len(sys.argv)>1 else 'evidence')
     agenda=verify_run(root/'studio')
-    for label in ['repeat','holdout']:
+    for label in ['repeat','holdout','oficinas','oficinas-repeat']:
         if (root/label).exists():
             verify_run(root/label)
     verify_exports(agenda,root/'exports')

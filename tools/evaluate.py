@@ -7,6 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLD = json.loads((ROOT/'examples/gold.json').read_text(encoding='utf8'))
+GOLD['oficinas'] = json.loads((ROOT/'examples/oficinas-gold.json').read_text(encoding='utf8'))
 KEYS = ['status', 'title', 'room', 'host', 'bring']
 
 
@@ -84,4 +85,8 @@ if __name__=='__main__':
     def predictions(name):
         return [json.loads(r['raw']) for r in load(path/name,'trace.json')['records']]
     result['studio_repeat_equal']=predictions('studio')==predictions('repeat')
+    if (path/'oficinas').exists():
+        for name in ['oficinas','oficinas-repeat']:
+            result[name]=measure(path/name,'oficinas')
+        result['oficinas_repeat_equal']=predictions('oficinas')==predictions('oficinas-repeat')
     print(json.dumps(result,indent=2,ensure_ascii=False))
