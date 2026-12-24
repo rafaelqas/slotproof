@@ -1,0 +1,65 @@
+# SlotProof
+
+**Which Paper Fold should go on Saturday’s calendar?** The 09:40 notice clashes with Ink Lab. The update moves the class, but local Spark misses the new room. SlotProof keeps both claims, links them to the bulletin and makes the coordinator resolve the conflict before creating an event.
+
+[Illustrated walkthrough](docs/walkthrough.md) · [Measurements](docs/results.md) · [Review checklist](docs/review.md) · [Recorded output](evidence/studio/review.html)
+
+**Portuguese case study** · [When Foto means Fotografia](docs/portuguese.md) shows an observed failure and a second check that stops a stale workshop from appearing ready. Download the [Portuguese example](evidence/oficinas/review.html) to try it.
+
+![The workshop desk compares an overlapping slot with its source](evidence/images/02-conflict.png)
+
+## Try the delivered file
+
+Open [index.html](index.html) from the extracted folder for a local six-step visual tour with links to the real files.
+
+Download the source archive, extract it, and open **evidence/studio/review.html** in Chrome or Edge. It is a self-contained review of a recorded local run. It needs no server or model. GitHub's source viewer does not run HTML. The real extraction command below always starts a fresh local model process.
+
+1. Select notice 2, check notice 3, explain the supersession and exclude 2. Ink Lab is now free of the room clash.
+2. Inspect the raw Spark response for 3. Copy **Studio B** from line 6 into Room, explain the correction, then approve. Approve 1 and 6 after checking their highlighted spans.
+3. Leave 5 pending until its instructor and end time are verified. Exclude 4 and 7 with reasons. Preview **Run sheet** or download **Approved CSV** and **Download calendar**. The exports omit private notes. Check the calendar in a separate test calendar before importing.
+4. **Save decisions** writes a private JSON journal. **Restore** loads it into the same bulletin. Reopening 2 revokes conflicting approvals. Closing the page without saving discards edits.
+
+## Run local Spark on Windows x64
+
+Tested on Windows 10 Pro, Node 24.17.0 with npm, Git, PowerShell 7, curl.exe, uv 0.11.16, Python 3.12 and Chrome. Use Node 24.11 or newer in the 24.x series. The installer uses uv for Python and the pinned dependencies. Allow about 3 GB free on the project drive plus package caches. No inference service account or API token required.
+
+From the repository root in PowerShell, choose **one** setup command. The official model is **1,768,720,512 bytes**. The first option authorizes a download if the project copy and standard HF blob cache are absent. The second copies an existing file. Both verify its SHA-256. Setup downloads the pinned CPU runtime and Harness source, and installs packages in project folders.
+
+```powershell
+./setup.ps1 -DownloadModel
+# Or reuse the same weights
+./setup.ps1 -CachedModel 'E:\models\Spark-X2.6-1.7B-Q4_K_M.gguf'
+```
+
+Run with a new output directory. With no output argument the host creates a timestamped folder. Once installed, the application uses local files and IPv4 loopback only. Do not run setup again for an offline run.
+
+```powershell
+node run.mjs examples/studio.txt runs/my-day
+Invoke-Item ./runs/my-day/review.html
+```
+
+**Bring your own bulletin.** Use UTF-8 text, one notice per paragraph, separated by blank lines. Keep the session name, room, instructor, date and time together. Lines within a paragraph may be in any order. Use one ISO date and one same-day 24-hour range per notice. Keep updates and cancellations as separate paragraphs naming the workshop. No implicit date inheritance. For example,
+
+```text
+We meet on 2027-09-11, 10:30–11:30.
+Jo leads Print Care in Hall 2. Bring a towel.
+
+Update for Print Care with Jo on 2027-09-11. Moved to Hall 3, 10:30–11:30.
+```
+
+Use the desk to correct missing fields and document any outside confirmation. Every approval is explicit. The desk blocks cancelled, unrelated and malformed answers. For a mistaken hard exclusion, obtain a clarified notice and run it again. An edited title or an alias can hide a conflict. Review the whole bulletin, especially references without a repeated name. No automatic inbox access, synchronization or invitations.
+
+## How it runs
+
+* [run.mjs](run.mjs) pins the official [SparkACEHarness](https://github.com/XHToken/spark-ace-harness/tree/241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6) source. This headless host uses the upstream core directly. It starts llama-server on 127.0.0.1 with a per-run credential, opens the Harness **createEdgeModelGateway** and supplies its loopback address and temporary credential to the extract operation. No other model is called.
+* The upstream **StructuredSkillExecutor** and Python execution runtime prepare, authorize and execute the [skill contract](skill/operations.json). They check parameters and compare file snapshots before execution. The host restricts requested paths to the declared files in a fresh task directory. [extract](skill/workshop.py) sends each paragraph through the gateway. Local Spark classifies intent and extracts four quoted fields using a JSON schema. Only the source paragraph and fixed prompt enter inference. Gold labels are used only by the evaluator.
+* **deliver** reads source, trace and UI assets under a second receipt. It reconciles every paragraph, removes ungrounded field values, parses literal dates and times, and writes the desk, a private review CSV and agenda JSON. The host checks receipt hashes, invokes the Harness file and date checks on the CSV and verifies that the desk includes the source digest. Use a run only after the terminal reports verification and run.json exists.
+* [Desk rules](ui/logic.js) recompute overlapping rooms and instructors, and group competing titles. Time intervals are half-open. Separate venues may run in parallel. A correction, uncertain claim or source warning requires a note. A coordinator chooses what to release. No generated text is evaluated as code.
+
+## Inspect and reproduce
+
+See [technical review](docs/review.md) for tests, fresh runs and independent calendar verification. The repository includes small synthetic inputs and actual inference receipts. The run folders contain sensitive full-text records by design. Keep your own runs private. Model files, the upstream checkout and installed packages are excluded.
+
+## Attribution
+
+Original example notices and code for the HER Hack-Astron #10 challenge. Rafael ([@rafaelqas](https://github.com/rafaelqas)) supplied the application brief, goals and machine. OpenAI Codex assisted with research, design, code, synthetic data, labels, test execution, documentation and demo automation. The example review is scripted. See [dependency notes](docs/review.md) and [Apache-2.0](LICENSE).

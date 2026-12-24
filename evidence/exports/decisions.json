@@ -38,7 +38,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Ink Lab\",\"room\":\"Studio A\",\"host\":\"Ana\",\"bring\":\"gloves\"}",
-      "seconds": 7.625,
+      "seconds": 7,
       "original": {
         "title": "Ink Lab",
         "room": "Studio A",
@@ -88,7 +88,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Paper Fold\",\"room\":\"Studio A\",\"host\":\"Jo\",\"bring\":\"paper\"}",
-      "seconds": 3.563,
+      "seconds": 3.407,
       "original": {
         "title": "Paper Fold",
         "room": "Studio A",
@@ -136,7 +136,7 @@
         ]
       },
       "raw": "{\"status\":\"change\",\"title\":\"Paper Fold\",\"room\":\"\",\"host\":\"Jo\",\"bring\":\"paper\"}",
-      "seconds": 3.297,
+      "seconds": 3.203,
       "original": {
         "title": "Paper Fold",
         "room": "",
@@ -180,7 +180,7 @@
         ]
       },
       "raw": "{\"status\":\"cancelled\",\"title\":\"Clay Time\",\"room\":\"Studio B\",\"host\":\"\",\"bring\":\"\"}",
-      "seconds": 3.469,
+      "seconds": 3.656,
       "original": {
         "title": "Clay Time",
         "room": "Studio B",
@@ -224,7 +224,7 @@
         ]
       },
       "raw": "{\"status\":\"tentative\",\"title\":\"Book Arts\",\"room\":\"Studio C\",\"host\":\"\",\"bring\":\"\"}",
-      "seconds": 3.609,
+      "seconds": 3.312,
       "original": {
         "title": "Book Arts",
         "room": "Studio C",
@@ -274,7 +274,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Screen Print\",\"room\":\"Studio A\",\"host\":\"Ana\",\"bring\":\"apron\"}",
-      "seconds": 3.656,
+      "seconds": 3.454,
       "original": {
         "title": "Screen Print",
         "room": "Studio A",
@@ -309,7 +309,7 @@
       ],
       "spans": {},
       "raw": "{\"status\":\"other\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}",
-      "seconds": 2.5,
+      "seconds": 2.281,
       "original": {
         "title": "",
         "room": "",

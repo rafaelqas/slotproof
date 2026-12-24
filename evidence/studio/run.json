@@ -1,6 +1,6 @@
 {
   "info": {
-    "started": "2026-12-24T21:16:34.066Z",
+    "started": "2026-12-24T21:26:41.899Z",
     "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
     "model": "XHToken/Spark-X2.6-1.7B-GGUF",
     "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
@@ -20,7 +20,7 @@
     },
     "transport": "SparkACEHarness createEdgeModelGateway → llama-server, IPv4 loopback",
     "version": "version: 1.2.0-dev (build 13704, commit 0fd7adf8e)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
-    "devices": "Available devices:\r\n  (none)\r\n0.00.013.151 I load_backend: loaded RPC backend from <project>\\.local\\cpu\\ggml-rpc.dll\r\n0.00.058.788 I load_backend: loaded CPU backend from <project>\\.local\\cpu\\ggml-cpu-ivybridge.dll",
+    "devices": "Available devices:\r\n  (none)\r\n0.00.011.884 I load_backend: loaded RPC backend from <project>\\.local\\cpu\\ggml-rpc.dll\r\n0.00.045.559 I load_backend: loaded CPU backend from <project>\\.local\\cpu\\ggml-cpu-ivybridge.dll",
     "command": [
       "llama-server",
       "-m",
@@ -30,7 +30,7 @@
       "--host",
       "127.0.0.1",
       "--port",
-      "62227",
+      "62611",
       "-t",
       "8",
       "-tb",
@@ -47,17 +47,17 @@
       "off",
       "--no-context-shift"
     ],
-    "startupMs": 1756,
-    "extractMs": 30253,
-    "peakServerWorkingSetBytes": 1471565824,
+    "startupMs": 1519,
+    "extractMs": 28304,
+    "peakServerWorkingSetBytes": 1471246336,
     "runtime": [
-      "0.00.068.144 I srv    load_model: loading model 'Spark-X2.6-1.7B-Q4_K_M.gguf'",
-      "0.00.879.912 I cmn          init: llama threadpool init, n_threads = 8",
-      "0.01.587.363 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'",
-      "0.01.625.002 I srv  server_run_i: model loaded"
+      "0.00.054.805 I srv    load_model: loading model 'Spark-X2.6-1.7B-Q4_K_M.gguf'",
+      "0.00.804.359 I cmn          init: llama threadpool init, n_threads = 8",
+      "0.01.271.005 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'",
+      "0.01.289.518 I srv  server_run_i: model loaded"
     ],
-    "deliverMs": 4020,
-    "totalMs": 36433
+    "deliverMs": 3971,
+    "totalMs": 34289
   },
   "authorizations": [
     {
@@ -124,7 +124,7 @@
       "outputs": [
         {
           "path": "trace.json",
-          "sha256": "afa7bcfc0aea8fd98095b4d09a5c644d0dd33f7d92d0051d9579ee94c8591d29"
+          "sha256": "d43e9417628abbd3970d3eba899b920daa60f543d3f6f619fb6afda6ee5076f0"
         }
       ],
       "executor": [
@@ -161,7 +161,7 @@
         },
         {
           "path": "trace.json",
-          "sha256": "afa7bcfc0aea8fd98095b4d09a5c644d0dd33f7d92d0051d9579ee94c8591d29"
+          "sha256": "d43e9417628abbd3970d3eba899b920daa60f543d3f6f619fb6afda6ee5076f0"
         },
         {
           "path": "desk.html",
@@ -169,13 +169,13 @@
         },
         {
           "path": "logic.js",
-          "sha256": "6804272b699ff3e72917e3a26ea6fdf711670d7ebc9cbfde0e2f808cbea86198"
+          "sha256": "532e5bd32ea952bbd4f6e0394e6fa82ecc29a0d0f84a568afe841c690bca5d6f"
         }
       ],
       "outputs": [
         {
           "path": "review.html",
-          "sha256": "826f78a3fdc7b05b29caf72ca81b71e11c00e988403f9aae3e9a5bb0b5d08ac0"
+          "sha256": "a39b74a01bbc44801b60777d9505dacfbc78ed2ee750d443a2daa2432a893731"
         },
         {
           "path": "review.csv",
@@ -183,7 +183,7 @@
         },
         {
           "path": "agenda.json",
-          "sha256": "b991d57428e9013775f487920122dc0d26867a9ca53afe6209decd017992e33c"
+          "sha256": "208d0a5c9f969d4dcf268b446f3f6c6977caa3d19135634d3b93e671d7c150b6"
         }
       ],
       "executor": [
@@ -221,6 +221,6 @@
     "receipts": "verified",
     "csv": "pass",
     "notices": 7,
-    "htmlSha256": "826f78a3fdc7b05b29caf72ca81b71e11c00e988403f9aae3e9a5bb0b5d08ac0"
+    "htmlSha256": "a39b74a01bbc44801b60777d9505dacfbc78ed2ee750d443a2daa2432a893731"
   }
 }

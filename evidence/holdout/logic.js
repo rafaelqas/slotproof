@@ -11,6 +11,14 @@ globalThis.SlotProof = (() => {
     return rows.map(r=>({...r,original:{...r.fields},fields:{...r.fields},decision:'pending',note:''}))
   }
   const edited = row => Object.keys(row.fields).filter(k=>row.fields[k]!==row.original[k])
+  // A correction may shorten the name or fail span validation. Compare the old
+  // title with entire word sequences in the revision, never arbitrary substrings.
+  const words = s => s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(' ') || ''
+  function references(revision, original) {
+    if(!['change','cancelled'].includes(revision.status)) return false
+    const title=words(original.fields.title)
+    return !!title && (' '+words(revision.source||'')+' ').includes(' '+title+' ')
+  }
   function conflicts(row, rows) {
     const a = row.fields, matches = []
     for (const other of rows) {
@@ -20,6 +28,8 @@ globalThis.SlotProof = (() => {
       if (same('title') && (a.date===b.date || !a.date || !b.date ||
           [row,other].some(r=>['cancelled','change'].includes(r.status)))) {
         matches.push({id:other.id,why:'Competing notice'})
+      } else if(references(row,other)||references(other,row)) {
+        matches.push({id:other.id,why:'Possible revision'})
       }
       if (!a.date || a.date!==b.date || ![a.start,a.end,b.start,b.end].every(clock)) continue
       if (a.start < b.end && b.start < a.end) {

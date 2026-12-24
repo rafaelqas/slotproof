@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<title>SlotProof · A workshop moved</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ed;color:#153931;font:18px/1.55 "Segoe UI",sans-serif}
+header,main,footer{padding:28px max(5vw,calc(50vw - 540px))}
+header{background:#12342e;color:white}
+header strong{color:#d8fa74;font-size:23px}
+h1,h2{font:normal clamp(34px,5.5vw,66px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:28px 0 20px}
+h2{font-size:clamp(28px,3.5vw,42px)}
+p{max-width:750px}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-block:22px}
+a{color:#006451;text-underline-offset:4px}
+header a{color:white}
+header a:first-child{background:#d8fa74;color:#12342e;padding:10px 18px;border-radius:5px;font-weight:600;text-decoration:none}
+img{display:block;width:100%;height:auto;border:1px solid #bccbbb;border-radius:6px}
+section{padding-bottom:45px}
+small{font:600 14px Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+footer{border-top:1px solid #bdcdbe}
+@media print{section{break-inside:avoid}header{color:black}nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<strong>SlotProof</strong> &nbsp; / &nbsp; HER Hack-Astron #10
+<h1>Which Paper Fold belongs<br>on Saturday’s calendar?</h1>
+<p>Jo appears on two announcements for the same class. A volunteer needs the current room, the right time and a printable schedule. Follow the real local run below, then try the review yourself.</p>
+<nav><a href="evidence/studio/review.html">Open review desk →</a>
+<a href="evidence/studio/source.txt">Read the notices</a>
+<a href="evidence/exports/workshops.ics" download>Download checked ICS</a></nav>
+</header>
+<main>
+<section><small>01 &nbsp; Local inference</small><h2>The room Spark missed</h2>
+<p>The official 1.7B model recognized a change and left the new room blank. The panel reads the <a href="evidence/studio/trace.json">actual response</a> and <a href="evidence/studio/run.json">Harness receipts</a> on this Windows CPU run.</p>
+<img src="evidence/images/01-inference.png" alt="Spark returns a change with a blank room despite the mention of Studio B."></section>
+<section><small>02 &nbsp; Initial review</small><h2>Twenty minutes in the same room</h2>
+<p>Ink Lab runs until 10:00. The first Paper Fold poster starts at 09:40. Neither session is approved.</p>
+<img src="evidence/images/02-conflict.png" alt="Room overlap with notice 2."></section>
+<section><small>03 &nbsp; Source check</small><h2>Read the update before approving</h2>
+<p>Notice 3 points back to 2. Compare the room on line 6 to the original JSON. The desk will not accept an empty room.</p>
+<img src="evidence/images/03-omission.png" alt="Spark response and original source side by side in the review process."></section>
+<section><small>04 &nbsp; Scripted operator</small><h2>Keep the correction and its reason</h2>
+<p>The automated example excludes the superseded notice and enters Studio B. A coordinator performs these actions in live use. The <a href="evidence/exports/decisions.json">saved review</a> preserves the original fields. Book Arts still needs an end time.</p>
+<img src="evidence/images/04-correction.png" alt="A corrected room with a note citing the source line."></section>
+<section><small>05 &nbsp; Delivery</small><h2>Three workshops for the door</h2>
+<p>Only approved sessions appear in the printable programme, <a href="evidence/exports/approved.csv">approved CSV</a> and <a href="evidence/exports/workshops.ics" download>calendar</a>. The times are local to the venue.</p>
+<img src="evidence/images/05-programme.png" alt="Ink Lab, Paper Fold and Screen Print on the printable programme."></section>
+<section><small>06 &nbsp; Verification</small><h2>What survived the export?</h2>
+<p>A separate Python parser reopens the downloaded calendar. The <a href="evidence/exports/verification.txt">check</a> includes the correct time, room, instructor and materials for all three events.</p>
+<img src="evidence/images/06-verification.png" alt="Independent reader passes three events with no extras."></section>
+<section><small>Portuguese stress test</small><h2>Foto is short for Fotografia</h2>
+<p>Open notice 6 in the <a href="evidence/before/oficinas/review.html">earlier version</a>, then in the <a href="evidence/oficinas/review.html">revised version</a>. The old name inside notice 7 now triggers review even when the two titles differ. The four measured runs returned identical raw predictions.</p>
+<img src="evidence/images/alias-after.png" alt="A possible revision links Fotografia to Foto."></section>
+</main>
+<footer>Original synthetic scenarios. See README.md for installation and docs/results.md for methodology and limitations. No calendar account was accessed.</footer>
+</body></html>

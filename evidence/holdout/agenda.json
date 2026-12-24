@@ -38,7 +38,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Solar Toys\",\"room\":\"Loft 2\",\"host\":\"Ravi\",\"bring\":\"scissors\"}",
-      "seconds": 7.828
+      "seconds": 7.313
     },
     {
       "id": 2,
@@ -79,7 +79,7 @@
         ]
       },
       "raw": "{\"status\":\"change\",\"title\":\"Solar Toys\",\"room\":\"Loft 3\",\"host\":\"Ravi\",\"bring\":\"scissors\"}",
-      "seconds": 4.063
+      "seconds": 4.015
     },
     {
       "id": 3,
@@ -112,7 +112,7 @@
         ]
       },
       "raw": "{\"status\":\"cancelled\",\"title\":\"Music in the Park with June\",\"room\":\"Park Hall\",\"host\":\"\",\"bring\":\"\"}",
-      "seconds": 3.718
+      "seconds": 4.188
     },
     {
       "id": 4,
@@ -149,7 +149,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Colagem\",\"room\":\"Sala Azul\",\"host\":\"\",\"bring\":\"cola\"}",
-      "seconds": 3.813
+      "seconds": 3.828
     },
     {
       "id": 5,
@@ -188,7 +188,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Oficina de Papel com Rui\",\"room\":\"Sala Azul\",\"host\":\"Rui\",\"bring\":\"tesoura\"}",
-      "seconds": 4.734
+      "seconds": 4.547
     },
     {
       "id": 6,
@@ -210,7 +210,7 @@
       "flags": [],
       "spans": {},
       "raw": "{\"status\":\"tentative\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}",
-      "seconds": 2.735
+      "seconds": 2.719
     },
     {
       "id": 7,
@@ -245,7 +245,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Mending Circle with Noor\",\"room\":\"Bay 1\",\"host\":\"Noor\",\"bring\":\"\"}",
-      "seconds": 3.922
+      "seconds": 3.921
     },
     {
       "id": 8,
@@ -274,7 +274,7 @@
         ]
       },
       "raw": "{\"status\":\"tentative\",\"title\":\"Map Making\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}",
-      "seconds": 2.64
+      "seconds": 2.704
     },
     {
       "id": 9,
@@ -312,7 +312,7 @@
         ]
       },
       "raw": "{\"status\":\"tentative\",\"title\":\"Wire Art by Kim\",\"room\":\"Bay 3\",\"host\":\"Kim\",\"bring\":\"\"}",
-      "seconds": 4.172
+      "seconds": 4.109
     },
     {
       "id": 10,
@@ -347,7 +347,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Paper Boats\",\"room\":\"Bay 4\",\"host\":\"Kim\",\"bring\":\"\"}",
-      "seconds": 3.703
+      "seconds": 3.641
     },
     {
       "id": 11,
@@ -382,7 +382,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Field Notes\",\"room\":\"Loft 2\",\"host\":\"Luz\",\"bring\":\"\"}",
-      "seconds": 3.922
+      "seconds": 3.609
     },
     {
       "id": 12,
@@ -417,7 +417,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Clay Birds\",\"room\":\"Loft 1\",\"host\":\"June\",\"bring\":\"\"}",
-      "seconds": 3.719
+      "seconds": 3.656
     },
     {
       "id": 13,
@@ -454,7 +454,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Mosaic\",\"room\":\"Hall A\",\"host\":\"Ari\",\"bring\":\"\"}",
-      "seconds": 3.656
+      "seconds": 3.485
     },
     {
       "id": 14,
@@ -492,7 +492,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Drawing\",\"room\":\"Hall B\",\"host\":\"Ali\",\"bring\":\"\"}",
-      "seconds": 3.703
+      "seconds": 3.531
     },
     {
       "id": 15,
@@ -516,7 +516,7 @@
       ],
       "spans": {},
       "raw": "{\"status\":\"other\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}",
-      "seconds": 2.625
+      "seconds": 2.531
     },
     {
       "id": 16,
@@ -555,7 +555,7 @@
         ]
       },
       "raw": "{\"status\":\"confirmed\",\"title\":\"Print Basics\",\"room\":\"Hall C\",\"host\":\"Sam\",\"bring\":\"mat\"}",
-      "seconds": 3.703
+      "seconds": 3.578
     }
   ]
 }

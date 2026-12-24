@@ -52,12 +52,12 @@
         }
       ]
     ],
-    "extract_seconds": 30.253,
-    "total_seconds": 36.433,
-    "peak_server_MiB": 1403.4,
-    "median_request_seconds": 3.563,
+    "extract_seconds": 28.304,
+    "total_seconds": 34.289,
+    "peak_server_MiB": 1403.1,
+    "median_request_seconds": 3.407,
     "generated_tokens": 166,
-    "decode_tokens_per_second": 11.08
+    "decode_tokens_per_second": 10.99
   },
   "repeat": {
     "notices": 7,
@@ -112,12 +112,12 @@
         }
       ]
     ],
-    "extract_seconds": 28.258,
-    "total_seconds": 34.479,
-    "peak_server_MiB": 1403.0,
-    "median_request_seconds": 3.39,
+    "extract_seconds": 29.756,
+    "total_seconds": 36.232,
+    "peak_server_MiB": 1403.3,
+    "median_request_seconds": 3.5,
     "generated_tokens": 166,
-    "decode_tokens_per_second": 11.08
+    "decode_tokens_per_second": 11.1
   },
   "holdout": {
     "notices": 16,
@@ -216,12 +216,141 @@
         }
       ]
     ],
-    "extract_seconds": 64.875,
-    "total_seconds": 71.181,
-    "peak_server_MiB": 1403.6,
-    "median_request_seconds": 3.718,
+    "extract_seconds": 63.377,
+    "total_seconds": 69.403,
+    "peak_server_MiB": 1404.0,
+    "median_request_seconds": 3.649,
     "generated_tokens": 424,
-    "decode_tokens_per_second": 11.08
+    "decode_tokens_per_second": 10.76
   },
-  "studio_repeat_equal": true
+  "studio_repeat_equal": true,
+  "oficinas": {
+    "notices": 10,
+    "exact": {
+      "status": 9,
+      "title": 8,
+      "room": 9,
+      "host": 9,
+      "bring": 10
+    },
+    "all_five": 6,
+    "baseline_status": 6,
+    "expected_nonempty": 33,
+    "correct_nonempty": 29,
+    "proposed_nonempty": 31,
+    "unsupported": 1,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "title": [
+            "Gravura",
+            "Oficina Gravura"
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "room": [
+            "Ateliê",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "host": [
+            "Bia",
+            ""
+          ]
+        }
+      ],
+      [
+        9,
+        {
+          "status": [
+            "tentative",
+            "confirmed"
+          ],
+          "title": [
+            "Teatro",
+            "Teatro com Leo"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 42.72,
+    "total_seconds": 48.916,
+    "peak_server_MiB": 1388.3,
+    "median_request_seconds": 3.727,
+    "generated_tokens": 268,
+    "decode_tokens_per_second": 11.12
+  },
+  "oficinas-repeat": {
+    "notices": 10,
+    "exact": {
+      "status": 9,
+      "title": 8,
+      "room": 9,
+      "host": 9,
+      "bring": 10
+    },
+    "all_five": 6,
+    "baseline_status": 6,
+    "expected_nonempty": 33,
+    "correct_nonempty": 29,
+    "proposed_nonempty": 31,
+    "unsupported": 1,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "title": [
+            "Gravura",
+            "Oficina Gravura"
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "room": [
+            "Ateliê",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "host": [
+            "Bia",
+            ""
+          ]
+        }
+      ],
+      [
+        9,
+        {
+          "status": [
+            "tentative",
+            "confirmed"
+          ],
+          "title": [
+            "Teatro",
+            "Teatro com Leo"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 42.876,
+    "total_seconds": 48.834,
+    "peak_server_MiB": 1388.0,
+    "median_request_seconds": 3.726,
+    "generated_tokens": 268,
+    "decode_tokens_per_second": 11.01
+  },
+  "oficinas_repeat_equal": true
 }
