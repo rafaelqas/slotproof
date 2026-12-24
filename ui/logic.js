@@ -1,6 +1,8 @@
 // Pure functions shared by the offline desk and the test suite.
 globalThis.SlotProof = (() => {
-  const key = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+  // Compare in a folded form only. Quotes and approved fields retain their spelling.
+  const foldName = text => text.normalize('NFKD').toLowerCase().replace(/\p{Mn}/gu,'')
+  const key = text => foldName(text).replace(/[^\p{L}\p{N}]/gu,'')
   const clock = value => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
   function validDate(value) {
     if (!/^[1-9]\d{3}-\d\d-\d\d$/.test(value)) return false
@@ -13,9 +15,11 @@ globalThis.SlotProof = (() => {
   const edited = row => Object.keys(row.fields).filter(k=>row.fields[k]!==row.original[k])
   // A correction may shorten the name or fail span validation. Compare the old
   // title with entire word sequences in the revision, never arbitrary substrings.
-  const words = s => s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join(' ') || ''
+  const words = s => foldName(s).match(/[\p{L}\p{N}]+/gu)?.join(' ') || ''
+  const revisionCue = row => ['change','cancelled'].includes(row.status) ||
+    row.flags.some(f=>f==='Check withdrawal language'||f==='Check for an earlier version')
   function references(revision, original) {
-    if(!['change','cancelled'].includes(revision.status)) return false
+    if(!revisionCue(revision)) return false
     const title=words(original.fields.title)
     return !!title && (' '+words(revision.source||'')+' ').includes(' '+title+' ')
   }
@@ -25,7 +29,7 @@ globalThis.SlotProof = (() => {
     if(later.id<=earlier.id || ['other','invalid','cancelled'].includes(earlier.status)) return ''
     const a=later.original, b=earlier.original
     const same=k=>key(a[k]) && key(a[k])===key(b[k])
-    const revision=['change','cancelled'].includes(later.status)
+    const revision=revisionCue(later)
     if(same('title') && (revision || same('date'))) return 'Same workshop name'
     if(references(later,{fields:b})) return 'Earlier title in this notice'
     const sentence=' '+words(later.source||'')+' '
@@ -51,7 +55,7 @@ globalThis.SlotProof = (() => {
       const b = other.fields
       const same = k => key(a[k]) && key(a[k])===key(b[k])
       if (same('title') && (a.date===b.date || !a.date || !b.date ||
-          [row,other].some(r=>['cancelled','change'].includes(r.status)))) {
+          [row,other].some(revisionCue))) {
         matches.push({id:other.id,why:'Competing notice'})
       } else if(references(row,other)||references(other,row)||link(row,other)||link(other,row)) {
         matches.push({id:other.id,why:'Possible revision'})
@@ -81,7 +85,8 @@ globalThis.SlotProof = (() => {
     if (!selected.length) throw Error('No approved sessions')
     return selected.sort((a,b)=>(a.fields.date+a.fields.start).localeCompare(b.fields.date+b.fields.start))
   }
-  const escape = value => value.replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[,;]/g,'\\$&')
+  const escape = value => value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'')
+    .replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[,;]/g,'\\$&')
   function fold(line) {
     const encoder = new TextEncoder()
     let length = 0, out = ''

@@ -77,5 +77,6 @@ input.changed{border-color:#ac4c12;background:#fff9ea}
 .actions .primary{margin-left:auto}
 #why,footer,.hint{font-size:14px;color:#526961;margin-top:8px}
 footer{padding-bottom:30px}
+#revoked:not(:empty){margin-bottom:14px;padding:10px 14px;background:#fff1df;color:#743a12;border-left:4px solid #c55c15}
 @media(max-width:850px){.desk{grid-template-columns:1fr;gap:12px}nav{max-height:240px}#ref{display:none}#detail{padding:14px}#summary span:last-child{margin-left:0}.heading{margin-block:14px}}
 @media(max-width:520px){label,label.wide{grid-column:span 3}label:first-child,label:nth-child(3){grid-column:span 6}header{gap:6px}button,header button,select{padding:8px;font-size:13px}.actions{gap:6px}.row{flex-wrap:wrap}#summary{gap:6px 12px}header strong{font-size:20px}i{width:20px}}

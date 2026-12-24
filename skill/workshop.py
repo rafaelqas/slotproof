@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import time
+import unicodedata
 
 from jsonschema import validate, ValidationError
 
@@ -245,7 +246,11 @@ def normalize(item, number, checks=None):
         flags.append("Check withdrawal language")
     if re.search(r"\b(?:tentative|maybe|might|possibly|waiting|pending|a confirmar|TBC|TBD)\b|\?", source, re.I):
         flags.append("Check uncertainty")
-    if re.search(r"\b(?:moved|moving|instead|rescheduled|update|changed|correction)\b", source, re.I):
+    # Delivery only. Keep model inputs, original accents and span offsets intact.
+    cue_text = ''.join(c for c in unicodedata.normalize('NFD', source) if not unicodedata.combining(c))
+    if re.search(r"\b(?:moved|moving|instead|rescheduled|update|changed?|correction|"
+                 r"mudancas?|mudou|transferid[ao]s?|remarcad[ao]s?|alterad[ao]s?|alteracao|"
+                 r"reagendad[ao]s?|correcao|atualizacao|nova sala|novo horario)\b", cue_text, re.I):
         flags.append("Check for an earlier version")
     if len(times) == 2 and not re.search(r"\d:\d\d\s*(?:[-–—]|to|until|às)\s*\d{1,2}:\d\d", source, re.I):
         flags.append("Check time pairing")

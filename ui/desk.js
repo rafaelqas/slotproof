@@ -54,6 +54,19 @@ function checks(row) {
   }
   return section
 }
+// Revalidate every accepted row on edits, resets and decisions. Never reinstate
+// an approval automatically, even if a later keystroke removes the collision.
+function revokeBlocked() {
+  const revoked=[]
+  for(const item of rows) if(item.decision==='accepted' && api.blockers(item,rows).length) {
+    item.decision='pending'
+    revoked.push('#'+item.id)
+  }
+  if(revoked.length) {
+    $('revoked').textContent='Returned to review after a conflict: '+revoked.join(', ')+'. Check again before approving.'
+    $('detail').querySelector('.comparison')?.replaceWith(comparison(selected()))
+  }
+}
 function refresh() {
   const accepted=rows.filter(r=>r.decision==='accepted')
   const excluded=rows.filter(r=>r.decision==='excluded')
@@ -109,9 +122,8 @@ function decide(action) {
     return
   }
   r.decision=action
-  // Reopening an obsolete claim can invalidate a previously accepted one.
-  for(const item of rows) if(item.decision==='accepted' && api.blockers(item,rows).length)
-    item.decision='pending'
+  $('revoked').textContent=''
+  revokeBlocked()
   if(!visible(r)) current=rows.find(visible)?.id??r.id
   if(!visible(selected())) $('filter').value='all'
   render()
@@ -143,7 +155,8 @@ function render() {
     input.disabled=locked
     input.classList.toggle('changed',api.edited(r).includes(k))
     input.oninput=()=>{
-      r.fields[k]=input.value.trim()
+      r.fields[k]=input.value.replace(/\0/g,'').trim()
+      revokeBlocked()
       input.classList.toggle('changed',api.edited(r).includes(k))
       validate()
     }
@@ -170,7 +183,11 @@ function render() {
   const why=el('p')
   why.id='why'
   why.setAttribute('role','status')
-  actions.append(reopen,exclude,button('Reset fields',()=>{r.fields={...r.original};render()}),approve)
+  actions.append(reopen,exclude,button('Reset fields',()=>{
+    r.fields={...r.original}
+    revokeBlocked()
+    render()
+  }),approve)
   actions.children[2].hidden=locked
   pane.replaceChildren(head,quote,checks(r),raw,comparison(r),alerts,grid,label,why,actions)
   validate()
@@ -207,7 +224,11 @@ $('close').onclick=()=>$('sheet').close()
 $('print').onclick=()=>window.print()
 $('ics').onclick=()=>download('workshops.ics',api.calendar(rows,data.sourceHash),'text/calendar')
 $('csv').onclick=()=>download('approved.csv',api.csv(rows),'text/csv')
-$('save').onclick=()=>download('decisions.json',JSON.stringify({sourceHash:data.sourceHash,rows},null,2),'application/json')
+$('save').onclick=()=>{
+  revokeBlocked()
+  refresh()
+  download('decisions.json',JSON.stringify({sourceHash:data.sourceHash,rows},null,2),'application/json')
+}
 $('load').onclick=()=>$('file').click()
 $('file').onchange=async()=>{
   try {
@@ -218,14 +239,19 @@ $('file').onchange=async()=>{
       const v=saved.rows[r.id-1]
       if(v.id!==r.id||v.raw!==r.raw||v.status!==r.status||typeof v.note!=='string'||!['pending','accepted','excluded'].includes(v.decision)) throw Error()
       for(const k of Object.keys(names)) {
-        if(v.original[k]!==r.original[k] || typeof v.fields[k]!=='string'||/[\r\n\0]/.test(v.fields[k])) throw Error()
+        if(v.original[k]!==r.original[k] || typeof v.fields[k]!=='string' ||
+           (v.fields[k]!==r.original[k] && /[\r\n\0]/.test(v.fields[k]))) throw Error()
         r.fields[k]=v.fields[k]
       }
       r.note=v.note
       r.decision=v.decision
     }
     if(restored.some(r=>r.decision==='accepted'&&api.blockers(r,restored).length||r.decision==='excluded'&&!r.note.trim())) throw Error()
-    if(confirm('Replace current decisions with this saved review?')) { rows=restored;choose(1) }
+    if(confirm('Replace current decisions with this saved review?')) {
+      rows=restored
+      $('revoked').textContent=''
+      choose(1)
+    }
   } catch {alert('Cannot restore this review. Check its source and decisions.')}
   $('file').value=''
 }

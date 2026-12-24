@@ -13,6 +13,16 @@ class TestGrounding(unittest.TestCase):
                     finish='stop',seconds=1)
         return w.normalize(item,1)
 
+    def test_pt_update_is_independent_of_model_status(self):
+        for phrase in ('Mudança de horário', 'Mudanca de sala', 'MUDANC\u0327A',
+                       'Remarcada', 'horário alterado', 'transferido', 'Nova sala',
+                       'Alteração de data', 'Reagendada', 'Mudou para'):
+            with self.subTest(phrase=phrase):
+                row=self.row(phrase+' para Barro, apelido de Ceramica')
+                self.assertEqual(row['status'],'confirmed')
+                self.assertIn('Check for an earlier version',row['flags'])
+        self.assertNotIn('Check for an earlier version',self.row('Oficina de barro na sala nova')['flags'])
+
     def test_invented_room_is_removed(self):
         r=self.row('🎨 Jo leads ink',title='ink',room='Bay 4',host='Jo')
         self.assertEqual(r['fields']['room'],'')
