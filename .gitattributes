@@ -3,3 +3,4 @@
 *.ics -text
 *.csv -text
 evidence/** -text whitespace=cr-at-eol
+trials/** -text whitespace=cr-at-eol
