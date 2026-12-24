@@ -69,10 +69,16 @@ def verify_exports(studio, exports):
     require([r['id'] for r in rows if r['decision']=='accepted']==[1,3,6],'Wrong approval set')
     require(rows[1]['decision']=='excluded','Old slot still open')
     require(rows[2]['fields']['room']=='Studio B' and 'Studio B' in rows[2]['source'],'Wrong move')
+    v2='checks' in studio['rows'][2]
+    if v2:
+        require(all(r['original']==r['fields'] for r in rows),'Unexpected field edit in scripted review')
+        require(json.loads(rows[2]['raw'])['room']=='','Expected first-pass omission')
+        require(any(json.loads(c['raw'])['answer']=='Studio B' for c in studio['rows'][2]['checks']),'No model recovery')
+        print('PASS  Spark recovered Studio B. No fields were typed by the scripted reviewer.')
     expected=[
         (1,'Ink Lab','Studio A','09:00','10:00','Ana','gloves'),
         (3,'Paper Fold','Studio B','10:15','11:00','Jo','paper'),
-        (6,'Screen Print','Studio A','14:00','15:00','Ana','apron'),
+        (6,'Screen Print','Studio A','14:00','15:00','Ana','an apron' if v2 else 'apron'),
     ]
     raw=(exports/'workshops.ics').read_bytes()
     require(raw.endswith(b'\r\n') and all(len(line)<=75 for line in raw.split(b'\r\n')),'Invalid folding')

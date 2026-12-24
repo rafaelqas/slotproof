@@ -6,7 +6,8 @@ import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 
-const root=path.resolve(process.argv[2]??'evidence')
+const root=path.resolve(process.argv[2]??'trials/demo')
+assert.notEqual(root,path.resolve('evidence'),'Keep the approved demo immutable')
 const studio=path.join(root,'studio')
 const images=path.join(root,'images')
 const exportsDir=path.join(root,'exports')
@@ -36,13 +37,16 @@ try {
   await notice(3)
   assert.match(await on('alerts').textContent(),/Competing notice/)
   assert.ok(await on('approve').isDisabled())
+  assert.equal(await on('room').inputValue(),'Studio B')
+  assert.match(await page.locator('.checks').innerText(),/Studio B/)
+  assert.match(await page.locator('.comparison').innerText(),/Studio A/)
   await page.locator('summary').click()
-  await capture('03-omission')
+  await capture('03-recovery')
   await notice(2)
   await on('note').fill('Superseded by the move in notice 3. Same class and instructor.')
   await on('exclude').click()
   await notice(3)
-  await on('room').fill('Studio B')
+  assert.equal(await on('room').inputValue(),'Studio B')
   assert.ok(await on('approve').isDisabled())
   await on('note').fill('Line 6 explicitly moves Paper Fold to Studio B at 10:15. Old slot excluded.')
   await on('approve').click()
@@ -56,7 +60,7 @@ try {
   await notice(5)
   assert.ok(await on('approve').isDisabled())
   await notice(3)
-  await capture('04-correction')
+  await capture('04-confirmation')
   for(const id of ['save','csv','ics']) await download(id)
   await on('preview').click()
   assert.equal(await page.locator('article').count(),3)
@@ -90,15 +94,18 @@ try {
     await capture(name)
   }
   const record=trace.records[2]
-  await report('One move, one missing room',
+  const check=trace.auxiliary.find(c=>c.notice===3&&c.key==='room')
+  assert.equal(JSON.parse(check.raw).answer,'Studio B')
+  await report('The room was there all along',
     '<h2>source.txt &nbsp; / &nbsp; notice 03 · line '+record.first+'</h2><pre>'+esc(record.text)+'</pre>'+
     '<h2>trace.json &nbsp; / &nbsp; '+esc(record.model)+' · '+record.seconds+' s · '+record.usage.completion_tokens+' generated tokens</h2>'+
-    '<pre>'+esc(record.raw)+'</pre>'+
+    '<pre>'+esc(record.raw)+'</pre><h2>Local follow-up · '+esc(check.question)+' · '+check.seconds+' s</h2>'+
+    '<pre>'+esc(JSON.stringify(check.options))+'  →  '+esc(check.raw)+'</pre>'+
     '<h2>run.json &nbsp; / &nbsp; SparkACEHarness '+info.harness.slice(0,10)+' · StructuredSkillExecutor</h2>'+
     '<p>'+esc(info.transport)+' · 8 CPU threads</p><pre>'+
     run.receipts.map(r=>esc(r.operation.padEnd(9)+' → '+r.outputs.map(v=>v.path).join(', ')+'    '+info[r.operation+'Ms']/1000+' s')).join('\n')+
     '\nReceipts '+esc(run.checks.receipts)+'   ·   CSV '+esc(run.checks.csv)+'   ·   '+run.checks.notices+' notices</pre>'+
-    '<code>'+esc(info.model)+' @ '+esc(info.revision)+'</code><footer>Evidence rendered from the recorded files. The blank room is Spark’s original output.</footer>','01-inference')
+    '<code>'+esc(info.model)+' @ '+esc(info.revision)+'</code><footer>Recorded responses from the same model. An empty string is an allowed abstention.</footer>','01-inference')
   const ics=fs.readFileSync(path.join(exportsDir,'workshops.ics'),'utf8')
   const event=ics.split('BEGIN:VEVENT')[2].split('END:VEVENT')[0]
   await report('Reopen the calendar',
