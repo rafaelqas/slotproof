@@ -35,13 +35,8 @@ if (!(Test-Path $model)) {
 }
 Test-SlotDigest $model $digest
 $commit = '241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6'
-if (!(Test-Path .local/harness)) {
-    git init -q .local/harness
-    git -C .local/harness fetch --depth 1 https://github.com/XHToken/spark-ace-harness.git $commit
-    if ($LASTEXITCODE) {throw 'Harness fetch failed'}
-    git -C .local/harness checkout -q --detach FETCH_HEAD
-}
-if ((git -C .local/harness rev-parse HEAD) -ne $commit) {throw 'Harness version mismatch'}
+. ./tools/harness.ps1
+Initialize-SlotHarness .local/harness $commit 'https://github.com/XHToken/spark-ace-harness.git'
 $zip = 'llama-b13704-bin-win-cpu-x64.zip'
 Invoke-SlotFetch "https://github.com/ggml-org/llama.cpp/releases/download/b13704/$zip" ".local/$zip" '91751962adc1cdb3ec0d0bdf4e9daee210e28072ce4cc67722fb165a2374256b'
 if (!(Test-Path .local/cpu/llama-server.exe)) {Expand-Archive ".local/$zip" .local/cpu}
