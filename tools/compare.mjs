@@ -5,9 +5,10 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 
-const root=path.resolve(process.argv[2]||'trials/maintenance')
+const root=path.resolve(process.argv[2]||'runs/portuguese')
 const pre=path.resolve(process.argv[3]||'evidence/before')
 assert.notEqual(root.toLowerCase(),path.resolve('evidence').toLowerCase(),'Keep historical results immutable')
+assert.notEqual(root.toLowerCase(),path.resolve('trials/maintenance').toLowerCase(),'Keep V2.1 immutable')
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
 try {
   const page=await browser.newPage({offline:true,viewport:{width:1320,height:1020},locale:'en-GB'})

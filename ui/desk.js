@@ -3,6 +3,7 @@ const api = globalThis.SlotProof
 const data = JSON.parse($('data').textContent)
 let rows = api.begin(data.rows), current = 1
 const names = {title:'Workshop',host:'Instructor',date:'Date',start:'Start',end:'End',room:'Room',bring:'Bring'}
+const checkName = key => key==='slot'?'Time range':names[key]||'Intent'
 const selected = () => rows[current-1]
 const pad = id => String(id).padStart(2,'0')
 function el(tag,text,cls) {
@@ -45,10 +46,13 @@ function checks(row) {
   for(const action of row.changes) {
     const line=el('div',undefined,'check')
     const record=el('div')
-    record.append(el('b',names[action.key]||'Intent'),el('span',action.reason))
+    record.append(el('b',checkName(action.key)),el('span',action.reason))
     const result=el('div')
-    if(action.applied) result.append(el('del',action.before||'Missing'),' → ',el('strong',action.proposed))
-    else result.append(el('span',action.proposed?'Kept original':'No supported answer'))
+    const provided=action.key==='bring' && !action.proposed && action.applied
+    if(action.applied) {
+      const old=action.before||(action.key==='slot'?'Two ranges':'Missing')
+      result.append(el('del',old),' → ',el('strong',provided?'Provided on site':action.proposed))
+    } else result.append(el('span',action.proposed?'Kept original':'No supported answer'))
     line.append(record,result)
     section.append(line)
   }
@@ -88,7 +92,7 @@ function refresh() {
     b.setAttribute('aria-current',String(current===r.id))
     const f=r.fields, label=el('span')
     label.append(el('b',f.title||'Untitled notice'),el('span',[f.date,f.start,f.room].filter(Boolean).join(' · ')||'No slot','time'))
-    if(r.changes?.length) label.append(el('span','↳ '+r.changes.map(c=>names[c.key]||'Intent').join(', ')+' checked','extra'))
+    if(r.changes?.length) label.append(el('span','↳ '+[...new Set(r.changes.map(c=>checkName(c.key)))].join(', ')+' checked','extra'))
     const alert=api.blockers(r,rows).length||r.flags.length
     const [tag,cls]=r.decision==='accepted'?['Approved','ok']:r.decision==='excluded'?['Excluded','']:alert?['Check','warn']:['Ready','']
     b.append(el('small',pad(r.id)),label,el('span',tag,'tag '+cls))
@@ -142,7 +146,9 @@ function render() {
   })
   const raw=el('details')
   raw.append(el('summary','Spark response · first pass '+r.seconds.toFixed(1)+' s'),el('pre',r.raw))
-  for(const c of r.checks||[]) raw.append(el('b',c.question+' · '+c.seconds.toFixed(1)+' s'),el('pre',c.raw))
+  for(const c of r.checks||[]) {
+    raw.append(el('b',checkName(c.key)+' · '+c.seconds.toFixed(1)+' s'),el('pre',c.request),el('pre',c.raw))
+  }
   const alerts=el('div',undefined,'alert')
   alerts.id='alerts'
   const grid=el('div',undefined,'grid')

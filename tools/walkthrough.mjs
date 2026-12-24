@@ -6,8 +6,8 @@ import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 
-const root=path.resolve(process.argv[2]??'trials/maintenance')
-for(const archived of ['evidence','trials/demo'])
+const root=path.resolve(process.argv[2]??'trials/advanced/tour')
+for(const archived of ['evidence','trials/demo','trials/maintenance'])
   assert.notEqual(root.toLowerCase(),path.resolve(archived).toLowerCase(),'Keep archived demos immutable')
 const studio=path.join(root,'studio')
 const images=path.join(root,'images')
@@ -46,9 +46,9 @@ try {
   await notice(2)
   await on('note').fill('Superseded by the move in notice 3. Same class and instructor.')
   await on('exclude').click()
-  // "Take it off" also links Clay Time to its neighbour. Check the subject first.
+  // "Take it off" belongs to the explicitly named Clay Time cancellation.
   await notice(3)
-  assert.match(await on('alerts').textContent(),/Possible revision/)
+  assert.doesNotMatch(await on('alerts').textContent(),/Possible revision/)
   await notice(4)
   assert.ok(await on('approve').isDisabled())
   await on('note').fill('Lines 8–9 withdraw Clay Time, not Paper Fold.')

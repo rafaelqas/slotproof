@@ -65,6 +65,8 @@ pre{overflow-wrap:anywhere;white-space:pre-wrap;background:var(--ink);color:#f3f
 .check span{font-size:13px;display:block;color:#4d655c}
 .check strong{background:var(--acid);padding:2px 4px}
 .check del{color:#855342}
+.check>div{min-width:0;overflow-wrap:anywhere}
+.check>div:last-child{text-align:right}
 .sibling{padding:10px 14px;background:#f8f6ea;border:1px solid #d8d6bd;margin-top:8px;font-size:15px}
 .sibling p{white-space:pre-wrap;margin-top:6px}
 .sibling button{font-size:13px;padding:4px 8px}

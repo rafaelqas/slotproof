@@ -42,11 +42,26 @@ fs.mkdirSync(directory)
 fs.writeFileSync(here('source.txt'),source)
 const runtime = path.join(harness,'resources','python')
 const executor = new StructuredSkillExecutor({directory:runtime})
+const skill = {id:'slotproof', executor:'operations.json'}
+const baseDirectory = path.join(root,'skill')
+// Use the same native manifest view for preflight and both operations.
+const {result:contract} = await executor.execute({skill,baseDirectory,operation:'describe'})
+const names = ['source.txt','trace.json','desk.html','logic.js','review.html','review.csv','agenda.json']
+const parameters = {
+  extract:{source:'source.txt',trace:'trace.json'},
+  deliver:Object.fromEntries(names.map(n=>[n,n]))
+}
+for(const [op,args] of Object.entries(parameters)){
+  const schema=contract[op]?.parameters
+  if(schema?.additionalProperties!==false || schema.required.length!==Object.keys(args).length ||
+      Object.entries(args).some(([key,value])=>!schema.required.includes(key)||schema.properties[key]?.const!==value))
+    throw Error('Incompatible Harness operation: '+op)
+}
 const abort = new AbortController()
 process.once('SIGINT',()=>abort.abort())
 const receipts = [], authorizations = []
 const info = {
-  started:new Date().toISOString(), harness:commit, model:'XHToken/Spark-X2.6-1.7B-GGUF',
+  started:new Date().toISOString(), harness:commit, contract, model:'XHToken/Spark-X2.6-1.7B-GGUF',
   revision, file:path.basename(weights), sha256:expected, cpu:os.cpus()[0].model.trim(),
   ramBytes:os.totalmem(), os:os.version(), build:os.release(), node:process.version,
   python:exec(python,['--version']), serverSha256:await hash(server),
@@ -72,7 +87,7 @@ async function operation(operation, parameters, environment) {
   const allowed = new Set(Object.values(parameters).map(here))
   const before = performance.now()
   const response = await executor.execute({
-    skill:{id:'slotproof', executor:'operations.json'},baseDirectory:path.join(root,'skill'),
+    skill,baseDirectory,
     operation,parameters,directory,python,environment,signal:abort.signal,
     authorize:async ({tool,targets}) => {
       if (targets.some(target => !allowed.has(target))) throw Error('Unexpected skill path')
@@ -115,9 +130,9 @@ try {
     await sleep(200)
   }
   info.startupMs = Math.round(performance.now()-start)
-  gateway = await createEdgeModelGateway({profile:{baseUrl:url+'/v1'},key,sampling:{temperature:0}})
+  gateway = await createEdgeModelGateway({profile:{baseUrl:url+'/v1'},key,sampling:{temperature:0},signal:abort.signal})
   console.log('Spark ready on CPU. Reading',path.basename(input),'through SparkACEHarness')
-  await operation('extract',{source:'source.txt',trace:'trace.json'},{
+  await operation('extract',parameters.extract,{
     ...env,SLOT_PORT:new URL(gateway.profile.baseUrl).port,SLOT_KEY:gateway.providerKey,SLOT_MODEL:model
   })
   info.peakServerWorkingSetBytes = Number(exec('powershell.exe',['-NoProfile','-Command',
@@ -131,8 +146,7 @@ info.runtime = logs.split('\n').filter(l=>/loading model '|threadpool init|n_ctx
   .map(l=>l.replaceAll(root,'<project>').replaceAll(local,'<runtime>').trim())
 fs.writeFileSync(here('desk.html'),desk)
 fs.writeFileSync(here('logic.js'),logic)
-const names = ['source.txt','trace.json','desk.html','logic.js','review.html','review.csv','agenda.json']
-await operation('deliver',Object.fromEntries(names.map(n=>[n,n])),env)
+await operation('deliver',parameters.deliver,env)
 const checks = {}
 for(const receipt of receipts) {
   for(const entry of [...receipt.inputs,...receipt.outputs]) {

@@ -36,7 +36,10 @@ globalThis.SlotProof = (() => {
     const pronoun=/\b(that|this|same|previous|it|its|essa|esse|esta|este|mesmo|mesma|anterior|dela|dele)\b/u.test(sentence)
     const mentionsHost=words(b.host) && sentence.includes(' '+words(b.host)+' ')
     if(!revision && !(pronoun && /\b(cancel\w*|moved|move|off|mudou|transferida|adiada|remarcada)\b/u.test(sentence))) return ''
-    if(a.title && !pronoun) return ''
+    // "Take it off" following a named cancellation usually refers to that
+    // same class. Do not join distinct named classes on a room and day alone.
+    const refersBack=/\b(?:that|this|same|previous|essa|esse|esta|este|mesma|mesmo)\s+(?:class|workshop|session|one|turma|oficina|aula|sessao|curso)\b/u.test(sentence)
+    if(a.title && !refersBack) return ''
     if(same('host') || mentionsHost) return 'Instructor in earlier notice'
     if(same('room') && same('date')) return 'Same room and date'
     if(pronoun && later.id===earlier.id+1) return 'Possible reference to preceding notice'

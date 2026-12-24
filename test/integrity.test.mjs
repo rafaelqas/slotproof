@@ -15,6 +15,16 @@ test('accent-insensitive comparisons preserve display values',()=>{
   rows[1].fields.title='Cera\u0302mica'
   assert.equal(api.conflicts(rows[1],rows)[0].why,'Competing notice')
 })
+test('an incidental pronoun in a named cancellation does not block the preceding workshop',()=>{
+  const rows=pair(), [first,next]=rows
+  next.status='cancelled'
+  next.fields.start='13:00'
+  next.fields.end='14:00'
+  next.source='Barro was cancelled. Please take it off the board.'
+  assert.deepEqual(api.conflicts(first,rows),[])
+  next.source='That class was cancelled. Please take it off the board.'
+  assert.equal(api.context(first,rows)[0]?.other.id,next.id)
+})
 for(const flag of ['Check withdrawal language','Check for an earlier version']){
   test(flag+' links a confirmed alias across dates and blocks the stale original',()=>{
     const rows=pair(),[old,update]=rows
