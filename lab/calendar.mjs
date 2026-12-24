@@ -11,7 +11,8 @@ if (assisted) {
   assert.deepEqual([dataset,...arms],['sealed','--scripted-review','choice'])
   arms.shift()
 }
-const schedule=JSON.parse(fs.readFileSync(path.join('lab',dataset,'calendar.json'),'utf8'))
+const scheduleFile=path.isAbsolute(dataset)?dataset:path.join('lab',dataset,'calendar.json')
+const schedule=JSON.parse(fs.readFileSync(scheduleFile,'utf8'))
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true})
 try {
   for (const arm of arms) {

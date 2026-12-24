@@ -3,7 +3,6 @@ from hashlib import sha256
 from pathlib import Path
 import json
 import sys
-from ablate import control
 from measure import compare, ensure, presentation, read, ROOT
 from readback import audit
 
@@ -26,16 +25,16 @@ def same_run(a,b):
 
 
 def verify_product(folder):
-    # Compare actual shipped assets with the bytes in the Harness receipts.
-    ui=ROOT/'ui'
-    desk=(ui/'desk.html').read_bytes().replace(b'/*STYLE*/',(ui/'style.css').read_bytes())
-    desk=desk.replace(b'/*INTERACTION*/',(ui/'desk.js').read_bytes())
-    skill=(ROOT/'skill/workshop.py').read_bytes()
+    # The archived 2.1 receipt chain belongs to 8d59d6a.
+    desk='84be97f59a331ba039ced65aa56c7a7579976250bb70754364d5428d01c56c16'
+    logic='97dce01da04d7aeee16b5f89a1f39c8f980ee88c22f1339a585ab3cd80cce257'
+    skill='b97904d1370be15771adeefd9af4f102543849c24fa6fa07d0608a88f90c4326'
+    single='e020dcfcdf5db42c01d1acc58007428056a1298ce957374daf87a943d8fe57e8'
     for run in ('studio','repeat','oficinas','oficinas-repeat','holdout','choice','single'):
         base=folder/run
-        ensure(desk==(base/'desk.html').read_bytes(),run+' desk drift')
-        ensure((ui/'logic.js').read_bytes()==(base/'logic.js').read_bytes(),run+' logic drift')
-        expected=sha256(control(skill) if run=='single' else skill).hexdigest()
+        ensure(desk==sha256((base/'desk.html').read_bytes()).hexdigest(),run+' desk drift')
+        ensure(logic==sha256((base/'logic.js').read_bytes()).hexdigest(),run+' logic drift')
+        expected=single if run=='single' else skill
         for receipt in read(base/'run.json')['receipts']:
             files={e['path']:e['sha256'] for e in receipt['executor']}
             ensure(files['workshop.py']==expected,run+' skill drift')

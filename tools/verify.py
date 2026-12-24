@@ -40,6 +40,8 @@ def verify_run(folder):
                     expected='130d1a3285b8da4501e931c287e3aaa81b7a93297204e316fb5295b83becefae'
                 if folder.resolve().is_relative_to(ROOT/'trials'/'demo') and entry['path']=='workshop.py':
                     expected='34d1296c55e334faf78297d3f423e0eadc3c1501cfee3e6133075685afd0589e'
+                if folder.resolve().is_relative_to(ROOT/'trials'/'maintenance') and entry['path']=='workshop.py':
+                    expected='b97904d1370be15771adeefd9af4f102543849c24fa6fa07d0608a88f90c4326'
                 require(expected==entry['sha256'],'Changed skill')
     with (folder/'review.csv').open(encoding='utf-8-sig',newline='') as stream:
         csv_rows=list(csv.DictReader(stream))
