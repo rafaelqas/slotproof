@@ -48,7 +48,8 @@ def verify_run(folder):
             if row['fields'][k]:
                 a,b=row['spans'][k]
                 require(raw[a:b]==row['fields'][k],'Ungrounded '+k)
-    print(f'{folder.name}: {len(records)} notices, both receipt chains and field spans verified')
+    label=('before/' if folder.parent.name=='before' else '')+folder.name
+    print(f'{label}: {len(records)} notices, both receipt chains and field spans verified')
     return agenda
 
 
@@ -95,4 +96,7 @@ if __name__=='__main__':
     for label in ['repeat','holdout','oficinas','oficinas-repeat']:
         if (root/label).exists():
             verify_run(root/label)
+    if (root/'before').exists():
+        for label in ['oficinas','oficinas-repeat']:
+            verify_run(root/'before'/label)
     verify_exports(agenda,root/'exports')
