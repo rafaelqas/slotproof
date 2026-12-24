@@ -21,7 +21,39 @@ function choose(id) {
   if(!visible(selected())) $('filter').value='all'
   render()
 }
-function visible(r) {return $('filter').value==='all'||$('filter').value===r.decision}
+function visible(r) {
+  if($('filter').value==='checked') return !!r.changes?.length
+  if($('filter').value==='related') return !!api.context(r,rows).length
+  return $('filter').value==='all'||$('filter').value===r.decision
+}
+function comparison(row) {
+  const section=el('section',undefined,'comparison')
+  for(const {other,reason} of api.context(row,rows)){
+    const card=el('div',undefined,'sibling')
+    const title=el('div',undefined,'row')
+    title.append(el('small',reason+' · '+other.decision),
+      button('See #'+pad(other.id),()=>choose(other.id)))
+    card.append(title,el('p',other.source))
+    section.append(card)
+  }
+  return section
+}
+function checks(row) {
+  const section=el('section',undefined,'checks')
+  if(!row.changes?.length) return section
+  section.append(el('small','Field checks before review'))
+  for(const action of row.changes) {
+    const line=el('div',undefined,'check')
+    const record=el('div')
+    record.append(el('b',names[action.key]||'Intent'),el('span',action.reason))
+    const result=el('div')
+    if(action.applied) result.append(el('del',action.before||'Missing'),' → ',el('strong',action.proposed))
+    else result.append(el('span',action.proposed?'Kept original':'No supported answer'))
+    line.append(record,result)
+    section.append(line)
+  }
+  return section
+}
 function refresh() {
   const accepted=rows.filter(r=>r.decision==='accepted')
   const excluded=rows.filter(r=>r.decision==='excluded')
@@ -43,6 +75,7 @@ function refresh() {
     b.setAttribute('aria-current',String(current===r.id))
     const f=r.fields, label=el('span')
     label.append(el('b',f.title||'Untitled notice'),el('span',[f.date,f.start,f.room].filter(Boolean).join(' · ')||'No slot','time'))
+    if(r.changes?.length) label.append(el('span','↳ '+r.changes.map(c=>names[c.key]||'Intent').join(', ')+' checked','extra'))
     const alert=api.blockers(r,rows).length||r.flags.length
     const [tag,cls]=r.decision==='accepted'?['Approved','ok']:r.decision==='excluded'?['Excluded','']:alert?['Check','warn']:['Ready','']
     b.append(el('small',pad(r.id)),label,el('span',tag,'tag '+cls))
@@ -86,7 +119,7 @@ function decide(action) {
 function render() {
   const r=selected(), locked=r.decision!=='pending'
   const pane=$('detail'), head=el('div',undefined,'row')
-  head.append(el('small','Notice '+pad(r.id)+'  /  Lines '+r.lines.join('–')),el('span','Spark · '+r.status,'tag'))
+  head.append(el('small','Notice '+pad(r.id)+'  /  '+(r.lines[0]===r.lines[1]?'Line '+r.lines[0]:'Lines '+r.lines.join('–'))),el('span','Spark · '+r.status,'tag'))
   const quote=el('blockquote'), chars=Array.from(r.source)
   let mark
   chars.forEach((char,i)=>{
@@ -96,7 +129,8 @@ function render() {
     ;(mark||quote).append(char)
   })
   const raw=el('details')
-  raw.append(el('summary','Spark response · '+r.seconds.toFixed(1)+' s'),el('pre',r.raw))
+  raw.append(el('summary','Spark response · first pass '+r.seconds.toFixed(1)+' s'),el('pre',r.raw))
+  for(const c of r.checks||[]) raw.append(el('b',c.question+' · '+c.seconds.toFixed(1)+' s'),el('pre',c.raw))
   const alerts=el('div',undefined,'alert')
   alerts.id='alerts'
   const grid=el('div',undefined,'grid')
@@ -138,7 +172,7 @@ function render() {
   why.setAttribute('role','status')
   actions.append(reopen,exclude,button('Reset fields',()=>{r.fields={...r.original};render()}),approve)
   actions.children[2].hidden=locked
-  pane.replaceChildren(head,quote,raw,alerts,grid,label,why,actions)
+  pane.replaceChildren(head,quote,checks(r),raw,comparison(r),alerts,grid,label,why,actions)
   validate()
 }
 function download(name,text,type) {

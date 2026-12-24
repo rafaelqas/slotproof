@@ -19,6 +19,31 @@ globalThis.SlotProof = (() => {
     const title=words(original.fields.title)
     return !!title && (' '+words(revision.source||'')+' ').includes(' '+title+' ')
   }
+  // Retrieve source context, without copying old values into a new event.
+  // Original fields remain stable as the reviewer edits or excludes a notice.
+  function link(later, earlier) {
+    if(later.id<=earlier.id || ['other','invalid','cancelled'].includes(earlier.status)) return ''
+    const a=later.original, b=earlier.original
+    const same=k=>key(a[k]) && key(a[k])===key(b[k])
+    const revision=['change','cancelled'].includes(later.status)
+    if(same('title') && (revision || same('date'))) return 'Same workshop name'
+    if(references(later,{fields:b})) return 'Earlier title in this notice'
+    const sentence=' '+words(later.source||'')+' '
+    const pronoun=/\b(that|this|same|previous|it|its|essa|esse|esta|este|mesmo|mesma|anterior|dela|dele)\b/u.test(sentence)
+    const mentionsHost=words(b.host) && sentence.includes(' '+words(b.host)+' ')
+    if(!revision && !(pronoun && /\b(cancel\w*|moved|move|off|mudou|transferida|adiada|remarcada)\b/u.test(sentence))) return ''
+    if(a.title && !pronoun) return ''
+    if(same('host') || mentionsHost) return 'Instructor in earlier notice'
+    if(same('room') && same('date')) return 'Same room and date'
+    if(pronoun && later.id===earlier.id+1) return 'Possible reference to preceding notice'
+    return ''
+  }
+  function context(row,rows) {
+    return rows.flatMap(other=>{
+      const reason=link(row,other)||link(other,row)
+      return reason?[{other,reason}]:[]
+    })
+  }
   function conflicts(row, rows) {
     const a = row.fields, matches = []
     for (const other of rows) {
@@ -28,7 +53,7 @@ globalThis.SlotProof = (() => {
       if (same('title') && (a.date===b.date || !a.date || !b.date ||
           [row,other].some(r=>['cancelled','change'].includes(r.status)))) {
         matches.push({id:other.id,why:'Competing notice'})
-      } else if(references(row,other)||references(other,row)) {
+      } else if(references(row,other)||references(other,row)||link(row,other)||link(other,row)) {
         matches.push({id:other.id,why:'Possible revision'})
       }
       if (!a.date || a.date!==b.date || ![a.start,a.end,b.start,b.end].every(clock)) continue
@@ -87,5 +112,5 @@ globalThis.SlotProof = (() => {
     return '\ufeff'+[['notice',...keys],...approved(rows).map(r=>[r.id,...keys.map(k=>r.fields[k])])]
       .map(row=>row.map(safe).join(',')).join('\r\n')+'\r\n'
   }
-  return {begin,edited,validDate,conflicts,blockers,approved,calendar,csv}
+  return {begin,edited,validDate,context,conflicts,blockers,approved,calendar,csv}
 })()

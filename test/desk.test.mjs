@@ -52,6 +52,31 @@ test('a source reference catches changed and unsupported titles without substrin
     assert.equal(api.conflicts(b,rows)[0].why,'Possible revision')
   }
 })
+test('an implicit update links the prior notice without importing old details',()=>{
+  const rows=claims(), [a,b]=rows
+  b.original.title=b.fields.title=''
+  b.original.room=b.fields.room=''
+  b.original.host=b.fields.host=''
+  b.status='change'
+  b.source='That class is moving to 14:00.'
+  assert.equal(api.context(b,rows)[0].other.id,a.id)
+  assert.ok(api.conflicts(a,rows).some(c=>c.why==='Possible revision'))
+  a.decision='excluded'
+  assert.equal(api.context(b,rows).length,1)
+  assert.equal(b.fields.title,'')
+  assert.equal(b.fields.room,'')
+  assert.ok(api.blockers(b,rows).includes('Missing room'))
+})
+test('unrelated classes stay independent even with the same instructor',()=>{
+  const rows=claims(),[a,b]=rows
+  b.original.host=b.fields.host=a.fields.host
+  b.source='Correction: Lab 2 now runs at 15:00.'
+  b.status='change'
+  b.fields.start='15:00'
+  b.fields.end='16:00'
+  assert.deepEqual(api.context(a,rows),[])
+  assert.deepEqual(api.conflicts(a,rows),[])
+})
 test('changes and uncertainty require evidence of review',()=>{
   const rows=claims(), r=rows[0]
   r.fields.room='Updated'
