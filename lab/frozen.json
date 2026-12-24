@@ -1,8 +1,8 @@
 {
-  "revision": "e03797bc1e56a9aee82ddd11275a1a32b19feb7a",
+  "revision": "440c3f25764ba31845b8fac4c6a7d52ca2bb3f38",
   "files": {
     "run.mjs": "b5f1b51957db216f9633057da5fed6f0f6fa36969ce22821d01bcb47e7d94ab3",
-    "package.json": "67d1dea87446638ce861f3317810fdd4d904b4461d5f2f7a56d84f36afc221b9",
+    "package.json": "d31eed63b3beb21dc1cd519fce41cd771ef97319290e8dd0008896f4084cfa91",
     "skill/workshop.py": "f76fbf88552f7466471a979f6f254f85eed46f550c7007efff61d6f1db553f22",
     "skill/SKILL.md": "a8f4d66fe0427453fbcc950386cc0a6f96f4c3f90e1db3c1561a11e89e4a754a",
     "skill/operations.json": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908",
