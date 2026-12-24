@@ -52,6 +52,12 @@ try {
       await page.getByRole('button',{name:'Reset fields'}).click()
     }
     const approved=await ids()
+    if(!before){
+      assert.match(await field('revoked').textContent(),/#1\b/)
+      assert.deepEqual(approved,[3,6])
+      if(mode==='edit' && process.argv.includes('--record'))
+        await page.screenshot({path:join(root,'images/revoked.png'),fullPage:true})
+    }
     const saved=await save()
     const exportEnabled=await field('ics').isEnabled()
     await page.reload()
@@ -76,6 +82,15 @@ try {
       await field('title').fill('No clash')
       await field('room').fill('Outside')
       assert.deepEqual(await ids(),[3,6])
+      const manual=structuredClone(saved)
+      manual.rows[5].fields.bring='gloves\u0001 and an apron\u007f'
+      manual.rows[5].note='Edited material'
+      assert.equal(await restore(manual),'confirm')
+      const [clean]=await Promise.all([page.waitForEvent('download'),field('ics').click()])
+      const calendar=readFileSync(await clean.path(),'utf8')
+      assert.doesNotMatch(calendar,/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/)
+      assert.ok(calendar.includes('gloves and an apron'))
+      report[mode].controlCharactersRemoved=true
     }
     assert.deepEqual(errors,[])
     await page.close()

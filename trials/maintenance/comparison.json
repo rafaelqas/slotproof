@@ -1,0 +1,273 @@
+{
+  "sameFirstPass": true,
+  "results": [
+    {
+      "stage": "before",
+      "run": "oficinas",
+      "started": "2026-12-24T21:22:48.750Z",
+      "checks": [
+        {
+          "id": 1,
+          "blocked": true,
+          "reasons": "Competing notice · #2 · Room overlap · #2 · Host overlap · #2",
+          "alerts": "Competing notice with #2 GravuraRoom overlap with #2 GravuraHost overlap with #2 Gravura"
+        },
+        {
+          "id": 2,
+          "blocked": true,
+          "reasons": "Competing notice · #1 · Room overlap · #1 · Host overlap · #1",
+          "alerts": "Competing notice with #1 GravuraRoom overlap with #1 GravuraHost overlap with #1 Gravura"
+        },
+        {
+          "id": 3,
+          "blocked": true,
+          "reasons": "Missing title · Record a verification note",
+          "alerts": "Unsupported title"
+        },
+        {
+          "id": 4,
+          "blocked": true,
+          "reasons": "Missing room · Competing notice · #5",
+          "alerts": "Competing notice with #5 Bordado"
+        },
+        {
+          "id": 5,
+          "blocked": true,
+          "reasons": "Excluded from scheduling by Spark status · Missing room · Missing host · Check start and end · Competing notice · #4 · Record a verification note",
+          "alerts": "Check withdrawal languageCompeting notice with #4 Bordado"
+        },
+        {
+          "id": 6,
+          "blocked": false,
+          "reasons": "Compare all fields with the source before approving.",
+          "alerts": ""
+        },
+        {
+          "id": 7,
+          "blocked": true,
+          "reasons": "Record a verification note",
+          "alerts": ""
+        },
+        {
+          "id": 8,
+          "blocked": true,
+          "reasons": "Record a verification note",
+          "alerts": "Check clock or time zone"
+        },
+        {
+          "id": 9,
+          "blocked": true,
+          "reasons": "Supply a valid date · Record a verification note",
+          "alerts": "Check uncertainty"
+        },
+        {
+          "id": 10,
+          "blocked": true,
+          "reasons": "Check start and end · Record a verification note",
+          "alerts": "Multiple time optionsCheck uncertainty"
+        }
+      ]
+    },
+    {
+      "stage": "before",
+      "run": "oficinas-repeat",
+      "started": "2026-12-24T21:23:45.788Z",
+      "checks": [
+        {
+          "id": 1,
+          "blocked": true,
+          "reasons": "Competing notice · #2 · Room overlap · #2 · Host overlap · #2",
+          "alerts": "Competing notice with #2 GravuraRoom overlap with #2 GravuraHost overlap with #2 Gravura"
+        },
+        {
+          "id": 2,
+          "blocked": true,
+          "reasons": "Competing notice · #1 · Room overlap · #1 · Host overlap · #1",
+          "alerts": "Competing notice with #1 GravuraRoom overlap with #1 GravuraHost overlap with #1 Gravura"
+        },
+        {
+          "id": 3,
+          "blocked": true,
+          "reasons": "Missing title · Record a verification note",
+          "alerts": "Unsupported title"
+        },
+        {
+          "id": 4,
+          "blocked": true,
+          "reasons": "Missing room · Competing notice · #5",
+          "alerts": "Competing notice with #5 Bordado"
+        },
+        {
+          "id": 5,
+          "blocked": true,
+          "reasons": "Excluded from scheduling by Spark status · Missing room · Missing host · Check start and end · Competing notice · #4 · Record a verification note",
+          "alerts": "Check withdrawal languageCompeting notice with #4 Bordado"
+        },
+        {
+          "id": 6,
+          "blocked": false,
+          "reasons": "Compare all fields with the source before approving.",
+          "alerts": ""
+        },
+        {
+          "id": 7,
+          "blocked": true,
+          "reasons": "Record a verification note",
+          "alerts": ""
+        },
+        {
+          "id": 8,
+          "blocked": true,
+          "reasons": "Record a verification note",
+          "alerts": "Check clock or time zone"
+        },
+        {
+          "id": 9,
+          "blocked": true,
+          "reasons": "Supply a valid date · Record a verification note",
+          "alerts": "Check uncertainty"
+        },
+        {
+          "id": 10,
+          "blocked": true,
+          "reasons": "Check start and end · Record a verification note",
+          "alerts": "Multiple time optionsCheck uncertainty"
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "run": "oficinas",
+      "started": "2026-12-24T23:13:47.009Z",
+      "checks": [
+        {
+          "id": 1,
+          "blocked": true,
+          "reasons": "Competing notice · #2 · Room overlap · #2 · Host overlap · #2 · Competing notice · #3",
+          "alerts": "Competing notice with #2 GravuraRoom overlap with #2 GravuraHost overlap with #2 GravuraCompeting notice with #3 Gravura"
+        },
+        {
+          "id": 2,
+          "blocked": true,
+          "reasons": "Competing notice · #1 · Room overlap · #1 · Host overlap · #1 · Competing notice · #3",
+          "alerts": "Competing notice with #1 GravuraRoom overlap with #1 GravuraHost overlap with #1 GravuraCompeting notice with #3 Gravura"
+        },
+        {
+          "id": 3,
+          "blocked": true,
+          "reasons": "Competing notice · #1 · Competing notice · #2 · Record a verification note",
+          "alerts": "Check for an earlier versionCompeting notice with #1 GravuraCompeting notice with #2 Gravura"
+        },
+        {
+          "id": 4,
+          "blocked": true,
+          "reasons": "Competing notice · #5",
+          "alerts": "Competing notice with #5 Bordado"
+        },
+        {
+          "id": 5,
+          "blocked": true,
+          "reasons": "Excluded from scheduling by Spark status · Missing room · Missing host · Check start and end · Competing notice · #4 · Record a verification note",
+          "alerts": "Check withdrawal languageCompeting notice with #4 Bordado"
+        },
+        {
+          "id": 6,
+          "blocked": true,
+          "reasons": "Possible revision · #7",
+          "alerts": "Possible revision with #7 Foto"
+        },
+        {
+          "id": 7,
+          "blocked": true,
+          "reasons": "Possible revision · #6 · Record a verification note",
+          "alerts": "Check for an earlier versionPossible revision with #6 Fotografia"
+        },
+        {
+          "id": 8,
+          "blocked": true,
+          "reasons": "Record a verification note",
+          "alerts": "Check clock or time zone"
+        },
+        {
+          "id": 9,
+          "blocked": true,
+          "reasons": "Supply a valid date · Record a verification note",
+          "alerts": "Check uncertainty"
+        },
+        {
+          "id": 10,
+          "blocked": true,
+          "reasons": "Check start and end · Record a verification note",
+          "alerts": "Multiple time optionsCheck uncertainty"
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "run": "oficinas-repeat",
+      "started": "2026-12-24T23:14:55.461Z",
+      "checks": [
+        {
+          "id": 1,
+          "blocked": true,
+          "reasons": "Competing notice · #2 · Room overlap · #2 · Host overlap · #2 · Competing notice · #3",
+          "alerts": "Competing notice with #2 GravuraRoom overlap with #2 GravuraHost overlap with #2 GravuraCompeting notice with #3 Gravura"
+        },
+        {
+          "id": 2,
+          "blocked": true,
+          "reasons": "Competing notice · #1 · Room overlap · #1 · Host overlap · #1 · Competing notice · #3",
+          "alerts": "Competing notice with #1 GravuraRoom overlap with #1 GravuraHost overlap with #1 GravuraCompeting notice with #3 Gravura"
+        },
+        {
+          "id": 3,
+          "blocked": true,
+          "reasons": "Competing notice · #1 · Competing notice · #2 · Record a verification note",
+          "alerts": "Check for an earlier versionCompeting notice with #1 GravuraCompeting notice with #2 Gravura"
+        },
+        {
+          "id": 4,
+          "blocked": true,
+          "reasons": "Competing notice · #5",
+          "alerts": "Competing notice with #5 Bordado"
+        },
+        {
+          "id": 5,
+          "blocked": true,
+          "reasons": "Excluded from scheduling by Spark status · Missing room · Missing host · Check start and end · Competing notice · #4 · Record a verification note",
+          "alerts": "Check withdrawal languageCompeting notice with #4 Bordado"
+        },
+        {
+          "id": 6,
+          "blocked": true,
+          "reasons": "Possible revision · #7",
+          "alerts": "Possible revision with #7 Foto"
+        },
+        {
+          "id": 7,
+          "blocked": true,
+          "reasons": "Possible revision · #6 · Record a verification note",
+          "alerts": "Check for an earlier versionPossible revision with #6 Fotografia"
+        },
+        {
+          "id": 8,
+          "blocked": true,
+          "reasons": "Record a verification note",
+          "alerts": "Check clock or time zone"
+        },
+        {
+          "id": 9,
+          "blocked": true,
+          "reasons": "Supply a valid date · Record a verification note",
+          "alerts": "Check uncertainty"
+        },
+        {
+          "id": 10,
+          "blocked": true,
+          "reasons": "Check start and end · Record a verification note",
+          "alerts": "Multiple time optionsCheck uncertainty"
+        }
+      ]
+    }
+  ]
+}

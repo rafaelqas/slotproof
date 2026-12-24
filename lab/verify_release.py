@@ -1,7 +1,7 @@
 """Independent of inference, use the shipped traces to recompute release statistics."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from subprocess import check_call
+from subprocess import check_call, check_output
 from sys import executable
 import re
 import csv
@@ -10,6 +10,7 @@ from measure import read, compare, ensure
 from check import check
 from readback import audit
 from field_report import table
+from integrity import report
 
 root=Path(__file__).resolve().parents[1]
 for file in (root/'trials').rglob('run.json'):
@@ -55,10 +56,17 @@ for name,arms in [('diagnostic',['base','roles','targeted','choice']),('sealed',
             new=Path(d)/'fixture'
             check_call([executable,'-I','-B',str(root/'lab'/'make_bank.py'),lock['seed'],str(new)])
             ensure(lock==read(new/'lock.json'),'Fixture regeneration mismatch')
+maintenance=root/'trials'/'maintenance'
+first=check_output([executable,'-X','utf8',str(root/'tools/evaluate.py'),str(maintenance)])
+ensure(json.loads(first)==read(maintenance/'first-pass.json'),'Five-run first-pass drift')
+ensure(json.loads(json.dumps(report(maintenance)))==read(maintenance/'integrity.json'),
+       'Maintenance report drift')
+print('Verified current UI, skill hashes, replication, live control and delivery comparison')
+check_call([executable,'-X','utf8',str(root/'tools'/'verify.py'),str(maintenance)])
 check_call([executable,'-X','utf8',str(root/'tools'/'verify.py'),str(root/'trials'/'demo')])
 check_call([executable,'-X','utf8',str(root/'tools'/'verify.py'),str(root/'evidence')])
 for md in [root/'README.md',*(root/'docs').glob('*.md'),root/'trials/sealed/scores.md']:
     for href in re.findall(r'\]\(([^)]+)\)',md.read_text(encoding='utf8')):
         if '://' not in href:
             ensure((md.parent/href.split('#')[0]).exists(),f'Broken link {href} in {md.name}')
-print('OK: paired results, frozen bank, both demo revisions and local document links')
+print('OK: paired results, frozen bank, all three demo revisions and local document links')

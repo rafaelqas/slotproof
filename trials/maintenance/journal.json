@@ -1,0 +1,20 @@
+{
+  "edit": {
+    "approved": [
+      3,
+      6
+    ],
+    "exportEnabled": true,
+    "restore": "confirm",
+    "controlCharactersRemoved": true
+  },
+  "reset": {
+    "approved": [
+      3,
+      6
+    ],
+    "exportEnabled": true,
+    "restore": "confirm",
+    "controlCharactersRemoved": true
+  }
+}

@@ -6,8 +6,9 @@ import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 
-const root=path.resolve(process.argv[2]??'trials/demo')
-assert.notEqual(root,path.resolve('evidence'),'Keep the approved demo immutable')
+const root=path.resolve(process.argv[2]??'trials/maintenance')
+for(const archived of ['evidence','trials/demo'])
+  assert.notEqual(root.toLowerCase(),path.resolve(archived).toLowerCase(),'Keep archived demos immutable')
 const studio=path.join(root,'studio')
 const images=path.join(root,'images')
 const exportsDir=path.join(root,'exports')

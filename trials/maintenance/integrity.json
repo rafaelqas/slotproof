@@ -1,0 +1,469 @@
+{
+  "integrity": {
+    "sameModelAnswers": true,
+    "sameDeliveredValues": true,
+    "changedFlags": {
+      "16": {
+        "before": [],
+        "after": [
+          "Check for an earlier version"
+        ]
+      },
+      "24": {
+        "before": [],
+        "after": [
+          "Check for an earlier version"
+        ]
+      },
+      "26": {
+        "before": [],
+        "after": [
+          "Check for an earlier version"
+        ]
+      }
+    },
+    "v2": {
+      "held": 22,
+      "ready": [
+        1,
+        3,
+        13,
+        24,
+        25,
+        28
+      ],
+      "referenceTargets": 4,
+      "linked": [
+        7,
+        12,
+        16,
+        18
+      ],
+      "expected": 6,
+      "exported": 5,
+      "correct": 4,
+      "omitted": [
+        23
+      ],
+      "unexpected": [],
+      "wrong": {
+        "28": [
+          "Bookbinding",
+          "Annex 3",
+          "2027-05-14",
+          "09:30",
+          "10:20",
+          "Host: Paz\nBring: Supplies"
+        ]
+      }
+    },
+    "maintenance": {
+      "held": 23,
+      "ready": [
+        1,
+        3,
+        13,
+        25,
+        28
+      ],
+      "referenceTargets": 4,
+      "linked": [
+        7,
+        12,
+        16,
+        18
+      ],
+      "expected": 6,
+      "exported": 5,
+      "correct": 4,
+      "omitted": [
+        23
+      ],
+      "unexpected": [],
+      "wrong": {
+        "28": [
+          "Bookbinding",
+          "Annex 3",
+          "2027-05-14",
+          "09:30",
+          "10:20",
+          "Host: Paz\nBring: Supplies"
+        ]
+      }
+    }
+  },
+  "inference": {
+    "identicalFirstPass": true,
+    "single": {
+      "byField": {
+        "status": {
+          "exact": 26,
+          "hit": 26,
+          "expected": 28,
+          "proposed": 28,
+          "omitted": 0
+        },
+        "title": {
+          "exact": 25,
+          "hit": 19,
+          "expected": 22,
+          "proposed": 22,
+          "omitted": 0
+        },
+        "room": {
+          "exact": 23,
+          "hit": 17,
+          "expected": 22,
+          "proposed": 18,
+          "omitted": 4
+        },
+        "host": {
+          "exact": 23,
+          "hit": 17,
+          "expected": 22,
+          "proposed": 18,
+          "omitted": 4
+        },
+        "bring": {
+          "exact": 26,
+          "hit": 2,
+          "expected": 2,
+          "proposed": 4,
+          "omitted": 0
+        },
+        "date": {
+          "exact": 28,
+          "hit": 20,
+          "expected": 20,
+          "proposed": 20,
+          "omitted": 0
+        },
+        "start": {
+          "exact": 28,
+          "hit": 16,
+          "expected": 16,
+          "proposed": 16,
+          "omitted": 0
+        },
+        "end": {
+          "exact": 28,
+          "hit": 16,
+          "expected": 16,
+          "proposed": 16,
+          "omitted": 0
+        }
+      },
+      "nonempty": {
+        "exact": 97,
+        "hit": 55,
+        "expected": 68,
+        "proposed": 62,
+        "omitted": 8
+      },
+      "five": 17,
+      "needFive": 11,
+      "allValues": 17,
+      "errors": {
+        "5": {
+          "title": [
+            "Paisagem Urbana",
+            "Paisagem Urbana com André"
+          ],
+          "host": [
+            "André",
+            ""
+          ]
+        },
+        "6": {
+          "room": [
+            "Red Studio",
+            ""
+          ]
+        },
+        "7": {
+          "title": [
+            "Wood Turning",
+            "Wood Turning with Sasha"
+          ],
+          "host": [
+            "Sasha",
+            ""
+          ]
+        },
+        "8": {
+          "host": [
+            "Paula",
+            ""
+          ]
+        },
+        "10": {
+          "status": [
+            "other",
+            "confirmed"
+          ]
+        },
+        "14": {
+          "title": [
+            "Tear Manual",
+            "Manual"
+          ],
+          "room": [
+            "Pátio",
+            ""
+          ],
+          "host": [
+            "Elisa",
+            ""
+          ]
+        },
+        "15": {
+          "host": [
+            "Sara",
+            "Sara conduz"
+          ]
+        },
+        "18": {
+          "room": [
+            "West Shed",
+            ""
+          ]
+        },
+        "23": {
+          "room": [
+            "Varanda",
+            ""
+          ],
+          "bring": [
+            "",
+            "Material incluso"
+          ]
+        },
+        "24": {
+          "status": [
+            "change",
+            "confirmed"
+          ],
+          "room": [
+            "Sala Coral",
+            "Sala 7"
+          ]
+        },
+        "28": {
+          "bring": [
+            "",
+            "Supplies"
+          ]
+        }
+      }
+    },
+    "full": {
+      "byField": {
+        "status": {
+          "exact": 26,
+          "hit": 26,
+          "expected": 28,
+          "proposed": 28,
+          "omitted": 0
+        },
+        "title": {
+          "exact": 26,
+          "hit": 20,
+          "expected": 22,
+          "proposed": 22,
+          "omitted": 0
+        },
+        "room": {
+          "exact": 24,
+          "hit": 18,
+          "expected": 22,
+          "proposed": 19,
+          "omitted": 3
+        },
+        "host": {
+          "exact": 26,
+          "hit": 20,
+          "expected": 22,
+          "proposed": 21,
+          "omitted": 1
+        },
+        "bring": {
+          "exact": 26,
+          "hit": 2,
+          "expected": 2,
+          "proposed": 4,
+          "omitted": 0
+        },
+        "date": {
+          "exact": 28,
+          "hit": 20,
+          "expected": 20,
+          "proposed": 20,
+          "omitted": 0
+        },
+        "start": {
+          "exact": 28,
+          "hit": 16,
+          "expected": 16,
+          "proposed": 16,
+          "omitted": 0
+        },
+        "end": {
+          "exact": 28,
+          "hit": 16,
+          "expected": 16,
+          "proposed": 16,
+          "omitted": 0
+        }
+      },
+      "nonempty": {
+        "exact": 102,
+        "hit": 60,
+        "expected": 68,
+        "proposed": 66,
+        "omitted": 4
+      },
+      "five": 19,
+      "needFive": 9,
+      "allValues": 19,
+      "errors": {
+        "6": {
+          "room": [
+            "Red Studio",
+            ""
+          ]
+        },
+        "7": {
+          "title": [
+            "Wood Turning",
+            "Wood Turning with Sasha"
+          ],
+          "host": [
+            "Sasha",
+            ""
+          ]
+        },
+        "10": {
+          "status": [
+            "other",
+            "confirmed"
+          ]
+        },
+        "14": {
+          "title": [
+            "Tear Manual",
+            "Manual"
+          ]
+        },
+        "15": {
+          "host": [
+            "Sara",
+            "Sara conduz"
+          ]
+        },
+        "18": {
+          "room": [
+            "West Shed",
+            ""
+          ]
+        },
+        "23": {
+          "room": [
+            "Varanda",
+            ""
+          ],
+          "bring": [
+            "",
+            "Material incluso"
+          ]
+        },
+        "24": {
+          "status": [
+            "change",
+            "confirmed"
+          ],
+          "room": [
+            "Sala Coral",
+            "Sala 7"
+          ]
+        },
+        "28": {
+          "bring": [
+            "",
+            "Supplies"
+          ]
+        }
+      }
+    },
+    "change": {
+      "fixed": [
+        "5.title",
+        "5.host",
+        "8.host",
+        "14.room",
+        "14.host"
+      ],
+      "regressed": [],
+      "recovered": [
+        "5.host",
+        "8.host",
+        "14.room",
+        "14.host"
+      ],
+      "changedWrong": []
+    },
+    "calendarSingle": {
+      "held": 23,
+      "ready": [
+        1,
+        3,
+        13,
+        25,
+        28
+      ],
+      "referenceTargets": 4,
+      "linked": [
+        7,
+        12,
+        16,
+        18
+      ],
+      "expected": 6,
+      "exported": 5,
+      "correct": 4,
+      "omitted": [
+        23
+      ],
+      "unexpected": [],
+      "wrong": {
+        "28": [
+          "Bookbinding",
+          "Annex 3",
+          "2027-05-14",
+          "09:30",
+          "10:20",
+          "Host: Paz\nBring: Supplies"
+        ]
+      }
+    },
+    "cost": {
+      "single": {
+        "calls": 28,
+        "prompt": 6013,
+        "cached": 4671,
+        "generated": 733,
+        "seconds": 111.171,
+        "extract": 105.22,
+        "peakMiB": 1389.4
+      },
+      "choice": {
+        "calls": 34,
+        "prompt": 7166,
+        "cached": 5351,
+        "generated": 774,
+        "seconds": 131.994,
+        "extract": 125.846,
+        "peakMiB": 1440.9
+      }
+    }
+  }
+}

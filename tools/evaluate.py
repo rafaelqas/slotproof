@@ -59,7 +59,10 @@ def measure(folder, label):
                     filled += 1
                     if value.strip() not in record['text']:
                         unsupported += 1
-                        assert row['fields'][k]=='' and 'Unsupported '+k in row['flags']
+                        if row['fields'][k]:
+                            assert any(c['key']==k and c['applied'] for c in row['changes'])
+                        else:
+                            assert 'Unsupported '+k in row['flags']
                 if row['fields'][k]:
                     a,b = row['spans'][k]
                     assert record['text'][a:b]==row['fields'][k]

@@ -1,0 +1,226 @@
+{
+  "info": {
+    "started": "2026-12-24T23:14:55.461Z",
+    "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "file": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz",
+    "ramBytes": 34295250944,
+    "os": "Windows 10 Pro",
+    "build": "10.0.19045",
+    "node": "v24.17.0",
+    "python": "Python 3.12.10",
+    "serverSha256": "f47b1d8f3d84cecea11cc2ed4ae0e44ff204373a2a67c51502fc93294b474366",
+    "sampler": {
+      "seed": 17,
+      "temperature": 0,
+      "enable_thinking": false
+    },
+    "transport": "SparkACEHarness createEdgeModelGateway → llama-server, IPv4 loopback",
+    "version": "version: 1.2.0-dev (build 13704, commit 0fd7adf8e)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "devices": "Available devices:\r\n  (none)\r\n0.00.015.854 I load_backend: loaded RPC backend from <project>\\.local\\cpu\\ggml-rpc.dll\r\n0.00.064.521 I load_backend: loaded CPU backend from <project>\\.local\\cpu\\ggml-cpu-ivybridge.dll",
+    "command": [
+      "llama-server",
+      "-m",
+      "Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "--alias",
+      "Spark-X2.6-1.7B-Q4_K_M",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "49639",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-ngl",
+      "0",
+      "-c",
+      "4096",
+      "-np",
+      "1",
+      "--offline",
+      "--no-webui",
+      "--reasoning",
+      "off",
+      "--no-context-shift"
+    ],
+    "startupMs": 1716,
+    "extractMs": 52212,
+    "peakServerWorkingSetBytes": 1509666816,
+    "runtime": [
+      "0.00.098.745 I srv    load_model: loading model 'Spark-X2.6-1.7B-Q4_K_M.gguf'",
+      "0.00.954.983 I cmn          init: llama threadpool init, n_threads = 8",
+      "0.01.516.150 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'",
+      "0.01.541.953 I srv  server_run_i: model loaded"
+    ],
+    "deliverMs": 3664,
+    "totalMs": 58022
+  },
+  "authorizations": [
+    {
+      "operation": "extract",
+      "tool": "read",
+      "files": [
+        "source.txt"
+      ]
+    },
+    {
+      "operation": "extract",
+      "tool": "write",
+      "files": [
+        "trace.json"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "source.txt"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "trace.json"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "desk.html"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "logic.js"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "write",
+      "files": [
+        "review.html",
+        "review.csv",
+        "agenda.json"
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "version": 1,
+      "inputs": [
+        {
+          "path": "source.txt",
+          "sha256": "59ad2b06ca503772f7a60817c6171e9c26c6d540ec36a745862c79283534623c"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "trace.json",
+          "sha256": "b22e635e7ebbfe4eba59ca38a5e3c5a56dff7a3c66fb8ed41d95b55541cefd68"
+        }
+      ],
+      "executor": [
+        {
+          "path": "operations.json",
+          "sha256": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908"
+        },
+        {
+          "path": "workshop.py",
+          "sha256": "b97904d1370be15771adeefd9af4f102543849c24fa6fa07d0608a88f90c4326"
+        },
+        {
+          "path": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "path": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ],
+      "operation": "extract",
+      "parameters": {
+        "source": "source.txt",
+        "trace": "trace.json"
+      },
+      "mutations": []
+    },
+    {
+      "version": 1,
+      "inputs": [
+        {
+          "path": "source.txt",
+          "sha256": "59ad2b06ca503772f7a60817c6171e9c26c6d540ec36a745862c79283534623c"
+        },
+        {
+          "path": "trace.json",
+          "sha256": "b22e635e7ebbfe4eba59ca38a5e3c5a56dff7a3c66fb8ed41d95b55541cefd68"
+        },
+        {
+          "path": "desk.html",
+          "sha256": "84be97f59a331ba039ced65aa56c7a7579976250bb70754364d5428d01c56c16"
+        },
+        {
+          "path": "logic.js",
+          "sha256": "97dce01da04d7aeee16b5f89a1f39c8f980ee88c22f1339a585ab3cd80cce257"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "review.html",
+          "sha256": "8b47d146dd2fccc0cbbfc841d895d8900cb5edd234c31810f71353e90499bd33"
+        },
+        {
+          "path": "review.csv",
+          "sha256": "7676cd47cca099b4dd8d805c6b0a5a2119a6354da73a58a38be9024a291da5cd"
+        },
+        {
+          "path": "agenda.json",
+          "sha256": "7b2273a9e03756ec4eb5c92232764959dc4dc8eaa95c8fe374ea4a8673d874af"
+        }
+      ],
+      "executor": [
+        {
+          "path": "operations.json",
+          "sha256": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908"
+        },
+        {
+          "path": "workshop.py",
+          "sha256": "b97904d1370be15771adeefd9af4f102543849c24fa6fa07d0608a88f90c4326"
+        },
+        {
+          "path": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "path": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ],
+      "operation": "deliver",
+      "parameters": {
+        "source.txt": "source.txt",
+        "trace.json": "trace.json",
+        "desk.html": "desk.html",
+        "logic.js": "logic.js",
+        "review.html": "review.html",
+        "review.csv": "review.csv",
+        "agenda.json": "agenda.json"
+      },
+      "mutations": []
+    }
+  ],
+  "checks": {
+    "receipts": "verified",
+    "csv": "pass",
+    "notices": 10,
+    "htmlSha256": "8b47d146dd2fccc0cbbfc841d895d8900cb5edd234c31810f71353e90499bd33"
+  }
+}

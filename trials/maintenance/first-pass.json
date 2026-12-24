@@ -1,0 +1,356 @@
+{
+  "studio": {
+    "notices": 7,
+    "exact": {
+      "status": 7,
+      "title": 7,
+      "room": 6,
+      "host": 5,
+      "bring": 6
+    },
+    "all_five": 3,
+    "baseline_status": 7,
+    "expected_nonempty": 22,
+    "correct_nonempty": 18,
+    "proposed_nonempty": 19,
+    "unsupported": 0,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "room": [
+            "Studio B",
+            ""
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "host": [
+            "Mia",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "host": [
+            "Leo",
+            ""
+          ]
+        }
+      ],
+      [
+        6,
+        {
+          "bring": [
+            "an apron",
+            "apron"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 38.644,
+    "total_seconds": 44.572,
+    "peak_server_MiB": 1435.7,
+    "median_request_seconds": 3.406,
+    "generated_tokens": 166,
+    "decode_tokens_per_second": 10.54
+  },
+  "repeat": {
+    "notices": 7,
+    "exact": {
+      "status": 7,
+      "title": 7,
+      "room": 6,
+      "host": 5,
+      "bring": 6
+    },
+    "all_five": 3,
+    "baseline_status": 7,
+    "expected_nonempty": 22,
+    "correct_nonempty": 18,
+    "proposed_nonempty": 19,
+    "unsupported": 0,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "room": [
+            "Studio B",
+            ""
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "host": [
+            "Mia",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "host": [
+            "Leo",
+            ""
+          ]
+        }
+      ],
+      [
+        6,
+        {
+          "bring": [
+            "an apron",
+            "apron"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 39.85,
+    "total_seconds": 46.035,
+    "peak_server_MiB": 1435.4,
+    "median_request_seconds": 3.625,
+    "generated_tokens": 166,
+    "decode_tokens_per_second": 10.89
+  },
+  "holdout": {
+    "notices": 16,
+    "exact": {
+      "status": 14,
+      "title": 12,
+      "room": 16,
+      "host": 13,
+      "bring": 15
+    },
+    "all_five": 8,
+    "baseline_status": 10,
+    "expected_nonempty": 46,
+    "correct_nonempty": 38,
+    "proposed_nonempty": 43,
+    "unsupported": 0,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "title": [
+            "Music in the Park",
+            "Music in the Park with June"
+          ],
+          "host": [
+            "June",
+            ""
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "status": [
+            "tentative",
+            "confirmed"
+          ],
+          "host": [
+            "Bia",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "title": [
+            "Oficina de Papel",
+            "Oficina de Papel com Rui"
+          ]
+        }
+      ],
+      [
+        6,
+        {
+          "status": [
+            "other",
+            "tentative"
+          ]
+        }
+      ],
+      [
+        7,
+        {
+          "title": [
+            "Mending Circle",
+            "Mending Circle with Noor"
+          ]
+        }
+      ],
+      [
+        8,
+        {
+          "host": [
+            "Kim",
+            ""
+          ]
+        }
+      ],
+      [
+        9,
+        {
+          "title": [
+            "Wire Art",
+            "Wire Art by Kim"
+          ]
+        }
+      ],
+      [
+        16,
+        {
+          "bring": [
+            "a mat",
+            "mat"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 74.397,
+    "total_seconds": 80.333,
+    "peak_server_MiB": 1438.8,
+    "median_request_seconds": 3.625,
+    "generated_tokens": 424,
+    "decode_tokens_per_second": 10.79
+  },
+  "studio_repeat_equal": true,
+  "oficinas": {
+    "notices": 10,
+    "exact": {
+      "status": 9,
+      "title": 8,
+      "room": 9,
+      "host": 9,
+      "bring": 10
+    },
+    "all_five": 6,
+    "baseline_status": 6,
+    "expected_nonempty": 33,
+    "correct_nonempty": 29,
+    "proposed_nonempty": 31,
+    "unsupported": 1,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "title": [
+            "Gravura",
+            "Oficina Gravura"
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "room": [
+            "Ateliê",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "host": [
+            "Bia",
+            ""
+          ]
+        }
+      ],
+      [
+        9,
+        {
+          "status": [
+            "tentative",
+            "confirmed"
+          ],
+          "title": [
+            "Teatro",
+            "Teatro com Leo"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 54.057,
+    "total_seconds": 60.55,
+    "peak_server_MiB": 1439.7,
+    "median_request_seconds": 3.851,
+    "generated_tokens": 268,
+    "decode_tokens_per_second": 10.78
+  },
+  "oficinas-repeat": {
+    "notices": 10,
+    "exact": {
+      "status": 9,
+      "title": 8,
+      "room": 9,
+      "host": 9,
+      "bring": 10
+    },
+    "all_five": 6,
+    "baseline_status": 6,
+    "expected_nonempty": 33,
+    "correct_nonempty": 29,
+    "proposed_nonempty": 31,
+    "unsupported": 1,
+    "errors_expected_then_actual": [
+      [
+        3,
+        {
+          "title": [
+            "Gravura",
+            "Oficina Gravura"
+          ]
+        }
+      ],
+      [
+        4,
+        {
+          "room": [
+            "Ateliê",
+            ""
+          ]
+        }
+      ],
+      [
+        5,
+        {
+          "host": [
+            "Bia",
+            ""
+          ]
+        }
+      ],
+      [
+        9,
+        {
+          "status": [
+            "tentative",
+            "confirmed"
+          ],
+          "title": [
+            "Teatro",
+            "Teatro com Leo"
+          ]
+        }
+      ]
+    ],
+    "extract_seconds": 52.212,
+    "total_seconds": 58.022,
+    "peak_server_MiB": 1439.7,
+    "median_request_seconds": 3.765,
+    "generated_tokens": 268,
+    "decode_tokens_per_second": 11.0
+  },
+  "oficinas_repeat_equal": true
+}

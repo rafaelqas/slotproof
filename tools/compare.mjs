@@ -5,8 +5,9 @@ import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 
-const root=path.resolve(process.argv[2]||'evidence')
-const pre=path.resolve(process.argv[3]||path.join(root,'before'))
+const root=path.resolve(process.argv[2]||'trials/maintenance')
+const pre=path.resolve(process.argv[3]||'evidence/before')
+assert.notEqual(root.toLowerCase(),path.resolve('evidence').toLowerCase(),'Keep historical results immutable')
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome'})
 try {
   const page=await browser.newPage({offline:true,viewport:{width:1320,height:1020},locale:'en-GB'})
@@ -40,7 +41,11 @@ try {
       }
       assert.equal(checks[5].blocked,stage==='after')
       assert.equal(checks[5].alerts.includes('Possible revision'),stage==='after')
-      assert.match(checks[2].alerts,/Unsupported title/)
+      if(stage==='before') assert.match(checks[2].alerts,/Unsupported title/)
+      else {
+        assert.match(checks[2].alerts,/Check for an earlier version/)
+        assert.match(checks[6].alerts,/Check for an earlier version/)
+      }
       assert.match(checks[7].alerts,/time zone/)
       assert.match(checks[9].alerts,/Multiple time options/)
       if(stage==='after') assert.ok(checks.every(c=>c.blocked))
@@ -48,5 +53,5 @@ try {
       console.log(stage,run,'initial approvals blocked',checks.filter(c=>c.blocked).length,'of 10')
     }
   }
-  fs.writeFileSync(path.join(root,'comparison.json'),JSON.stringify({sameRawPredictions:true,results},null,2)+'\n')
+  fs.writeFileSync(path.join(root,'comparison.json'),JSON.stringify({sameFirstPass:true,results},null,2)+'\n')
 } finally {await browser.close()}
