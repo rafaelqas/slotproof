@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "script": "workshop.py",
+  "operations": {
+    "extract": {
+      "description": "Classify each workshop notice and copy its source spans with local Spark",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "const": "source.txt"
+          },
+          "trace": {
+            "const": "trace.json"
+          }
+        },
+        "required": [
+          "source",
+          "trace"
+        ],
+        "additionalProperties": false
+      },
+      "reads": [
+        "source"
+      ],
+      "writes": [
+        "trace"
+      ],
+      "args": [
+        {
+          "parameter": "source",
+          "read": "text"
+        }
+      ],
+      "function": "extract",
+      "result_file": "trace"
+    },
+    "deliver": {
+      "description": "Reconcile trace and source, write review artifacts",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source.txt": {
+            "const": "source.txt"
+          },
+          "trace.json": {
+            "const": "trace.json"
+          },
+          "desk.html": {
+            "const": "desk.html"
+          },
+          "logic.js": {
+            "const": "logic.js"
+          },
+          "review.html": {
+            "const": "review.html"
+          },
+          "review.csv": {
+            "const": "review.csv"
+          },
+          "agenda.json": {
+            "const": "agenda.json"
+          }
+        },
+        "required": [
+          "source.txt",
+          "trace.json",
+          "desk.html",
+          "logic.js",
+          "review.html",
+          "review.csv",
+          "agenda.json"
+        ],
+        "additionalProperties": false
+      },
+      "reads": [
+        "source.txt",
+        "trace.json",
+        "desk.html",
+        "logic.js"
+      ],
+      "writes": [
+        "review.html",
+        "review.csv",
+        "agenda.json"
+      ],
+      "args": [
+        {
+          "parameter": "source.txt",
+          "read": "text"
+        },
+        {
+          "parameter": "trace.json",
+          "read": "json"
+        },
+        {
+          "parameter": "desk.html",
+          "read": "text"
+        },
+        {
+          "parameter": "logic.js",
+          "read": "text"
+        }
+      ],
+      "function": "deliver",
+      "result_file": "agenda.json"
+    }
+  }
+}
