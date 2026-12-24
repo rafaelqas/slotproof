@@ -10,6 +10,7 @@ From the root in PowerShell 7, with Git, uv, Python 3.12 and Node 24.17 availabl
 uv venv --python 3.12 .venv
 uv pip sync --python .venv/Scripts/python.exe requirements.txt
 .venv/Scripts/python -X utf8 lab/check.py
+.venv/Scripts/python -X utf8 lab/verify_release.py
 .venv/Scripts/python -X utf8 tools/verify.py
 .venv/Scripts/python -X utf8 tools/verify.py trials/demo
 .venv/Scripts/python -X utf8 -m unittest discover test
@@ -30,10 +31,13 @@ node .local/stage-current/run.mjs lab/sealed/input.txt runs/review/choice
 .venv/Scripts/python -X utf8 lab/measure.py sealed runs/review base choice
 node lab/calendar.mjs sealed runs/review base choice
 .venv/Scripts/python -X utf8 lab/readback.py sealed runs/review base choice
+.venv/Scripts/python -X utf8 lab/field_report.py runs/review
 .venv/Scripts/python -X utf8 lab/check.py runs/review
 ```
 
 The browser test needs installed Chrome, or set `$env:BROWSER_CHANNEL='msedge'`. It records all initial holds and approvals, tries only the predeclared IDs without typing any fields, and downloads the resulting file. It does not determine correctness. A separate Python reader compares the actual iCalendar bytes with expected entries. The scorer checks the key and source hashes, model, revision, CPU, OS, runtime hashes, sampler, context, settings and node/python versions across arms. Only the ephemeral port may change. Replaying this published bank is a replication, never another unseen test.
+
+After scoring, optionally run `node lab/calendar.mjs sealed runs/review --scripted-review choice` to replay three known edits in a separate assisted folder. The recorded handoff is checked by lab/verify_release.py. Keep this exercise out of the extraction metrics.
 
 To reproduce the ablation, stage b3433f0 as base, 532efa6 as roles, bbb9d03 as targeted and 99f2d3b as choice. Use lab/diagnostic.txt and a different output parent, then run `lab/measure.py diagnostic PARENT base roles targeted choice` with the venv Python. The final snapshot 7555a87 additionally checks restored journal state. No inference code differs from 99f2d3b. An untouched baseline can also be opened in a new folder with `git worktree add --detach ../SlotProof-v1 b3433f0`.
 

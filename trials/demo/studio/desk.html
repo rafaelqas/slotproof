@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SlotProof · Workshop review</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+.exports{flex-wrap:wrap}
+dialog{width:min(800px,95vw);padding:clamp(18px,4vw,46px);color:inherit;border:0;border-radius:9px;background:#fff}
+dialog::backdrop{background:#092f2aab}
+dialog h1{margin-top:18px}
+#events h2{margin:24px 0 0;background:var(--ink);color:white;padding:7px 12px;font:16px Consolas,monospace}
+article{display:grid;grid-template-columns:30% 1fr;gap:12px;break-inside:avoid;padding:20px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+article b{color:var(--green);font:600 19px Consolas,monospace}
+article p{margin-top:6px}
+#print{margin-top:20px}
+@media print{
+  header,main,dialog button{display:none!important}
+  dialog[open]{display:block;position:static;max-width:none;max-height:none;width:100%;overflow:visible;padding:0}
+  dialog::backdrop{background:none}
+  #events h2{background:white;color:black;border-bottom:2px solid}
+}
+:root{--ink:#12342e;--paper:#f5f4ed;--line:#cdd8cd;--green:#006451;--acid:#d8fa74;--red:#9e391d;font:16px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,p,blockquote{margin:0}
+header,main{padding-inline:max(4vw,calc(50vw - 640px))}
+header,.heading,.row,.exports,.actions,#summary,header strong{display:flex;align-items:center;gap:12px}
+header{background:var(--ink);color:white;min-height:70px;flex-wrap:wrap;padding-block:10px}
+header strong{font-size:24px;letter-spacing:-1px;margin-right:auto}
+i{display:inline-block;width:26px;height:24px;transform:skewY(-15deg);background:linear-gradient(90deg,var(--acid) 40%,transparent 40%) center/100% 6px no-repeat;border-block:6px solid var(--acid)}
+button,select,input,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #a9bcb1;border-radius:5px;padding:8px 12px;min-width:0}
+button,select{cursor:pointer;font-weight:600;font-size:14px}
+button:hover:not(:disabled),select:hover{background:#edf6d6;color:var(--ink);border-color:var(--ink)}
+button:disabled{cursor:not-allowed;opacity:.46}
+header button{color:white;background:none;border-color:#709088}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #2481d7;outline-offset:2px}
+small,#ref,.tag,.time,dt{font:600 12px/1.6 Consolas,monospace;letter-spacing:.065em;text-transform:uppercase}
+#ref{color:var(--acid);margin-right:12px}
+.heading,.row{justify-content:space-between}
+.heading{margin:26px 0 20px;flex-wrap:wrap}
+h1,h3{font:normal clamp(30px,3.6vw,52px)/1.1 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:18px} h3{font-size:31px}
+#summary{flex-wrap:wrap;gap:6px 24px;border-block:1px solid #96ac9f;padding:12px 0;font-size:14px}
+#summary b{font-size:17px;margin-right:4px}
+#summary span:last-child{margin-left:auto}
+.desk{display:grid;grid-template-columns:minmax(320px,37%) 1fr;gap:26px;margin:22px 0}
+.queue>.row{margin-bottom:12px}
+nav{max-height:76vh;overflow:auto}
+nav button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;padding:14px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+nav button[aria-current=true]{background:var(--ink);color:#fff;border-radius:6px}
+nav button[aria-current=true]:hover{background:#244c43;color:white}
+nav button:focus-visible{outline-offset:-4px}
+nav b{font-size:16px;overflow-wrap:anywhere}
+nav span{display:block}
+.time{letter-spacing:0;font-weight:400;opacity:.86;margin-top:4px;text-transform:none}
+.tag{padding:3px 6px;border-radius:3px;letter-spacing:0;color:#234740;background:#e1eae5;white-space:nowrap}
+.warn{background:#ffe2cd;color:var(--red)}
+.ok{background:var(--acid);color:var(--ink)}
+#detail{padding:22px 26px 26px;background:#fff;border:1px solid var(--line);border-radius:9px;min-width:0;overflow-wrap:anywhere}
+blockquote{font:19px/1.48 Georgia,serif;white-space:pre-wrap;margin-top:10px;padding:13px 17px;background:#f3f5ef;border-left:4px solid #98b093}
+mark{background:#ddf3aa;color:inherit}
+details{margin:10px 0;font-size:14px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+pre{overflow-wrap:anywhere;white-space:pre-wrap;background:var(--ink);color:#f3ffde;padding:14px;font:14px/1.4 Consolas,monospace}
+.alert{background:#fff1e5;border-left:4px solid #db7643;margin:10px 0;padding:10px 14px;font-size:14px;color:#853315}
+.alert button{background:none;border:0;color:inherit;text-decoration:underline;padding:2px 6px}
+.extra{font-size:12px;margin-top:3px;font-weight:500}
+.checks:not(:empty){margin:14px 0 8px;border-block:1px solid var(--line);padding:8px 0}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0}
+.check span{font-size:13px;display:block;color:#4d655c}
+.check strong{background:var(--acid);padding:2px 4px}
+.check del{color:#855342}
+.sibling{padding:10px 14px;background:#f8f6ea;border:1px solid #d8d6bd;margin-top:8px;font-size:15px}
+.sibling p{white-space:pre-wrap;margin-top:6px}
+.sibling button{font-size:13px;padding:4px 8px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;margin-block:14px}
+label{font-size:13px;font-weight:600;display:block;grid-column:span 2}
+label.wide{grid-column:span 3}
+input,textarea{width:100%;display:block;margin-top:4px;font-size:16px;font-weight:400}
+input.changed{border-color:#ac4c12;background:#fff9ea}
+.actions{margin-top:14px;flex-wrap:wrap}
+.actions .primary{margin-left:auto}
+#why,footer,.hint{font-size:14px;color:#526961;margin-top:8px}
+footer{padding-bottom:30px}
+@media(max-width:850px){.desk{grid-template-columns:1fr;gap:12px}nav{max-height:240px}#ref{display:none}#detail{padding:14px}#summary span:last-child{margin-left:0}.heading{margin-block:14px}}
+@media(max-width:520px){label,label.wide{grid-column:span 3}label:first-child,label:nth-child(3){grid-column:span 6}header{gap:6px}button,header button,select{padding:8px;font-size:13px}.actions{gap:6px}.row{flex-wrap:wrap}#summary{gap:6px 12px}header strong{font-size:20px}i{width:20px}}
+</style>
+<body>
+<header><strong><i></i>SlotProof</strong><span id="ref"></span><button id="save">Save decisions</button><button id="load">Restore</button><input id="file" type="file" accept=".json" hidden></header>
+<main>
+  <section class="heading"><div><small>WORKSHOP COORDINATOR</small><h1>Check the programme</h1></div>
+    <div class="exports"><button id="preview">Run sheet</button><button id="csv">Approved CSV</button><button class="primary" id="ics">Download calendar</button></div>
+  </section>
+  <div id="summary" role="status"></div>
+  <div class="desk">
+    <section class="queue"><div class="row"><h2>Notices</h2><select id="filter" aria-label="Filter notices"><option value="all">All notices</option><option value="checked">Rechecked fields</option><option value="related">Related notices</option><option value="pending">Pending</option><option value="accepted">Approved</option><option value="excluded">Excluded</option></select></div><nav id="list"></nav></section>
+    <section id="detail" aria-label="Review notice"></section>
+  </div>
+  <footer>Times follow the venue clock. Check all messages for changes before sharing. Save decisions before closing this file.</footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="row"><small>SlotProof / Approved sessions</small><button id="close">Back to review</button></div>
+  <h1 id="sheetTitle">Workshop programme</h1>
+  <p>All times are local to the venue.</p>
+  <section id="events"></section>
+  <button id="print" class="primary">Print programme</button>
+</dialog>
+<script>/*LOGIC*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>const $ = id => document.getElementById(id)
+const api = globalThis.SlotProof
+const data = JSON.parse($('data').textContent)
+let rows = api.begin(data.rows), current = 1
+const names = {title:'Workshop',host:'Instructor',date:'Date',start:'Start',end:'End',room:'Room',bring:'Bring'}
+const selected = () => rows[current-1]
+const pad = id => String(id).padStart(2,'0')
+function el(tag,text,cls) {
+  const element = document.createElement(tag)
+  if(text!==undefined) element.textContent = text
+  if(cls) element.className = cls
+  return element
+}
+function button(label,fn,cls) {
+  const b=el('button',label,cls)
+  b.onclick=fn
+  return b
+}
+function choose(id) {
+  current=id
+  if(!visible(selected())) $('filter').value='all'
+  render()
+}
+function visible(r) {
+  if($('filter').value==='checked') return !!r.changes?.length
+  if($('filter').value==='related') return !!api.context(r,rows).length
+  return $('filter').value==='all'||$('filter').value===r.decision
+}
+function comparison(row) {
+  const section=el('section',undefined,'comparison')
+  for(const {other,reason} of api.context(row,rows)){
+    const card=el('div',undefined,'sibling')
+    const title=el('div',undefined,'row')
+    title.append(el('small',reason+' · '+other.decision),
+      button('See #'+pad(other.id),()=>choose(other.id)))
+    card.append(title,el('p',other.source))
+    section.append(card)
+  }
+  return section
+}
+function checks(row) {
+  const section=el('section',undefined,'checks')
+  if(!row.changes?.length) return section
+  section.append(el('small','Field checks before review'))
+  for(const action of row.changes) {
+    const line=el('div',undefined,'check')
+    const record=el('div')
+    record.append(el('b',names[action.key]||'Intent'),el('span',action.reason))
+    const result=el('div')
+    if(action.applied) result.append(el('del',action.before||'Missing'),' → ',el('strong',action.proposed))
+    else result.append(el('span',action.proposed?'Kept original':'No supported answer'))
+    line.append(record,result)
+    section.append(line)
+  }
+  return section
+}
+function refresh() {
+  const accepted=rows.filter(r=>r.decision==='accepted')
+  const excluded=rows.filter(r=>r.decision==='excluded')
+  const total=rows.length, pending=total-accepted.length-excluded.length
+  $('summary').replaceChildren()
+  for(const [n,t] of [[pending,'pending'],[accepted.length,'approved'],[excluded.length,'excluded']]) {
+    const s=el('span')
+    s.append(el('b',n),t)
+    $('summary').append(s)
+  }
+  $('summary').append(el('span',accepted.length?'Only approved sessions will be exported':'No sessions selected for export'))
+  const clash=accepted.some(r=>api.blockers(r,rows).length)
+  if(clash) $('summary').lastChild.textContent='Resolve the new conflict to export.'
+  $('preview').disabled=$('ics').disabled=$('csv').disabled=!accepted.length||clash
+  $('list').replaceChildren()
+  for(const r of rows.filter(visible)) {
+    const b=button('',()=>choose(r.id))
+    b.dataset.id=r.id
+    b.setAttribute('aria-current',String(current===r.id))
+    const f=r.fields, label=el('span')
+    label.append(el('b',f.title||'Untitled notice'),el('span',[f.date,f.start,f.room].filter(Boolean).join(' · ')||'No slot','time'))
+    if(r.changes?.length) label.append(el('span','↳ '+r.changes.map(c=>names[c.key]||'Intent').join(', ')+' checked','extra'))
+    const alert=api.blockers(r,rows).length||r.flags.length
+    const [tag,cls]=r.decision==='accepted'?['Approved','ok']:r.decision==='excluded'?['Excluded','']:alert?['Check','warn']:['Ready','']
+    b.append(el('small',pad(r.id)),label,el('span',tag,'tag '+cls))
+    $('list').append(b)
+  }
+  if(!$('list').children.length) $('list').append(el('p','No matching notices.','hint'))
+}
+function validate() {
+  const r=selected(), reasons=api.blockers(r,rows)
+  $('approve').disabled=!!reasons.length || r.decision!=='pending'
+  $('why').textContent=r.decision==='pending'? reasons.join(' · ')||'Compare all fields with the source before approving.' : 'Reopen this decision to make changes.'
+  const panel=$('alerts')
+  panel.replaceChildren()
+  if(r.decision==='pending') {
+    for(const flag of r.flags) panel.append(el('div',flag))
+    for(const c of api.conflicts(r,rows)) {
+      const line=el('div',c.why+' with ')
+      line.append(button('#'+c.id+' '+rows[c.id-1].fields.title,()=>choose(c.id)))
+      panel.append(line)
+    }
+  }
+  panel.hidden=!panel.childElementCount
+  refresh()
+}
+function decide(action) {
+  const r=selected()
+  if(action==='accepted' && api.blockers(r,rows).length) return
+  if(action==='excluded'&&!r.note.trim()) {
+    $('why').textContent='Add a reason for excluding this notice.'
+    $('note').focus()
+    return
+  }
+  r.decision=action
+  // Reopening an obsolete claim can invalidate a previously accepted one.
+  for(const item of rows) if(item.decision==='accepted' && api.blockers(item,rows).length)
+    item.decision='pending'
+  if(!visible(r)) current=rows.find(visible)?.id??r.id
+  if(!visible(selected())) $('filter').value='all'
+  render()
+}
+function render() {
+  const r=selected(), locked=r.decision!=='pending'
+  const pane=$('detail'), head=el('div',undefined,'row')
+  head.append(el('small','Notice '+pad(r.id)+'  /  '+(r.lines[0]===r.lines[1]?'Line '+r.lines[0]:'Lines '+r.lines.join('–'))),el('span','Spark · '+r.status,'tag'))
+  const quote=el('blockquote'), chars=Array.from(r.source)
+  let mark
+  chars.forEach((char,i)=>{
+    const hit=Object.values(r.spans).some(([a,b])=>i>=a&&i<b)
+    if(hit&&!mark) {mark=el('mark');quote.append(mark)}
+    if(!hit) mark=null
+    ;(mark||quote).append(char)
+  })
+  const raw=el('details')
+  raw.append(el('summary','Spark response · first pass '+r.seconds.toFixed(1)+' s'),el('pre',r.raw))
+  for(const c of r.checks||[]) raw.append(el('b',c.question+' · '+c.seconds.toFixed(1)+' s'),el('pre',c.raw))
+  const alerts=el('div',undefined,'alert')
+  alerts.id='alerts'
+  const grid=el('div',undefined,'grid')
+  for(const [k,title] of Object.entries(names)) {
+    const label=el('label',title,['title','host','room','bring'].includes(k)?'wide':'')
+    const input=el('input')
+    input.id=k
+    input.type=k==='date'?'date':['start','end'].includes(k)?'time':'text'
+    input.value=r.fields[k]
+    input.disabled=locked
+    input.classList.toggle('changed',api.edited(r).includes(k))
+    input.oninput=()=>{
+      r.fields[k]=input.value.trim()
+      input.classList.toggle('changed',api.edited(r).includes(k))
+      validate()
+    }
+    label.append(input)
+    grid.append(label)
+  }
+  const label=el('label','Verification note'),note=el('textarea')
+  note.id='note'
+  note.rows=2
+  note.disabled=locked
+  note.value=r.note
+  note.placeholder='Record the correction, confirmation or reason for exclusion.'
+  note.oninput=()=>{r.note=note.value;validate()}
+  label.append(note)
+  const actions=el('div',undefined,'actions')
+  const approve=button('Approve session',()=>decide('accepted'),'primary')
+  approve.id='approve'
+  const exclude=button('Exclude',()=>decide('excluded'))
+  exclude.id='exclude'
+  exclude.hidden=locked
+  const reopen=button('Reopen',()=>decide('pending'))
+  reopen.hidden=!locked
+  approve.hidden=locked
+  const why=el('p')
+  why.id='why'
+  why.setAttribute('role','status')
+  actions.append(reopen,exclude,button('Reset fields',()=>{r.fields={...r.original};render()}),approve)
+  actions.children[2].hidden=locked
+  pane.replaceChildren(head,quote,checks(r),raw,comparison(r),alerts,grid,label,why,actions)
+  validate()
+}
+function download(name,text,type) {
+  const a=el('a')
+  a.href=URL.createObjectURL(new Blob([text],{type}))
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+$('filter').onchange=()=>{
+  if(rows.some(visible)) choose(rows.find(visible).id)
+  else { refresh(); $('detail').replaceChildren(el('p','Change the filter to review another notice.')) }
+}
+$('ref').textContent='Local file / '+data.sourceHash.slice(0,8)
+$('preview').onclick=()=>{
+  $('events').replaceChildren()
+  let date
+  for(const {fields:f} of api.approved(rows)) {
+    if(f.date!==date) {
+      date=f.date
+      $('events').append(el('h2',date))
+    }
+    const item=el('article'), info=el('div')
+    info.append(el('h3',f.title),el('p',f.room+' · '+f.host))
+    if(f.bring) info.append(el('p','Bring '+f.bring))
+    item.append(el('b',f.start+' – '+f.end),info)
+    $('events').append(item)
+  }
+  $('sheet').showModal()
+}
+$('close').onclick=()=>$('sheet').close()
+$('print').onclick=()=>window.print()
+$('ics').onclick=()=>download('workshops.ics',api.calendar(rows,data.sourceHash),'text/calendar')
+$('csv').onclick=()=>download('approved.csv',api.csv(rows),'text/csv')
+$('save').onclick=()=>download('decisions.json',JSON.stringify({sourceHash:data.sourceHash,rows},null,2),'application/json')
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+  try {
+    const saved=JSON.parse(await $('file').files[0].text())
+    if(saved.sourceHash!==data.sourceHash||saved.rows.length!==rows.length) throw Error()
+    const restored=api.begin(data.rows)
+    for(const r of restored) {
+      const v=saved.rows[r.id-1]
+      if(v.id!==r.id||v.raw!==r.raw||v.status!==r.status||typeof v.note!=='string'||!['pending','accepted','excluded'].includes(v.decision)) throw Error()
+      for(const k of Object.keys(names)) {
+        if(v.original[k]!==r.original[k] || typeof v.fields[k]!=='string'||/[\r\n\0]/.test(v.fields[k])) throw Error()
+        r.fields[k]=v.fields[k]
+      }
+      r.note=v.note
+      r.decision=v.decision
+    }
+    if(restored.some(r=>r.decision==='accepted'&&api.blockers(r,restored).length||r.decision==='excluded'&&!r.note.trim())) throw Error()
+    if(confirm('Replace current decisions with this saved review?')) { rows=restored;choose(1) }
+  } catch {alert('Cannot restore this review. Check its source and decisions.')}
+  $('file').value=''
+}
+render()
+</script>
+</body></html>

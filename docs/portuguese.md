@@ -1,3 +1,5 @@
+> **Archived V1 report.** Use the approved b3433f0 checkout for the commands on this page. See [current measurements](measurement.md) and the [current audit guide](reproduce.md).
+
 # When Foto means Fotografia
 
 A volunteer has two notices for Caio. One offers **Fotografia** at 14:00. The next changes **Foto** to 16:00 and explicitly calls it a nickname for Fotografia. There is no time overlap. A calendar with both slots might look plausible.

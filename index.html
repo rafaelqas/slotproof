@@ -30,32 +30,34 @@ footer{border-top:1px solid #bdcdbe}
 <strong>SlotProof</strong> &nbsp; / &nbsp; HER Hack-Astron #10
 <h1>Which Paper Fold belongs<br>on Saturday’s calendar?</h1>
 <p>Jo appears on two announcements for the same class. A volunteer needs the current room, the right time and a printable schedule. Follow the real local run below, then try the review yourself.</p>
-<nav><a href="evidence/studio/review.html">Open review desk →</a>
-<a href="evidence/studio/source.txt">Read the notices</a>
-<a href="evidence/exports/workshops.ics" download>Download checked ICS</a></nav>
+<nav><a href="trials/demo/studio/review.html">Open review desk →</a>
+<a href="trials/demo/studio/source.txt">Read the notices</a>
+<a href="trials/demo/exports/workshops.ics" download>Download checked ICS</a></nav>
 </header>
 <main>
-<section><small>01 &nbsp; Local inference</small><h2>The room Spark missed</h2>
-<p>The official 1.7B model recognized a change and left the new room blank. The panel reads the <a href="evidence/studio/trace.json">actual response</a> and <a href="evidence/studio/run.json">Harness receipts</a> on this Windows CPU run.</p>
-<img src="evidence/images/01-inference.png" alt="Spark returns a change with a blank room despite the mention of Studio B."></section>
+<section><small>01 &nbsp; Local inference</small><h2>A second look at the room</h2>
+<p>The official 1.7B model recognized a change but missed the room. Asked to choose between a source quotation and a blank answer, the same model selected Studio B. The panel reads the <a href="trials/demo/studio/trace.json">actual response</a> and <a href="trials/demo/studio/run.json">Harness receipts</a> on this Windows CPU run.</p>
+<img src="trials/demo/images/01-inference.png" alt="Spark returns a change with a blank room despite the mention of Studio B."></section>
 <section><small>02 &nbsp; Initial review</small><h2>Twenty minutes in the same room</h2>
 <p>Ink Lab runs until 10:00. The first Paper Fold poster starts at 09:40. Neither session is approved.</p>
-<img src="evidence/images/02-conflict.png" alt="Room overlap with notice 2."></section>
+<img src="trials/demo/images/02-conflict.png" alt="Room overlap with notice 2."></section>
 <section><small>03 &nbsp; Source check</small><h2>Read the update before approving</h2>
-<p>Notice 3 points back to 2. Compare the room on line 6 to the original JSON. The desk will not accept an empty room.</p>
-<img src="evidence/images/03-omission.png" alt="Spark response and original source side by side in the review process."></section>
-<section><small>04 &nbsp; Scripted operator</small><h2>Keep the correction and its reason</h2>
-<p>The automated example excludes the superseded notice and enters Studio B. A coordinator performs these actions in live use. The <a href="evidence/exports/decisions.json">saved review</a> preserves the original fields. Book Arts still needs an end time.</p>
-<img src="evidence/images/04-correction.png" alt="A corrected room with a note citing the source line."></section>
+<p>Compare notice 3 with the earlier version. Both model answers and the source are available before a decision.</p>
+<img src="trials/demo/images/03-recovery.png" alt="Spark response and original source side by side in the review process."></section>
+<section><small>04 &nbsp; Scripted operator</small><h2>Confirm the move without retyping</h2>
+<p>The automated example excludes the superseded notice and confirms the recovered Studio B without editing any fields. A coordinator performs these actions in live use. The <a href="trials/demo/exports/decisions.json">saved review</a> preserves the original fields. Book Arts still needs an end time.</p>
+<img src="trials/demo/images/04-confirmation.png" alt="A corrected room with a note citing the source line."></section>
 <section><small>05 &nbsp; Delivery</small><h2>Three workshops for the door</h2>
-<p>Only approved sessions appear in the printable programme, <a href="evidence/exports/approved.csv">approved CSV</a> and <a href="evidence/exports/workshops.ics" download>calendar</a>. The times are local to the venue.</p>
-<img src="evidence/images/05-programme.png" alt="Ink Lab, Paper Fold and Screen Print on the printable programme."></section>
+<p>Only approved sessions appear in the printable programme, <a href="trials/demo/exports/approved.csv">approved CSV</a> and <a href="trials/demo/exports/workshops.ics" download>calendar</a>. The times are local to the venue.</p>
+<img src="trials/demo/images/05-programme.png" alt="Ink Lab, Paper Fold and Screen Print on the printable programme."></section>
 <section><small>06 &nbsp; Verification</small><h2>What survived the export?</h2>
-<p>A separate Python parser reopens the downloaded calendar. The <a href="evidence/exports/verification.txt">check</a> includes the correct time, room, instructor and materials for all three events.</p>
-<img src="evidence/images/06-verification.png" alt="Independent reader passes three events with no extras."></section>
-<section><small>Portuguese stress test</small><h2>Foto is short for Fotografia</h2>
+<p>A separate Python parser reopens the downloaded calendar. The <a href="trials/demo/exports/verification.txt">check</a> includes the correct time, room, instructor and materials for all three events.</p>
+<img src="trials/demo/images/06-verification.png" alt="Independent reader passes three events with no extras."></section>
+<section><small>English and Portuguese · reserved test</small><h2>19 of 28 notices correct before review</h2>
+<p>The original desk got 12 right. Six extra Spark requests and source checks improved the result in both languages. Some errors still look convincing. Open <a href="trials/sealed/choice/review.html">notice 24 in the new desk</a> and compare Sala 7 with the new venue, Sala Coral. Always read the original before approval. <a href="trials/sealed/scores.md">See all scores</a>.</p></section>
+<section><small>Earlier Portuguese stress test</small><h2>Foto is short for Fotografia</h2>
 <p>Open notice 6 in the <a href="evidence/before/oficinas/review.html">earlier version</a>, then in the <a href="evidence/oficinas/review.html">revised version</a>. The old name inside notice 7 now triggers review even when the two titles differ. The four measured runs returned identical raw predictions.</p>
 <img src="evidence/images/alias-after.png" alt="A possible revision links Fotografia to Foto."></section>
 </main>
-<footer>Original synthetic scenarios. See README.md for installation and docs/results.md for methodology and limitations. No calendar account was accessed.</footer>
+<footer>Original synthetic scenarios. See README.md for installation and docs/measurement.md for methodology and limitations. No calendar account was accessed.</footer>
 </body></html>

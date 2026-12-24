@@ -1,3 +1,5 @@
+> **Archived V1 report.** Use the approved b3433f0 checkout for the commands on this page. See [current measurements](measurement.md) and the [current audit guide](reproduce.md).
+
 # Independent technical review
 
 ## Verify without weights

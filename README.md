@@ -1,22 +1,22 @@
 # SlotProof
 
-**Which Paper Fold should go on Saturday’s calendar?** The 09:40 notice clashes with Ink Lab. The update moves the class, but local Spark misses the new room. SlotProof keeps both claims, links them to the bulletin and makes the coordinator resolve the conflict before creating an event.
+**Which Paper Fold should go on Saturday’s calendar?** The 09:40 notice clashes with Ink Lab. Local Spark misses the new room on its first reading. SlotProof asks a narrower question, finds Studio B and shows the old announcement beside the update. A coordinator decides which version belongs on the poster.
 
-[Illustrated walkthrough](docs/walkthrough.md) · [Measurements](docs/results.md) · [Review checklist](docs/review.md) · [Recorded output](evidence/studio/review.html)
+[Illustrated walkthrough](docs/walkthrough.md) · [Measurements](docs/measurement.md) · [Review checklist](docs/reproduce.md) · [Recorded output](trials/demo/studio/review.html)
 
-**Portuguese case study** · [When Foto means Fotografia](docs/portuguese.md) shows an observed failure and a second check that stops a stale workshop from appearing ready. Download the [Portuguese example](evidence/oficinas/review.html) to try it.
+**Earlier Portuguese case study** · [When Foto means Fotografia](docs/portuguese.md) shows an observed failure and a second check that stops a stale workshop from appearing ready. Download the [Portuguese example](evidence/oficinas/review.html) to try it.
 
-![The workshop desk compares an overlapping slot with its source](evidence/images/02-conflict.png)
+![The workshop desk compares an overlapping slot with its source](trials/demo/images/03-recovery.png)
 
 ## Try the delivered file
 
 Open [index.html](index.html) from the extracted folder for a local six-step visual tour with links to the real files.
 
-Download the source archive, extract it, and open **evidence/studio/review.html** in Chrome or Edge. It is a self-contained review of a recorded local run. It needs no server or model. GitHub's source viewer does not run HTML. The real extraction command below always starts a fresh local model process.
+Download the source archive, extract it, and open **trials/demo/studio/review.html** in Chrome or Edge. It is a self-contained review of a recorded local run. It needs no server or model. GitHub's source viewer does not run HTML. The real extraction command below always starts a fresh local model process.
 
 1. Select notice 2, check notice 3, explain the supersession and exclude 2. Ink Lab is now free of the room clash.
-2. Inspect the raw Spark response for 3. Copy **Studio B** from line 6 into Room, explain the correction, then approve. Approve 1 and 6 after checking their highlighted spans.
-3. Leave 5 pending until its instructor and end time are verified. Exclude 4 and 7 with reasons. Preview **Run sheet** or download **Approved CSV** and **Download calendar**. The exports omit private notes. Check the calendar in a separate test calendar before importing.
+2. Inspect the raw Spark response for 3. Check that **Studio B** was recovered from line 6 without typing it. Notice 4 has the same room and date but withdraws Clay Time. Exclude 4 with a reason. Return to 3, record why the move supersedes the earlier notice, then approve. Approve 1 and 6 after checking their highlighted spans.
+3. Leave 5 pending until its instructor and end time are verified. Exclude 7 with a reason. Preview **Run sheet** or download **Approved CSV** and **Download calendar**. The exports omit private notes. Check the calendar in a separate test calendar before importing.
 4. **Save decisions** writes a private JSON journal. **Restore** loads it into the same bulletin. Reopening 2 revokes conflicting approvals. Closing the page without saving discards edits.
 
 ## Run local Spark on Windows x64
@@ -52,13 +52,21 @@ Use the desk to correct missing fields and document any outside confirmation. Ev
 ## How it runs
 
 * [run.mjs](run.mjs) pins the official [SparkACEHarness](https://github.com/XHToken/spark-ace-harness/tree/241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6) source. This headless host uses the upstream core directly. It starts llama-server on 127.0.0.1 with a per-run credential, opens the Harness **createEdgeModelGateway** and supplies its loopback address and temporary credential to the extract operation. No other model is called.
-* The upstream **StructuredSkillExecutor** and Python execution runtime prepare, authorize and execute the [skill contract](skill/operations.json). They check parameters and compare file snapshots before execution. The host restricts requested paths to the declared files in a fresh task directory. [extract](skill/workshop.py) sends each paragraph through the gateway. Local Spark classifies intent and extracts four quoted fields using a JSON schema. Only the source paragraph and fixed prompt enter inference. Gold labels are used only by the evaluator.
+* The upstream **StructuredSkillExecutor** and Python execution runtime prepare, authorize and execute the [skill contract](skill/operations.json). They check parameters and compare file snapshots before execution. The host restricts requested paths to the declared files in a fresh task directory. [extract](skill/workshop.py) sends each paragraph through the gateway. Local Spark classifies intent and extracts four quoted fields using a JSON schema. For selected problems, a follow-up call chooses a supported answer from a short list or can decline a proposed name or venue. Text and options come from the current notice and fixed extraction logic. Gold labels are used only by the evaluator.
 * **deliver** reads source, trace and UI assets under a second receipt. It reconciles every paragraph, removes ungrounded field values, parses literal dates and times, and writes the desk, a private review CSV and agenda JSON. The host checks receipt hashes, invokes the Harness file and date checks on the CSV and verifies that the desk includes the source digest. Use a run only after the terminal reports verification and run.json exists.
 * [Desk rules](ui/logic.js) recompute overlapping rooms and instructors, and group competing titles. Time intervals are half-open. Separate venues may run in parallel. A correction, uncertain claim or source warning requires a note. A coordinator chooses what to release. No generated text is evaluated as code.
 
+## Check the evidence
+
+On 28 reserved English and Portuguese notices, **19 were fully correct before review**, up from 12. Six extra Spark calls added about 14 seconds to the batch. The measured gain also includes deterministic field repairs. One room change still showed the old room as ready for approval. [See the failures and calendar check](docs/measurement.md).
+
+Use **Rechecked fields** to inspect the follow-up and any source-boundary fixes. **Related notices** shows possible links, including references to a previous class without a repeated title. The original messages stay visible after an exclusion. A possible link is not proof that two notices refer to the same event.
+
+[Why the second call helps](docs/experiments.md) · [Reserved test](docs/measurement.md) · [Original baseline desk](evidence/studio/review.html). The historical 33 notices are now development data. Historical reports and originals remain in the approved Git snapshot at b3433f0. The current measurement page supersedes them for release decisions.
+
 ## Inspect and reproduce
 
-See [technical review](docs/review.md) for tests, fresh runs and independent calendar verification. The repository includes small synthetic inputs and actual inference receipts. The run folders contain sensitive full-text records by design. Keep your own runs private. Model files, the upstream checkout and installed packages are excluded.
+See [technical review](docs/reproduce.md) for tests, fresh runs and independent calendar verification. The repository includes small synthetic inputs and actual inference receipts. The run folders contain sensitive full-text records by design. Keep your own runs private. Model files, the upstream checkout and installed packages are excluded.
 
 ## Attribution
 

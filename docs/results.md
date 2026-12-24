@@ -1,3 +1,5 @@
+> **Archived V1 report.** Use the approved b3433f0 checkout for the commands on this page. See [current measurements](measurement.md) and the [current audit guide](reproduce.md).
+
 # What we measured
 
 A prewritten [fixture and protocol](protocol.md) at commit 182d42d specified the target schedule, metrics and failure cases. The extraction prompt and scoring script were frozen by 6f240e7 before examining holdout responses. A clean checkout of 0c2e8213fceee1a9d8b0dc2b79bd8837fa7c5b54 produced the five current evidence directories. UI and logging changes between those commits did not change the inference prompt, schema or sampling. After that evaluation an additional Portuguese test motivated a revision-linking rule. Two older reference runs remain under evidence/before. The held-out inputs were authored in advance by the same development process. They are synthetic, visible to the developer and not a blind external benchmark.
