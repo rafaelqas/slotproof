@@ -2,8 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import net from 'node:net'
-import { spawn, execFileSync } from 'node:child_process'
-import { createHash } from 'node:crypto'
+import { spawn, execFileSync, spawnSync } from 'node:child_process'
+import { createHash, randomBytes } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { once } from 'node:events'
 import { createEdgeModelGateway } from './.local/harness/packages/core/src/model/edge-model-gateway.js'
@@ -52,6 +52,16 @@ const info = {
   python:exec(python,['--version']), serverSha256:await hash(server),
   sampler:{seed:17,temperature:0,enable_thinking:false}, transport:'SparkACEHarness createEdgeModelGateway → llama-server, IPv4 loopback',
 }
+const probe = flags => {
+  const {status,stdout,stderr}=spawnSync(server,flags,{encoding:'utf8',windowsHide:true})
+  if (status) throw Error('Runtime probe failed')
+  return (stdout+stderr).replaceAll(root,'<project>').trim()
+}
+info.version=probe(['--version'])
+info.devices=probe(['--verbose','--list-devices'])
+const ui = name => fs.readFileSync(path.join(root,'ui',name),'utf8')
+const desk = ui('desk.html').replace('/*STYLE*/',()=>ui('style.css')).replace('/*INTERACTION*/',()=>ui('desk.js'))
+const logic = ui('logic.js')
 function clean(receipt) {
   const result = structuredClone(receipt)
   for (const key of ['inputs','outputs','executor'])
@@ -88,7 +98,9 @@ const args = ['-m',info.file,'--alias',model,'--host','127.0.0.1','--port',Strin
   '--reasoning','off','--no-context-shift']
 info.command = ['llama-server',...args]
 const start = performance.now()
-const proc = spawn(server,args,{cwd:local,windowsHide:true,stdio:['ignore','pipe','pipe']})
+const key=randomBytes(32).toString('hex')
+const proc = spawn(server,args,{cwd:local,windowsHide:true,stdio:['ignore','pipe','pipe'],
+  env:{SystemRoot:process.env.SystemRoot,PATH:process.env.PATH,LLAMA_API_KEY:key}})
 let logs = '', gateway, failure
 proc.on('error',e=>{failure=e})
 for (const stream of [proc.stdout,proc.stderr]) stream.on('data',b=>{logs+=b.toString()})
@@ -103,7 +115,7 @@ try {
     await sleep(200)
   }
   info.startupMs = Math.round(performance.now()-start)
-  gateway = await createEdgeModelGateway({profile:{baseUrl:url+'/v1'},sampling:{temperature:0}})
+  gateway = await createEdgeModelGateway({profile:{baseUrl:url+'/v1'},key,sampling:{temperature:0}})
   console.log('Spark ready on CPU. Reading',path.basename(input),'through SparkACEHarness')
   await operation('extract',{source:'source.txt',trace:'trace.json'},{
     ...env,SLOT_PORT:new URL(gateway.profile.baseUrl).port,SLOT_KEY:gateway.providerKey,SLOT_MODEL:model
@@ -113,14 +125,12 @@ try {
 } finally {
   await gateway?.close()
   proc.kill()
-  fs.writeFileSync(here('server.log'),logs)
+  fs.writeFileSync(here('server.log'),logs.replaceAll(key,'[redacted]').replaceAll(root,'<project>'))
 }
 info.runtime = logs.split('\n').filter(l=>/build:|build =|system_info|IvyBridge|ivybridge|model size|model type|model buffer size|CPU.*buffer|AVX |n_ctx\s+=|version:|build number/.test(l))
   .map(l=>l.replaceAll(root,'<project>').replaceAll(local,'<runtime>').trim())
-const ui = name => fs.readFileSync(path.join(root,'ui',name),'utf8')
-fs.writeFileSync(here('desk.html'),ui('desk.html')
-  .replace('/*STYLE*/',()=>ui('style.css')).replace('/*INTERACTION*/',()=>ui('desk.js')))
-fs.copyFileSync(path.join(root,'ui','logic.js'),here('logic.js'))
+fs.writeFileSync(here('desk.html'),desk)
+fs.writeFileSync(here('logic.js'),logic)
 const names = ['source.txt','trace.json','desk.html','logic.js','review.html','review.csv','agenda.json']
 await operation('deliver',Object.fromEntries(names.map(n=>[n,n])),env)
 const checks = {}

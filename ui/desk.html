@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SlotProof · Workshop review</title>
+<style>/*STYLE*/</style>
+<body>
+<header><strong><i></i>SlotProof</strong><span id="ref"></span><button id="save">Save decisions</button><button id="load">Restore</button><input id="file" type="file" accept=".json" hidden></header>
+<main>
+  <section class="heading"><div><small>WORKSHOP COORDINATOR</small><h1>Check the programme</h1></div>
+    <div class="exports"><button id="csv">Approved CSV</button><button class="primary" id="ics">Download calendar</button></div>
+  </section>
+  <div id="summary" role="status"></div>
+  <div class="desk">
+    <section class="queue"><div class="row"><h2>Notices</h2><select id="filter" aria-label="Filter notices"><option value="all">All notices</option><option value="pending">Pending</option><option value="accepted">Approved</option><option value="excluded">Excluded</option></select></div><nav id="list"></nav></section>
+    <section id="detail" aria-label="Review notice"></section>
+  </div>
+  <footer>Times follow the venue clock. Check all messages for changes before sharing. Save decisions before closing this file.</footer>
+</main>
+<script>/*LOGIC*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*INTERACTION*/</script>
+</body></html>
