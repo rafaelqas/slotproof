@@ -1,0 +1,1641 @@
+{
+  "studio": {
+    "v21": {
+      "cost": {
+        "calls": 10,
+        "prompt": 2107,
+        "cached": 1310,
+        "generated": 185,
+        "seconds": 44.572,
+        "extract": 38.644,
+        "peakMiB": 1435.7
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 7,
+            "hit": 7,
+            "expected": 7,
+            "proposed": 7,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 6,
+            "hit": 5,
+            "expected": 6,
+            "proposed": 5,
+            "omitted": 1
+          },
+          "host": {
+            "exact": 5,
+            "hit": 4,
+            "expected": 6,
+            "proposed": 4,
+            "omitted": 2
+          },
+          "bring": {
+            "exact": 6,
+            "hit": 3,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 24,
+          "hit": 18,
+          "expected": 22,
+          "proposed": 19,
+          "omitted": 3
+        },
+        "five": 3,
+        "needFive": 4,
+        "allValues": 3,
+        "errors": {
+          "3": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Leo",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 7,
+            "hit": 7,
+            "expected": 7,
+            "proposed": 7,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 6,
+            "hit": 5,
+            "expected": 6,
+            "proposed": 5,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 6,
+            "hit": 3,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 26,
+          "hit": 20,
+          "expected": 22,
+          "proposed": 21,
+          "omitted": 1
+        },
+        "five": 5,
+        "needFive": 2,
+        "allValues": 5,
+        "errors": {
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 7,
+            "hit": 7,
+            "expected": 7,
+            "proposed": 7,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 6,
+            "hit": 5,
+            "expected": 6,
+            "proposed": 5,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 7,
+            "hit": 4,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 27,
+          "hit": 21,
+          "expected": 22,
+          "proposed": 21,
+          "omitted": 1
+        },
+        "five": 6,
+        "needFive": 1,
+        "allValues": 6,
+        "errors": {
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": 3,
+          "field": "room",
+          "value": "Studio B"
+        },
+        {
+          "id": 4,
+          "field": "host",
+          "value": ""
+        },
+        {
+          "id": 5,
+          "field": "host",
+          "value": "Leo"
+        }
+      ],
+      "abstained": 1,
+      "questionEffects": {
+        "fixed": [
+          "3.room",
+          "5.host"
+        ],
+        "regressed": [],
+        "recovered": [
+          "3.room",
+          "5.host"
+        ],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "6.bring"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    },
+    "adaptive": {
+      "cost": {
+        "calls": 10,
+        "prompt": 2147,
+        "cached": 1310,
+        "generated": 186,
+        "seconds": 55.274,
+        "extract": 49.177,
+        "peakMiB": 1436.0
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 7,
+            "hit": 7,
+            "expected": 7,
+            "proposed": 7,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 6,
+            "hit": 5,
+            "expected": 6,
+            "proposed": 5,
+            "omitted": 1
+          },
+          "host": {
+            "exact": 5,
+            "hit": 4,
+            "expected": 6,
+            "proposed": 4,
+            "omitted": 2
+          },
+          "bring": {
+            "exact": 6,
+            "hit": 3,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 24,
+          "hit": 18,
+          "expected": 22,
+          "proposed": 19,
+          "omitted": 3
+        },
+        "five": 3,
+        "needFive": 4,
+        "allValues": 3,
+        "errors": {
+          "3": {
+            "room": [
+              "Studio B",
+              ""
+            ]
+          },
+          "4": {
+            "host": [
+              "Mia",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Leo",
+              ""
+            ]
+          },
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 7,
+            "hit": 7,
+            "expected": 7,
+            "proposed": 7,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 6,
+            "hit": 3,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 27,
+          "hit": 21,
+          "expected": 22,
+          "proposed": 22,
+          "omitted": 0
+        },
+        "five": 6,
+        "needFive": 1,
+        "allValues": 6,
+        "errors": {
+          "6": {
+            "bring": [
+              "an apron",
+              "apron"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 7,
+            "hit": 7,
+            "expected": 7,
+            "proposed": 7,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 7,
+            "hit": 6,
+            "expected": 6,
+            "proposed": 6,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 7,
+            "hit": 4,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 28,
+          "hit": 22,
+          "expected": 22,
+          "proposed": 22,
+          "omitted": 0
+        },
+        "five": 7,
+        "needFive": 0,
+        "allValues": 7,
+        "errors": {}
+      },
+      "questions": [
+        {
+          "id": 3,
+          "field": "room",
+          "value": "Studio B"
+        },
+        {
+          "id": 4,
+          "field": "host",
+          "value": "Mia"
+        },
+        {
+          "id": 5,
+          "field": "host",
+          "value": "Leo"
+        }
+      ],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [
+          "3.room",
+          "4.host",
+          "5.host"
+        ],
+        "regressed": [],
+        "recovered": [
+          "3.room",
+          "4.host",
+          "5.host"
+        ],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "6.bring"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    }
+  },
+  "holdout": {
+    "v21": {
+      "cost": {
+        "calls": 20,
+        "prompt": 4238,
+        "cached": 3003,
+        "generated": 449,
+        "seconds": 80.333,
+        "extract": 74.397,
+        "peakMiB": 1438.8
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 14,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 12,
+            "hit": 10,
+            "expected": 14,
+            "proposed": 14,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 13,
+            "hit": 11,
+            "expected": 14,
+            "proposed": 11,
+            "omitted": 3
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 4,
+            "expected": 5,
+            "proposed": 5,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 56,
+          "hit": 38,
+          "expected": 46,
+          "proposed": 43,
+          "omitted": 3
+        },
+        "five": 8,
+        "needFive": 8,
+        "allValues": 8,
+        "errors": {
+          "3": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "4": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "5": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "6": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "7": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "8": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "9": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "16": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 15,
+            "hit": 15,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 12,
+            "hit": 10,
+            "expected": 14,
+            "proposed": 14,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 14,
+            "hit": 12,
+            "expected": 14,
+            "proposed": 12,
+            "omitted": 2
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 4,
+            "expected": 5,
+            "proposed": 5,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 57,
+          "hit": 39,
+          "expected": 46,
+          "proposed": 44,
+          "omitted": 2
+        },
+        "five": 9,
+        "needFive": 7,
+        "allValues": 9,
+        "errors": {
+          "3": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "4": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          },
+          "5": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "7": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "8": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "9": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "16": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 15,
+            "hit": 15,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 15,
+            "hit": 13,
+            "expected": 14,
+            "proposed": 14,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 14,
+            "hit": 12,
+            "expected": 14,
+            "proposed": 12,
+            "omitted": 2
+          },
+          "bring": {
+            "exact": 16,
+            "hit": 5,
+            "expected": 5,
+            "proposed": 5,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 61,
+          "hit": 43,
+          "expected": 46,
+          "proposed": 44,
+          "omitted": 2
+        },
+        "five": 13,
+        "needFive": 3,
+        "allValues": 13,
+        "errors": {
+          "3": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "4": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          },
+          "8": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": 3,
+          "field": "host",
+          "value": ""
+        },
+        {
+          "id": 4,
+          "field": "host",
+          "value": "Bia"
+        },
+        {
+          "id": 4,
+          "field": "status",
+          "value": "confirmed"
+        },
+        {
+          "id": 6,
+          "field": "status",
+          "value": "other"
+        }
+      ],
+      "abstained": 1,
+      "questionEffects": {
+        "fixed": [
+          "4.host",
+          "6.status"
+        ],
+        "regressed": [],
+        "recovered": [
+          "4.host"
+        ],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "5.title",
+          "7.title",
+          "9.title",
+          "16.bring"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    },
+    "adaptive": {
+      "cost": {
+        "calls": 19,
+        "prompt": 4121,
+        "cached": 2867,
+        "generated": 445,
+        "seconds": 85.175,
+        "extract": 79.341,
+        "peakMiB": 1440.0
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 14,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 12,
+            "hit": 10,
+            "expected": 14,
+            "proposed": 14,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 13,
+            "hit": 11,
+            "expected": 14,
+            "proposed": 11,
+            "omitted": 3
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 4,
+            "expected": 5,
+            "proposed": 5,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 56,
+          "hit": 38,
+          "expected": 46,
+          "proposed": 43,
+          "omitted": 3
+        },
+        "five": 8,
+        "needFive": 8,
+        "allValues": 8,
+        "errors": {
+          "3": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ],
+            "host": [
+              "June",
+              ""
+            ]
+          },
+          "4": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "5": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "6": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "7": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "8": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "9": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "16": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 15,
+            "hit": 15,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 12,
+            "hit": 10,
+            "expected": 14,
+            "proposed": 14,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 15,
+            "hit": 13,
+            "expected": 14,
+            "proposed": 13,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 4,
+            "expected": 5,
+            "proposed": 5,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 58,
+          "hit": 40,
+          "expected": 46,
+          "proposed": 45,
+          "omitted": 1
+        },
+        "five": 9,
+        "needFive": 7,
+        "allValues": 9,
+        "errors": {
+          "3": {
+            "title": [
+              "Music in the Park",
+              "Music in the Park with June"
+            ]
+          },
+          "5": {
+            "title": [
+              "Oficina de Papel",
+              "Oficina de Papel com Rui"
+            ]
+          },
+          "6": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "7": {
+            "title": [
+              "Mending Circle",
+              "Mending Circle with Noor"
+            ]
+          },
+          "8": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          },
+          "9": {
+            "title": [
+              "Wire Art",
+              "Wire Art by Kim"
+            ]
+          },
+          "16": {
+            "bring": [
+              "a mat",
+              "mat"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 15,
+            "hit": 15,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 14,
+            "proposed": 14,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 13,
+            "proposed": 13,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 15,
+            "hit": 13,
+            "expected": 14,
+            "proposed": 13,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 16,
+            "hit": 5,
+            "expected": 5,
+            "proposed": 5,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 63,
+          "hit": 45,
+          "expected": 46,
+          "proposed": 45,
+          "omitted": 1
+        },
+        "five": 14,
+        "needFive": 2,
+        "allValues": 14,
+        "errors": {
+          "6": {
+            "status": [
+              "other",
+              "tentative"
+            ]
+          },
+          "8": {
+            "host": [
+              "Kim",
+              ""
+            ]
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": 3,
+          "field": "host",
+          "value": "June"
+        },
+        {
+          "id": 4,
+          "field": "status",
+          "value": "tentative"
+        },
+        {
+          "id": 4,
+          "field": "host",
+          "value": "Bia"
+        }
+      ],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [
+          "3.host",
+          "4.status",
+          "4.host"
+        ],
+        "regressed": [],
+        "recovered": [
+          "3.host",
+          "4.host"
+        ],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "3.title",
+          "5.title",
+          "7.title",
+          "9.title",
+          "16.bring"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    }
+  },
+  "oficinas": {
+    "v21": {
+      "cost": {
+        "calls": 13,
+        "prompt": 2781,
+        "cached": 1871,
+        "generated": 288,
+        "seconds": 60.55,
+        "extract": 54.057,
+        "peakMiB": 1439.7
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 9,
+            "hit": 9,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 8,
+            "hit": 8,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 9,
+            "hit": 8,
+            "expected": 9,
+            "proposed": 8,
+            "omitted": 1
+          },
+          "host": {
+            "exact": 9,
+            "hit": 9,
+            "expected": 10,
+            "proposed": 9,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 10,
+            "hit": 4,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 36,
+          "hit": 29,
+          "expected": 33,
+          "proposed": 31,
+          "omitted": 2
+        },
+        "five": 6,
+        "needFive": 4,
+        "allValues": 6,
+        "errors": {
+          "3": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "4": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "9": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 9,
+            "hit": 9,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 8,
+            "hit": 8,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 10,
+            "hit": 9,
+            "expected": 9,
+            "proposed": 9,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 9,
+            "hit": 9,
+            "expected": 10,
+            "proposed": 9,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 10,
+            "hit": 4,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 37,
+          "hit": 30,
+          "expected": 33,
+          "proposed": 32,
+          "omitted": 1
+        },
+        "five": 7,
+        "needFive": 3,
+        "allValues": 7,
+        "errors": {
+          "3": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "5": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "9": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 9,
+            "hit": 9,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 10,
+            "hit": 10,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 10,
+            "hit": 9,
+            "expected": 9,
+            "proposed": 9,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 9,
+            "hit": 9,
+            "expected": 10,
+            "proposed": 9,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 10,
+            "hit": 4,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 39,
+          "hit": 32,
+          "expected": 33,
+          "proposed": 32,
+          "omitted": 1
+        },
+        "five": 8,
+        "needFive": 2,
+        "allValues": 8,
+        "errors": {
+          "5": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "9": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ]
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": 4,
+          "field": "room",
+          "value": "Ateliê"
+        },
+        {
+          "id": 5,
+          "field": "host",
+          "value": ""
+        },
+        {
+          "id": 9,
+          "field": "status",
+          "value": "confirmed"
+        }
+      ],
+      "abstained": 1,
+      "questionEffects": {
+        "fixed": [
+          "4.room"
+        ],
+        "regressed": [],
+        "recovered": [
+          "4.room"
+        ],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "3.title",
+          "9.title"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    },
+    "adaptive": {
+      "cost": {
+        "calls": 13,
+        "prompt": 2835,
+        "cached": 1871,
+        "generated": 291,
+        "seconds": 59.82,
+        "extract": 53.287,
+        "peakMiB": 1441.3
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 9,
+            "hit": 9,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 8,
+            "hit": 8,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 9,
+            "hit": 8,
+            "expected": 9,
+            "proposed": 8,
+            "omitted": 1
+          },
+          "host": {
+            "exact": 9,
+            "hit": 9,
+            "expected": 10,
+            "proposed": 9,
+            "omitted": 1
+          },
+          "bring": {
+            "exact": 10,
+            "hit": 4,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 36,
+          "hit": 29,
+          "expected": 33,
+          "proposed": 31,
+          "omitted": 2
+        },
+        "five": 6,
+        "needFive": 4,
+        "allValues": 6,
+        "errors": {
+          "3": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "4": {
+            "room": [
+              "Ateliê",
+              ""
+            ]
+          },
+          "5": {
+            "host": [
+              "Bia",
+              ""
+            ]
+          },
+          "9": {
+            "status": [
+              "tentative",
+              "confirmed"
+            ],
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 10,
+            "hit": 10,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 8,
+            "hit": 8,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 10,
+            "hit": 9,
+            "expected": 9,
+            "proposed": 9,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 10,
+            "hit": 10,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 10,
+            "hit": 4,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 38,
+          "hit": 31,
+          "expected": 33,
+          "proposed": 33,
+          "omitted": 0
+        },
+        "five": 8,
+        "needFive": 2,
+        "allValues": 8,
+        "errors": {
+          "3": {
+            "title": [
+              "Gravura",
+              "Oficina Gravura"
+            ]
+          },
+          "9": {
+            "title": [
+              "Teatro",
+              "Teatro com Leo"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 10,
+            "hit": 10,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 10,
+            "hit": 10,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 10,
+            "hit": 9,
+            "expected": 9,
+            "proposed": 9,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 10,
+            "hit": 10,
+            "expected": 10,
+            "proposed": 10,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 10,
+            "hit": 4,
+            "expected": 4,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 40,
+          "hit": 33,
+          "expected": 33,
+          "proposed": 33,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 0,
+        "allValues": 10,
+        "errors": {}
+      },
+      "questions": [
+        {
+          "id": 4,
+          "field": "room",
+          "value": "Ateliê"
+        },
+        {
+          "id": 5,
+          "field": "host",
+          "value": "Bia"
+        },
+        {
+          "id": 9,
+          "field": "status",
+          "value": "tentative"
+        }
+      ],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [
+          "4.room",
+          "5.host",
+          "9.status"
+        ],
+        "regressed": [],
+        "recovered": [
+          "4.room",
+          "5.host"
+        ],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "3.title",
+          "9.title"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    }
+  }
+}

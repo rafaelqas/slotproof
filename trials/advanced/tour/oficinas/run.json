@@ -1,0 +1,286 @@
+{
+  "info": {
+    "started": "2026-12-25T00:15:26.612Z",
+    "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "contract": {
+      "extract": {
+        "description": "Classify each workshop notice and copy its source spans with local Spark",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "const": "source.txt"
+            },
+            "trace": {
+              "const": "trace.json"
+            }
+          },
+          "required": [
+            "source",
+            "trace"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "deliver": {
+        "description": "Reconcile trace and source, write review artifacts",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source.txt": {
+              "const": "source.txt"
+            },
+            "trace.json": {
+              "const": "trace.json"
+            },
+            "desk.html": {
+              "const": "desk.html"
+            },
+            "logic.js": {
+              "const": "logic.js"
+            },
+            "review.html": {
+              "const": "review.html"
+            },
+            "review.csv": {
+              "const": "review.csv"
+            },
+            "agenda.json": {
+              "const": "agenda.json"
+            }
+          },
+          "required": [
+            "source.txt",
+            "trace.json",
+            "desk.html",
+            "logic.js",
+            "review.html",
+            "review.csv",
+            "agenda.json"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "file": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz",
+    "ramBytes": 34295250944,
+    "os": "Windows 10 Pro",
+    "build": "10.0.19045",
+    "node": "v24.17.0",
+    "python": "Python 3.12.10",
+    "serverSha256": "f47b1d8f3d84cecea11cc2ed4ae0e44ff204373a2a67c51502fc93294b474366",
+    "sampler": {
+      "seed": 17,
+      "temperature": 0,
+      "enable_thinking": false
+    },
+    "transport": "SparkACEHarness createEdgeModelGateway → llama-server, IPv4 loopback",
+    "version": "version: 1.2.0-dev (build 13704, commit 0fd7adf8e)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "devices": "Available devices:\r\n  (none)\r\n0.00.020.826 I load_backend: loaded RPC backend from <project>\\.local\\cpu\\ggml-rpc.dll\r\n0.00.072.972 I load_backend: loaded CPU backend from <project>\\.local\\cpu\\ggml-cpu-ivybridge.dll",
+    "command": [
+      "llama-server",
+      "-m",
+      "Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "--alias",
+      "Spark-X2.6-1.7B-Q4_K_M",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "53329",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-ngl",
+      "0",
+      "-c",
+      "4096",
+      "-np",
+      "1",
+      "--offline",
+      "--no-webui",
+      "--reasoning",
+      "off",
+      "--no-context-shift"
+    ],
+    "startupMs": 2163,
+    "extractMs": 53287,
+    "peakServerWorkingSetBytes": 1511313408,
+    "runtime": [
+      "0.00.089.148 I srv    load_model: loading model 'Spark-X2.6-1.7B-Q4_K_M.gguf'",
+      "0.00.972.003 I cmn          init: llama threadpool init, n_threads = 8",
+      "0.01.992.448 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'",
+      "0.02.025.753 I srv  server_run_i: model loaded"
+    ],
+    "deliverMs": 3756,
+    "totalMs": 59820
+  },
+  "authorizations": [
+    {
+      "operation": "extract",
+      "tool": "read",
+      "files": [
+        "source.txt"
+      ]
+    },
+    {
+      "operation": "extract",
+      "tool": "write",
+      "files": [
+        "trace.json"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "source.txt"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "trace.json"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "desk.html"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "read",
+      "files": [
+        "logic.js"
+      ]
+    },
+    {
+      "operation": "deliver",
+      "tool": "write",
+      "files": [
+        "review.html",
+        "review.csv",
+        "agenda.json"
+      ]
+    }
+  ],
+  "receipts": [
+    {
+      "version": 1,
+      "inputs": [
+        {
+          "path": "source.txt",
+          "sha256": "59ad2b06ca503772f7a60817c6171e9c26c6d540ec36a745862c79283534623c"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "trace.json",
+          "sha256": "1c6c31f3736b9bd60acaacd77b9dec8b4aef5885493b58f76b8b0543a5a3016d"
+        }
+      ],
+      "executor": [
+        {
+          "path": "operations.json",
+          "sha256": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908"
+        },
+        {
+          "path": "workshop.py",
+          "sha256": "f76fbf88552f7466471a979f6f254f85eed46f550c7007efff61d6f1db553f22"
+        },
+        {
+          "path": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "path": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ],
+      "operation": "extract",
+      "parameters": {
+        "source": "source.txt",
+        "trace": "trace.json"
+      },
+      "mutations": []
+    },
+    {
+      "version": 1,
+      "inputs": [
+        {
+          "path": "source.txt",
+          "sha256": "59ad2b06ca503772f7a60817c6171e9c26c6d540ec36a745862c79283534623c"
+        },
+        {
+          "path": "trace.json",
+          "sha256": "1c6c31f3736b9bd60acaacd77b9dec8b4aef5885493b58f76b8b0543a5a3016d"
+        },
+        {
+          "path": "desk.html",
+          "sha256": "eadaab9c217699b8f4279da2a70bc3003c702cbc0830743a5dcd911f85bd2acd"
+        },
+        {
+          "path": "logic.js",
+          "sha256": "524058cc2db58e6195c2b24045cf493c3cd01a3afa5c9279fa434fc92e3a6235"
+        }
+      ],
+      "outputs": [
+        {
+          "path": "review.html",
+          "sha256": "981160ce4b08b16862b75a7515d5ae49778db0a9f0c52dc37c2d738d1d2e26b5"
+        },
+        {
+          "path": "review.csv",
+          "sha256": "ac298b8d71fed3e5017be6acc07ff22aeb5f4028d5216c362a4323189bca2725"
+        },
+        {
+          "path": "agenda.json",
+          "sha256": "a652bc5b1db517538b8ecaad245def5426e3df0674333b77cecd63241bdcb766"
+        }
+      ],
+      "executor": [
+        {
+          "path": "operations.json",
+          "sha256": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908"
+        },
+        {
+          "path": "workshop.py",
+          "sha256": "f76fbf88552f7466471a979f6f254f85eed46f550c7007efff61d6f1db553f22"
+        },
+        {
+          "path": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "path": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ],
+      "operation": "deliver",
+      "parameters": {
+        "source.txt": "source.txt",
+        "trace.json": "trace.json",
+        "desk.html": "desk.html",
+        "logic.js": "logic.js",
+        "review.html": "review.html",
+        "review.csv": "review.csv",
+        "agenda.json": "agenda.json"
+      },
+      "mutations": []
+    }
+  ],
+  "checks": {
+    "receipts": "verified",
+    "csv": "pass",
+    "notices": 10,
+    "htmlSha256": "981160ce4b08b16862b75a7515d5ae49778db0a9f0c52dc37c2d738d1d2e26b5"
+  }
+}

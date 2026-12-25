@@ -1,0 +1,27 @@
+{
+  "snapshot": {
+    "revision": "440c3f25764ba31845b8fac4c6a7d52ca2bb3f38",
+    "files": {
+      "run.mjs": "b5f1b51957db216f9633057da5fed6f0f6fa36969ce22821d01bcb47e7d94ab3",
+      "package.json": "d31eed63b3beb21dc1cd519fce41cd771ef97319290e8dd0008896f4084cfa91",
+      "skill/workshop.py": "f76fbf88552f7466471a979f6f254f85eed46f550c7007efff61d6f1db553f22",
+      "skill/SKILL.md": "a8f4d66fe0427453fbcc950386cc0a6f96f4c3f90e1db3c1561a11e89e4a754a",
+      "skill/operations.json": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908",
+      "ui/desk.html": "4d079465fb28063325d1021198782c018563b4e08eb4424dc49a299d07829565",
+      "ui/desk.js": "8f5f3972984b126e8405532e69ba1b83e3f3d8f23ad71165fac94a375f6120ec",
+      "ui/logic.js": "524058cc2db58e6195c2b24045cf493c3cd01a3afa5c9279fa434fc92e3a6235",
+      "ui/style.css": "886603447e101887ded66af022413ae0712c51d44cd8ed62ea807df8ab5f2f8a"
+    }
+  },
+  "outputs": {
+    "run.json": "eb6c39dc91daf3ecf2174edb405ae7b38056d62eeff76092d26bea68f0c986e2",
+    "source.txt": "0c182231266d6472c31ac94bf5d9b9f060f1d86800593863b3b72363e3747185",
+    "trace.json": "b1d25d442e0af1917d028bd2a5f44619639d6c903413869334e7cd60589325c6",
+    "desk.html": "eadaab9c217699b8f4279da2a70bc3003c702cbc0830743a5dcd911f85bd2acd",
+    "logic.js": "524058cc2db58e6195c2b24045cf493c3cd01a3afa5c9279fa434fc92e3a6235",
+    "review.html": "8d65875eb5ee6cb50effe3d4b4267a605c34a6b17886b904a4420245b401004f",
+    "review.csv": "3d0f23d975a9b175e8fa3bad60ae2ade75a7b9232bf8854fbab1c208e5176301",
+    "agenda.json": "3e6d23f97029be005f00cf0d465b7b2b93767f8aa9b64077f765a1583ab8117f",
+    "server.log": "9059f7e2162c637e1140bf7256ca2499a3f6eea5bb4791e7786f990ba481b848"
+  }
+}

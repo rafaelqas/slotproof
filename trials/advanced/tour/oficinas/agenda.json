@@ -1,0 +1,544 @@
+{
+  "sourceHash": "59ad2b06ca503772f7a60817c6171e9c26c6d540ec36a745862c79283534623c",
+  "rows": [
+    {
+      "id": 1,
+      "source": "2027-04-10, 09:00–10:00. Ana conduz Gravura na Sala Azul. Traga luvas.",
+      "lines": [
+        1,
+        1
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Gravura",
+        "room": "Sala Azul",
+        "host": "Ana",
+        "bring": "luvas",
+        "date": "2027-04-10",
+        "start": "09:00",
+        "end": "10:00"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          36,
+          43
+        ],
+        "room": [
+          47,
+          56
+        ],
+        "host": [
+          25,
+          28
+        ],
+        "bring": [
+          64,
+          69
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Gravura\",\"room\":\"Sala Azul\",\"host\":\"Ana\",\"bring\":\"luvas\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 7.125
+    },
+    {
+      "id": 2,
+      "source": "2027-04-10, 09:00–10:00. Ana conduz Gravura na Sala Azul. Traga luvas.",
+      "lines": [
+        3,
+        3
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Gravura",
+        "room": "Sala Azul",
+        "host": "Ana",
+        "bring": "luvas",
+        "date": "2027-04-10",
+        "start": "09:00",
+        "end": "10:00"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          36,
+          43
+        ],
+        "room": [
+          47,
+          56
+        ],
+        "host": [
+          25,
+          28
+        ],
+        "bring": [
+          64,
+          69
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Gravura\",\"room\":\"Sala Azul\",\"host\":\"Ana\",\"bring\":\"luvas\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 2.719
+    },
+    {
+      "id": 3,
+      "source": "A oficina Gravura foi transferida para a Sala Verde. Ana conduz a turma em 2027-04-10 das 10:30 às 11:30. Traga luvas.",
+      "lines": [
+        5,
+        5
+      ],
+      "status": "change",
+      "fields": {
+        "title": "Gravura",
+        "room": "Sala Verde",
+        "host": "Ana",
+        "bring": "luvas",
+        "date": "2027-04-10",
+        "start": "10:30",
+        "end": "11:30"
+      },
+      "flags": [
+        "Check for an earlier version"
+      ],
+      "spans": {
+        "title": [
+          10,
+          17
+        ],
+        "room": [
+          41,
+          51
+        ],
+        "host": [
+          53,
+          56
+        ],
+        "bring": [
+          112,
+          117
+        ]
+      },
+      "raw": "{\"status\":\"change\",\"title\":\"Oficina Gravura\",\"room\":\"Sala Verde\",\"host\":\"Ana\",\"bring\":\"luvas\"}",
+      "changes": [
+        {
+          "key": "title",
+          "before": "Oficina Gravura",
+          "proposed": "Gravura",
+          "reason": "Match the original wording",
+          "applied": true
+        }
+      ],
+      "checks": [],
+      "seconds": 4.422
+    },
+    {
+      "id": 4,
+      "source": "Bia ensina Bordado no Ateliê em 2027-04-10 das 13:00 às 14:00. Traga linha.",
+      "lines": [
+        7,
+        7
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Bordado",
+        "room": "Ateliê",
+        "host": "Bia",
+        "bring": "linha",
+        "date": "2027-04-10",
+        "start": "13:00",
+        "end": "14:00"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          11,
+          18
+        ],
+        "room": [
+          22,
+          28
+        ],
+        "host": [
+          0,
+          3
+        ],
+        "bring": [
+          69,
+          74
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Bordado\",\"room\":\"\",\"host\":\"Bia\",\"bring\":\"linha\"}",
+      "changes": [
+        {
+          "key": "room",
+          "before": "",
+          "proposed": "Ateliê",
+          "reason": "Spark · Venue? Select the latest, never the superseded one.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 4,
+          "key": "room",
+          "question": "Venue? Select the latest, never the superseded one.",
+          "options": [
+            "Ateliê",
+            ""
+          ],
+          "request": "\"Bia ensina Bordado no Ateliê em 2027-04-10 das 13:00 às 14:00. Traga linha.\"\nVenue? Select the latest, never the superseded one. Options: [\"Ateliê\", \"\"]",
+          "id": "chatcmpl-bcVs1gI6Qn2O88zuLoawDRtbUO18shsA",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"Ateliê\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 209,
+            "total_tokens": 217,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 209,
+            "prompt_ms": 4850.235,
+            "prompt_per_token_ms": 23.20686602870813,
+            "prompt_per_second": 43.09069560547067,
+            "predicted_n": 8,
+            "predicted_ms": 705.53,
+            "predicted_per_token_ms": 100.78999999999999,
+            "predicted_per_second": 9.921619208254787
+          },
+          "seconds": 5.578
+        }
+      ],
+      "seconds": 3.609
+    },
+    {
+      "id": 5,
+      "source": "Cancelamos a oficina Bordado com Bia de 2027-04-10. Retire do cartaz.",
+      "lines": [
+        9,
+        9
+      ],
+      "status": "cancelled",
+      "fields": {
+        "title": "Bordado",
+        "room": "",
+        "host": "Bia",
+        "bring": "",
+        "date": "2027-04-10",
+        "start": "",
+        "end": ""
+      },
+      "flags": [
+        "Check withdrawal language"
+      ],
+      "spans": {
+        "title": [
+          21,
+          28
+        ],
+        "host": [
+          33,
+          36
+        ]
+      },
+      "raw": "{\"status\":\"cancelled\",\"title\":\"Bordado\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}",
+      "changes": [
+        {
+          "key": "host",
+          "before": "",
+          "proposed": "Bia",
+          "reason": "Spark · Named teacher of the class, even if cancelled? Exclude the former teacher or contact.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 5,
+          "key": "host",
+          "question": "Named teacher of the class, even if cancelled? Exclude the former teacher or contact.",
+          "options": [
+            "Bia",
+            ""
+          ],
+          "request": "\"Cancelamos a oficina Bordado com Bia de 2027-04-10. Retire do cartaz.\"\nNamed teacher of the class, even if cancelled? Exclude the former teacher or contact. Options: [\"Bia\", \"\"]",
+          "id": "chatcmpl-rh1hXjaHsb9TvNwho1HwNJfH7lVMquXZ",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"Bia\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 201,
+            "total_tokens": 208,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 65,
+            "prompt_ms": 1515.804,
+            "prompt_per_token_ms": 23.32006153846154,
+            "prompt_per_second": 42.8815334964151,
+            "predicted_n": 7,
+            "predicted_ms": 607.79,
+            "predicted_per_token_ms": 101.29833333333333,
+            "predicted_per_second": 9.871830731009066
+          },
+          "seconds": 2.125
+        }
+      ],
+      "seconds": 3.079
+    },
+    {
+      "id": 6,
+      "source": "Em 2027-04-10, das 14:00 às 15:00, Caio ensina Fotografia na Sala Norte.",
+      "lines": [
+        11,
+        11
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Fotografia",
+        "room": "Sala Norte",
+        "host": "Caio",
+        "bring": "",
+        "date": "2027-04-10",
+        "start": "14:00",
+        "end": "15:00"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          47,
+          57
+        ],
+        "room": [
+          61,
+          71
+        ],
+        "host": [
+          35,
+          39
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Fotografia\",\"room\":\"Sala Norte\",\"host\":\"Caio\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 4.171
+    },
+    {
+      "id": 7,
+      "source": "Mudança de horário para Foto (apelido de Fotografia). Caio atende na Sala Norte em 2027-04-10, das 16:00 às 17:00.",
+      "lines": [
+        13,
+        13
+      ],
+      "status": "change",
+      "fields": {
+        "title": "Foto",
+        "room": "Sala Norte",
+        "host": "Caio",
+        "bring": "",
+        "date": "2027-04-10",
+        "start": "16:00",
+        "end": "17:00"
+      },
+      "flags": [
+        "Check for an earlier version"
+      ],
+      "spans": {
+        "title": [
+          24,
+          28
+        ],
+        "room": [
+          69,
+          79
+        ],
+        "host": [
+          54,
+          58
+        ]
+      },
+      "raw": "{\"status\":\"change\",\"title\":\"Foto\",\"room\":\"Sala Norte\",\"host\":\"Caio\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 3.719
+    },
+    {
+      "id": 8,
+      "source": "Dani conduz Costura na Sala Sul, 2027-04-10, 18:00-19:00 UTC.",
+      "lines": [
+        15,
+        15
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Costura",
+        "room": "Sala Sul",
+        "host": "Dani",
+        "bring": "",
+        "date": "2027-04-10",
+        "start": "18:00",
+        "end": "19:00"
+      },
+      "flags": [
+        "Check clock or time zone"
+      ],
+      "spans": {
+        "title": [
+          12,
+          19
+        ],
+        "room": [
+          23,
+          31
+        ],
+        "host": [
+          0,
+          4
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Costura\",\"room\":\"Sala Sul\",\"host\":\"Dani\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 3.672
+    },
+    {
+      "id": 9,
+      "source": "A confirmar: Teatro com Leo no Palco, 09:00-10:00.",
+      "lines": [
+        17,
+        17
+      ],
+      "status": "tentative",
+      "fields": {
+        "title": "Teatro",
+        "room": "Palco",
+        "host": "Leo",
+        "bring": "",
+        "date": "",
+        "start": "09:00",
+        "end": "10:00"
+      },
+      "flags": [
+        "Check uncertainty"
+      ],
+      "spans": {
+        "title": [
+          13,
+          19
+        ],
+        "room": [
+          31,
+          36
+        ],
+        "host": [
+          24,
+          27
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Teatro com Leo\",\"room\":\"Palco\",\"host\":\"Leo\",\"bring\":\"\"}",
+      "changes": [
+        {
+          "key": "status",
+          "before": "confirmed",
+          "proposed": "tentative",
+          "reason": "Spark · Is confirmation still needed (tentative) or final (confirmed)?",
+          "applied": true
+        },
+        {
+          "key": "title",
+          "before": "Teatro com Leo",
+          "proposed": "Teatro",
+          "reason": "Separate the quoted instructor",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 9,
+          "key": "status",
+          "question": "Is confirmation still needed (tentative) or final (confirmed)?",
+          "options": [
+            "tentative",
+            "confirmed"
+          ],
+          "request": "\"A confirmar: Teatro com Leo no Palco, 09:00-10:00.\"\nRole clues: [[\"Confirmation pending\", \"A confirmar\"]]\nIs confirmation still needed (tentative) or final (confirmed)? Options: [\"tentative\", \"confirmed\"]",
+          "id": "chatcmpl-EHQo8Xbb9kWWOWCKMBMTd8ssoMu04VUQ",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"tentative\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 211,
+            "total_tokens": 219,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 75,
+            "prompt_ms": 2383.739,
+            "prompt_per_token_ms": 31.783186666666666,
+            "prompt_per_second": 31.4631761279234,
+            "predicted_n": 8,
+            "predicted_ms": 956.336,
+            "predicted_per_token_ms": 136.61942857142859,
+            "predicted_per_second": 7.319603152030249
+          },
+          "seconds": 3.344
+        }
+      ],
+      "seconds": 3.375
+    },
+    {
+      "id": 10,
+      "source": "2027-04-10 18:00-19:00 ou 19:00-20:00? Ivo dá Desenho na Sala Azul. Ainda sem horário definido.",
+      "lines": [
+        19,
+        19
+      ],
+      "status": "tentative",
+      "fields": {
+        "title": "Desenho",
+        "room": "Sala Azul",
+        "host": "Ivo",
+        "bring": "",
+        "date": "2027-04-10",
+        "start": "",
+        "end": ""
+      },
+      "flags": [
+        "Multiple time options",
+        "Check uncertainty"
+      ],
+      "spans": {
+        "title": [
+          46,
+          53
+        ],
+        "room": [
+          57,
+          66
+        ],
+        "host": [
+          39,
+          42
+        ]
+      },
+      "raw": "{\"status\":\"tentative\",\"title\":\"Desenho\",\"room\":\"Sala Azul\",\"host\":\"Ivo\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 4.484
+    }
+  ]
+}

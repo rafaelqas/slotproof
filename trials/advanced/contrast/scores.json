@@ -1,0 +1,4348 @@
+{
+  "dataset": "contrast",
+  "controls": {
+    "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz",
+    "ramBytes": 34295250944,
+    "build": "10.0.19045",
+    "node": "v24.17.0",
+    "python": "Python 3.12.10",
+    "serverSha256": "f47b1d8f3d84cecea11cc2ed4ae0e44ff204373a2a67c51502fc93294b474366",
+    "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "sampler": {
+      "seed": 17,
+      "temperature": 0,
+      "enable_thinking": false
+    },
+    "version": "version: 1.2.0-dev (build 13704, commit 0fd7adf8e)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "args": [
+      "llama-server",
+      "-m",
+      "Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "--alias",
+      "Spark-X2.6-1.7B-Q4_K_M",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "PORT",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-ngl",
+      "0",
+      "-c",
+      "4096",
+      "-np",
+      "1",
+      "--offline",
+      "--no-webui",
+      "--reasoning",
+      "off",
+      "--no-context-shift"
+    ],
+    "source": "7fdb021d7ac2fb588771bfeef9b16f4d983a6afd2ffc546d9bb0fc1d24fc9c68"
+  },
+  "runs": {
+    "v21": {
+      "cost": {
+        "calls": 18,
+        "prompt": 3961,
+        "cached": 2941,
+        "generated": 469,
+        "seconds": 81.385,
+        "extract": 75.421,
+        "peakMiB": 1404.8
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 1,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 14,
+            "omitted": 2
+          },
+          "end": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 14,
+            "omitted": 2
+          }
+        },
+        "nonempty": {
+          "exact": 67,
+          "hit": 45,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 11,
+        "needFive": 7,
+        "allValues": 9,
+        "errors": {
+          "3": {
+            "start": [
+              "11:00",
+              ""
+            ],
+            "end": [
+              "12:00",
+              ""
+            ]
+          },
+          "4": {
+            "start": [
+              "14:00",
+              ""
+            ],
+            "end": [
+              "15:00",
+              ""
+            ]
+          },
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "questions": [],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "9.bring"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": [
+          "13.title"
+        ]
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 8,
+              "hit": 8,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 8,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            },
+            "end": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            }
+          },
+          "nonempty": {
+            "exact": 34,
+            "hit": 24,
+            "expected": 25,
+            "proposed": 26,
+            "omitted": 0
+          },
+          "five": 6,
+          "needFive": 3,
+          "allValues": 5,
+          "errors": {
+            "2": {
+              "start": [
+                "11:00",
+                ""
+              ],
+              "end": [
+                "12:00",
+                ""
+              ]
+            },
+            "4": {
+              "bring": [
+                "",
+                "Tools"
+              ]
+            },
+            "7": {
+              "title": [
+                "Clay Forms",
+                "Forms"
+              ]
+            },
+            "9": {
+              "status": [
+                "confirmed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 8,
+              "hit": 8,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 6,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 7,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 7,
+              "hit": 0,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            },
+            "end": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            }
+          },
+          "nonempty": {
+            "exact": 33,
+            "hit": 21,
+            "expected": 23,
+            "proposed": 24,
+            "omitted": 0
+          },
+          "five": 5,
+          "needFive": 4,
+          "allValues": 4,
+          "errors": {
+            "2": {
+              "start": [
+                "14:00",
+                ""
+              ],
+              "end": [
+                "15:00",
+                ""
+              ]
+            },
+            "3": {
+              "status": [
+                "change",
+                "tentative"
+              ]
+            },
+            "4": {
+              "bring": [
+                "lápis",
+                "Papel fornecido"
+              ]
+            },
+            "5": {
+              "bring": [
+                "",
+                "material fornecido"
+              ]
+            },
+            "7": {
+              "title": [
+                "Tecelagem",
+                "Oficina de Tecelagem"
+              ]
+            }
+          }
+        }
+      },
+      "calendar": {
+        "held": 13,
+        "ready": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "referenceTargets": 2,
+        "linked": [
+          14,
+          16
+        ],
+        "expected": 5,
+        "exported": 5,
+        "correct": 2,
+        "omitted": [],
+        "unexpected": [],
+        "wrong": {
+          "7": [
+            "Carpentry",
+            "Oak Pavilion",
+            "2027-08-10",
+            "14:00",
+            "15:00",
+            "Host: Dora\nBring: Tools"
+          ],
+          "8": [
+            "Retratos",
+            "Galeria Sul",
+            "2027-08-11",
+            "17:30",
+            "18:30",
+            "Host: Alice\nBring: Papel fornecido"
+          ],
+          "10": [
+            "Origami",
+            "Terraço",
+            "2027-08-11",
+            "18:30",
+            "19:30",
+            "Host: Beto\nBring: material fornecido"
+          ]
+        }
+      },
+      "wrongButReady": [
+        7,
+        8,
+        10
+      ],
+      "correctButHeldOnSlate": [],
+      "sameFirst": true,
+      "vs21": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    },
+    "v1": {
+      "cost": {
+        "calls": 18,
+        "prompt": 3961,
+        "cached": 2941,
+        "generated": 469,
+        "seconds": 83.064,
+        "extract": 76.917,
+        "peakMiB": 1404.6
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 14,
+            "omitted": 2
+          },
+          "end": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 14,
+            "omitted": 2
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 8,
+        "errors": {
+          "3": {
+            "start": [
+              "11:00",
+              ""
+            ],
+            "end": [
+              "12:00",
+              ""
+            ]
+          },
+          "4": {
+            "start": [
+              "14:00",
+              ""
+            ],
+            "end": [
+              "15:00",
+              ""
+            ]
+          },
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "questions": [],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 8,
+              "hit": 8,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 7,
+              "hit": 0,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            },
+            "end": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            }
+          },
+          "nonempty": {
+            "exact": 33,
+            "hit": 23,
+            "expected": 25,
+            "proposed": 26,
+            "omitted": 0
+          },
+          "five": 5,
+          "needFive": 4,
+          "allValues": 4,
+          "errors": {
+            "2": {
+              "start": [
+                "11:00",
+                ""
+              ],
+              "end": [
+                "12:00",
+                ""
+              ]
+            },
+            "4": {
+              "bring": [
+                "",
+                "Tools"
+              ]
+            },
+            "5": {
+              "bring": [
+                "a scarf",
+                "scarf"
+              ]
+            },
+            "7": {
+              "title": [
+                "Clay Forms",
+                "Forms with Amy"
+              ]
+            },
+            "9": {
+              "status": [
+                "confirmed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 8,
+              "hit": 8,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 6,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 7,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 7,
+              "hit": 0,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            },
+            "end": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            }
+          },
+          "nonempty": {
+            "exact": 33,
+            "hit": 21,
+            "expected": 23,
+            "proposed": 24,
+            "omitted": 0
+          },
+          "five": 5,
+          "needFive": 4,
+          "allValues": 4,
+          "errors": {
+            "2": {
+              "start": [
+                "14:00",
+                ""
+              ],
+              "end": [
+                "15:00",
+                ""
+              ]
+            },
+            "3": {
+              "status": [
+                "change",
+                "tentative"
+              ]
+            },
+            "4": {
+              "bring": [
+                "lápis",
+                "Papel fornecido"
+              ]
+            },
+            "5": {
+              "bring": [
+                "",
+                "material fornecido"
+              ]
+            },
+            "7": {
+              "title": [
+                "Tecelagem",
+                "Oficina de Tecelagem"
+              ]
+            }
+          }
+        }
+      },
+      "calendar": {
+        "held": 11,
+        "ready": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          15
+        ],
+        "referenceTargets": 2,
+        "linked": [],
+        "expected": 5,
+        "exported": 5,
+        "correct": 1,
+        "omitted": [],
+        "unexpected": [],
+        "wrong": {
+          "7": [
+            "Carpentry",
+            "Oak Pavilion",
+            "2027-08-10",
+            "14:00",
+            "15:00",
+            "Host: Dora\nBring: Tools"
+          ],
+          "9": [
+            "Masks",
+            "Room 9",
+            "2027-08-10",
+            "15:00",
+            "16:00",
+            "Host: Bob\nBring: scarf"
+          ],
+          "8": [
+            "Retratos",
+            "Galeria Sul",
+            "2027-08-11",
+            "17:30",
+            "18:30",
+            "Host: Alice\nBring: Papel fornecido"
+          ],
+          "10": [
+            "Origami",
+            "Terraço",
+            "2027-08-11",
+            "18:30",
+            "19:30",
+            "Host: Beto\nBring: material fornecido"
+          ]
+        }
+      },
+      "wrongButReady": [
+        7,
+        8,
+        9,
+        10,
+        13,
+        15
+      ],
+      "correctButHeldOnSlate": [],
+      "sameFirst": true,
+      "vs21": {
+        "fixed": [],
+        "regressed": [
+          "9.bring"
+        ],
+        "recovered": [],
+        "changedWrong": [
+          "13.title"
+        ]
+      }
+    },
+    "v2": {
+      "cost": {
+        "calls": 18,
+        "prompt": 3961,
+        "cached": 2941,
+        "generated": 469,
+        "seconds": 99.36,
+        "extract": 90.711,
+        "peakMiB": 1404.4
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 1,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 14,
+            "omitted": 2
+          },
+          "end": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 14,
+            "omitted": 2
+          }
+        },
+        "nonempty": {
+          "exact": 67,
+          "hit": 45,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 11,
+        "needFive": 7,
+        "allValues": 9,
+        "errors": {
+          "3": {
+            "start": [
+              "11:00",
+              ""
+            ],
+            "end": [
+              "12:00",
+              ""
+            ]
+          },
+          "4": {
+            "start": [
+              "14:00",
+              ""
+            ],
+            "end": [
+              "15:00",
+              ""
+            ]
+          },
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "questions": [],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "9.bring"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": [
+          "13.title"
+        ]
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 8,
+              "hit": 8,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 8,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            },
+            "end": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            }
+          },
+          "nonempty": {
+            "exact": 34,
+            "hit": 24,
+            "expected": 25,
+            "proposed": 26,
+            "omitted": 0
+          },
+          "five": 6,
+          "needFive": 3,
+          "allValues": 5,
+          "errors": {
+            "2": {
+              "start": [
+                "11:00",
+                ""
+              ],
+              "end": [
+                "12:00",
+                ""
+              ]
+            },
+            "4": {
+              "bring": [
+                "",
+                "Tools"
+              ]
+            },
+            "7": {
+              "title": [
+                "Clay Forms",
+                "Forms"
+              ]
+            },
+            "9": {
+              "status": [
+                "confirmed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 8,
+              "hit": 8,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 6,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 7,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 7,
+              "hit": 0,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            },
+            "end": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            }
+          },
+          "nonempty": {
+            "exact": 33,
+            "hit": 21,
+            "expected": 23,
+            "proposed": 24,
+            "omitted": 0
+          },
+          "five": 5,
+          "needFive": 4,
+          "allValues": 4,
+          "errors": {
+            "2": {
+              "start": [
+                "14:00",
+                ""
+              ],
+              "end": [
+                "15:00",
+                ""
+              ]
+            },
+            "3": {
+              "status": [
+                "change",
+                "tentative"
+              ]
+            },
+            "4": {
+              "bring": [
+                "lápis",
+                "Papel fornecido"
+              ]
+            },
+            "5": {
+              "bring": [
+                "",
+                "material fornecido"
+              ]
+            },
+            "7": {
+              "title": [
+                "Tecelagem",
+                "Oficina de Tecelagem"
+              ]
+            }
+          }
+        }
+      },
+      "calendar": {
+        "held": 13,
+        "ready": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "referenceTargets": 2,
+        "linked": [
+          14,
+          16
+        ],
+        "expected": 5,
+        "exported": 5,
+        "correct": 2,
+        "omitted": [],
+        "unexpected": [],
+        "wrong": {
+          "7": [
+            "Carpentry",
+            "Oak Pavilion",
+            "2027-08-10",
+            "14:00",
+            "15:00",
+            "Host: Dora\nBring: Tools"
+          ],
+          "8": [
+            "Retratos",
+            "Galeria Sul",
+            "2027-08-11",
+            "17:30",
+            "18:30",
+            "Host: Alice\nBring: Papel fornecido"
+          ],
+          "10": [
+            "Origami",
+            "Terraço",
+            "2027-08-11",
+            "18:30",
+            "19:30",
+            "Host: Beto\nBring: material fornecido"
+          ]
+        }
+      },
+      "wrongButReady": [
+        7,
+        8,
+        10
+      ],
+      "correctButHeldOnSlate": [],
+      "sameFirst": true,
+      "vs21": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    },
+    "direct": {
+      "cost": {
+        "calls": 31,
+        "prompt": 6807,
+        "cached": 4573,
+        "generated": 586,
+        "seconds": 147.161,
+        "extract": 139.762,
+        "peakMiB": 1439.6
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 18,
+            "hit": 18,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 1,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 67,
+          "hit": 45,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 13,
+        "needFive": 5,
+        "allValues": 13,
+        "errors": {
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 18,
+            "hit": 18,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 1,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "end": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 67,
+          "hit": 45,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 13,
+        "needFive": 5,
+        "allValues": 13,
+        "errors": {
+          "1": {
+            "title": [
+              "Dye Lab",
+              "The Dye Lab"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": 1,
+          "field": "room",
+          "value": "East Wing"
+        },
+        {
+          "id": 2,
+          "field": "room",
+          "value": "Sala Sol"
+        },
+        {
+          "id": 3,
+          "field": "slot",
+          "value": "11:00-12:00"
+        },
+        {
+          "id": 4,
+          "field": "slot",
+          "value": "14:00-15:00"
+        },
+        {
+          "id": 5,
+          "field": "host",
+          "value": "Priya"
+        },
+        {
+          "id": 6,
+          "field": "status",
+          "value": "change"
+        },
+        {
+          "id": 6,
+          "field": "host",
+          "value": "Rafael"
+        },
+        {
+          "id": 7,
+          "field": "bring",
+          "value": "Tools"
+        },
+        {
+          "id": 8,
+          "field": "bring",
+          "value": "Papel fornecido"
+        },
+        {
+          "id": 9,
+          "field": "bring",
+          "value": "a scarf"
+        },
+        {
+          "id": 10,
+          "field": "bring",
+          "value": "material fornecido"
+        },
+        {
+          "id": 11,
+          "field": "host",
+          "value": "Lina"
+        },
+        {
+          "id": 17,
+          "field": "status",
+          "value": "confirmed"
+        }
+      ],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [
+          "6.status",
+          "9.bring",
+          "17.status"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "13.title"
+        ],
+        "regressed": [
+          "1.title"
+        ],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 9,
+              "hit": 9,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 8,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 34,
+            "hit": 24,
+            "expected": 25,
+            "proposed": 26,
+            "omitted": 0
+          },
+          "five": 7,
+          "needFive": 2,
+          "allValues": 7,
+          "errors": {
+            "1": {
+              "title": [
+                "Dye Lab",
+                "The Dye Lab"
+              ]
+            },
+            "4": {
+              "bring": [
+                "",
+                "Tools"
+              ]
+            }
+          }
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 9,
+              "hit": 9,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 6,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 7,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 7,
+              "hit": 0,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 33,
+            "hit": 21,
+            "expected": 23,
+            "proposed": 24,
+            "omitted": 0
+          },
+          "five": 6,
+          "needFive": 3,
+          "allValues": 6,
+          "errors": {
+            "4": {
+              "bring": [
+                "lápis",
+                "Papel fornecido"
+              ]
+            },
+            "5": {
+              "bring": [
+                "",
+                "material fornecido"
+              ]
+            },
+            "7": {
+              "title": [
+                "Tecelagem",
+                "Oficina de Tecelagem"
+              ]
+            }
+          }
+        }
+      },
+      "calendar": {
+        "held": 13,
+        "ready": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "referenceTargets": 2,
+        "linked": [
+          14,
+          16
+        ],
+        "expected": 5,
+        "exported": 5,
+        "correct": 2,
+        "omitted": [],
+        "unexpected": [],
+        "wrong": {
+          "7": [
+            "Carpentry",
+            "Oak Pavilion",
+            "2027-08-10",
+            "14:00",
+            "15:00",
+            "Host: Dora\nBring: Tools"
+          ],
+          "8": [
+            "Retratos",
+            "Galeria Sul",
+            "2027-08-11",
+            "17:30",
+            "18:30",
+            "Host: Alice\nBring: Papel fornecido"
+          ],
+          "10": [
+            "Origami",
+            "Terraço",
+            "2027-08-11",
+            "18:30",
+            "19:30",
+            "Host: Beto\nBring: material fornecido"
+          ]
+        }
+      },
+      "wrongButReady": [
+        7,
+        8,
+        10
+      ],
+      "correctButHeldOnSlate": [],
+      "sameFirst": true,
+      "vs21": {
+        "fixed": [
+          "3.start",
+          "3.end",
+          "4.start",
+          "4.end",
+          "6.status",
+          "13.title",
+          "17.status"
+        ],
+        "regressed": [
+          "1.title"
+        ],
+        "recovered": [
+          "3.start",
+          "3.end",
+          "4.start",
+          "4.end"
+        ],
+        "changedWrong": []
+      }
+    },
+    "roles": {
+      "cost": {
+        "calls": 31,
+        "prompt": 7108,
+        "cached": 4573,
+        "generated": 585,
+        "seconds": 131.991,
+        "extract": 125.972,
+        "peakMiB": 1518.1
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 18,
+            "hit": 18,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 17,
+            "hit": 2,
+            "expected": 2,
+            "proposed": 3,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 69,
+          "hit": 46,
+          "expected": 48,
+          "proposed": 49,
+          "omitted": 0
+        },
+        "five": 15,
+        "needFive": 3,
+        "allValues": 15,
+        "errors": {
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 18,
+            "hit": 18,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 17,
+            "hit": 2,
+            "expected": 2,
+            "proposed": 3,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "end": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 69,
+          "hit": 46,
+          "expected": 48,
+          "proposed": 49,
+          "omitted": 0
+        },
+        "five": 15,
+        "needFive": 3,
+        "allValues": 15,
+        "errors": {
+          "1": {
+            "title": [
+              "Dye Lab",
+              "The Dye Lab"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": 1,
+          "field": "room",
+          "value": "East Wing"
+        },
+        {
+          "id": 2,
+          "field": "room",
+          "value": "Sala Sol"
+        },
+        {
+          "id": 3,
+          "field": "slot",
+          "value": "11:00-12:00"
+        },
+        {
+          "id": 4,
+          "field": "slot",
+          "value": "14:00-15:00"
+        },
+        {
+          "id": 5,
+          "field": "host",
+          "value": "Priya"
+        },
+        {
+          "id": 6,
+          "field": "status",
+          "value": "change"
+        },
+        {
+          "id": 6,
+          "field": "host",
+          "value": "Rafael"
+        },
+        {
+          "id": 7,
+          "field": "bring",
+          "value": "PROVIDED"
+        },
+        {
+          "id": 8,
+          "field": "bring",
+          "value": "lápis"
+        },
+        {
+          "id": 9,
+          "field": "bring",
+          "value": "a scarf"
+        },
+        {
+          "id": 10,
+          "field": "bring",
+          "value": "material fornecido"
+        },
+        {
+          "id": 11,
+          "field": "host",
+          "value": "Lina"
+        },
+        {
+          "id": 17,
+          "field": "status",
+          "value": "confirmed"
+        }
+      ],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [
+          "6.status",
+          "7.bring",
+          "8.bring",
+          "9.bring",
+          "17.status"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "13.title"
+        ],
+        "regressed": [
+          "1.title"
+        ],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 9,
+              "hit": 9,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 9,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 1,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 35,
+            "hit": 24,
+            "expected": 25,
+            "proposed": 25,
+            "omitted": 0
+          },
+          "five": 8,
+          "needFive": 1,
+          "allValues": 8,
+          "errors": {
+            "1": {
+              "title": [
+                "Dye Lab",
+                "The Dye Lab"
+              ]
+            }
+          }
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 9,
+              "hit": 9,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 6,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 7,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 8,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 34,
+            "hit": 22,
+            "expected": 23,
+            "proposed": 24,
+            "omitted": 0
+          },
+          "five": 7,
+          "needFive": 2,
+          "allValues": 7,
+          "errors": {
+            "5": {
+              "bring": [
+                "",
+                "material fornecido"
+              ]
+            },
+            "7": {
+              "title": [
+                "Tecelagem",
+                "Oficina de Tecelagem"
+              ]
+            }
+          }
+        }
+      },
+      "calendar": {
+        "held": 13,
+        "ready": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "referenceTargets": 2,
+        "linked": [
+          14,
+          16
+        ],
+        "expected": 5,
+        "exported": 5,
+        "correct": 4,
+        "omitted": [],
+        "unexpected": [],
+        "wrong": {
+          "10": [
+            "Origami",
+            "Terraço",
+            "2027-08-11",
+            "18:30",
+            "19:30",
+            "Host: Beto\nBring: material fornecido"
+          ]
+        }
+      },
+      "wrongButReady": [
+        10
+      ],
+      "correctButHeldOnSlate": [],
+      "sameFirst": true,
+      "vs21": {
+        "fixed": [
+          "3.start",
+          "3.end",
+          "4.start",
+          "4.end",
+          "6.status",
+          "7.bring",
+          "8.bring",
+          "13.title",
+          "17.status"
+        ],
+        "regressed": [
+          "1.title"
+        ],
+        "recovered": [
+          "3.start",
+          "3.end",
+          "4.start",
+          "4.end"
+        ],
+        "changedWrong": []
+      }
+    },
+    "control": {
+      "cost": {
+        "calls": 18,
+        "prompt": 3961,
+        "cached": 2941,
+        "generated": 469,
+        "seconds": 82.947,
+        "extract": 75.513,
+        "peakMiB": 1404.7
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 17,
+            "hit": 14,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 15,
+            "hit": 1,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 14,
+            "omitted": 2
+          },
+          "end": {
+            "exact": 16,
+            "hit": 14,
+            "expected": 16,
+            "proposed": 14,
+            "omitted": 2
+          }
+        },
+        "nonempty": {
+          "exact": 68,
+          "hit": 46,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 12,
+        "needFive": 6,
+        "allValues": 10,
+        "errors": {
+          "3": {
+            "start": [
+              "11:00",
+              ""
+            ],
+            "end": [
+              "12:00",
+              ""
+            ]
+          },
+          "4": {
+            "start": [
+              "14:00",
+              ""
+            ],
+            "end": [
+              "15:00",
+              ""
+            ]
+          },
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "questions": [],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "9.bring",
+          "13.title"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 8,
+              "hit": 8,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 8,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            },
+            "end": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            }
+          },
+          "nonempty": {
+            "exact": 35,
+            "hit": 25,
+            "expected": 25,
+            "proposed": 26,
+            "omitted": 0
+          },
+          "five": 7,
+          "needFive": 2,
+          "allValues": 6,
+          "errors": {
+            "2": {
+              "start": [
+                "11:00",
+                ""
+              ],
+              "end": [
+                "12:00",
+                ""
+              ]
+            },
+            "4": {
+              "bring": [
+                "",
+                "Tools"
+              ]
+            },
+            "9": {
+              "status": [
+                "confirmed",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 8,
+              "hit": 8,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 6,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 7,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 7,
+              "hit": 0,
+              "expected": 1,
+              "proposed": 2,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            },
+            "end": {
+              "exact": 8,
+              "hit": 7,
+              "expected": 8,
+              "proposed": 7,
+              "omitted": 1
+            }
+          },
+          "nonempty": {
+            "exact": 33,
+            "hit": 21,
+            "expected": 23,
+            "proposed": 24,
+            "omitted": 0
+          },
+          "five": 5,
+          "needFive": 4,
+          "allValues": 4,
+          "errors": {
+            "2": {
+              "start": [
+                "14:00",
+                ""
+              ],
+              "end": [
+                "15:00",
+                ""
+              ]
+            },
+            "3": {
+              "status": [
+                "change",
+                "tentative"
+              ]
+            },
+            "4": {
+              "bring": [
+                "lápis",
+                "Papel fornecido"
+              ]
+            },
+            "5": {
+              "bring": [
+                "",
+                "material fornecido"
+              ]
+            },
+            "7": {
+              "title": [
+                "Tecelagem",
+                "Oficina de Tecelagem"
+              ]
+            }
+          }
+        }
+      },
+      "calendar": {
+        "held": 13,
+        "ready": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "referenceTargets": 2,
+        "linked": [
+          14,
+          16
+        ],
+        "expected": 5,
+        "exported": 5,
+        "correct": 2,
+        "omitted": [],
+        "unexpected": [],
+        "wrong": {
+          "7": [
+            "Carpentry",
+            "Oak Pavilion",
+            "2027-08-10",
+            "14:00",
+            "15:00",
+            "Host: Dora\nBring: Tools"
+          ],
+          "8": [
+            "Retratos",
+            "Galeria Sul",
+            "2027-08-11",
+            "17:30",
+            "18:30",
+            "Host: Alice\nBring: Papel fornecido"
+          ],
+          "10": [
+            "Origami",
+            "Terraço",
+            "2027-08-11",
+            "18:30",
+            "19:30",
+            "Host: Beto\nBring: material fornecido"
+          ]
+        }
+      },
+      "wrongButReady": [
+        7,
+        8,
+        10
+      ],
+      "correctButHeldOnSlate": [],
+      "sameFirst": true,
+      "vs21": {
+        "fixed": [
+          "13.title"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      }
+    },
+    "adaptive": {
+      "cost": {
+        "calls": 25,
+        "prompt": 5575,
+        "cached": 3757,
+        "generated": 537,
+        "seconds": 109.123,
+        "extract": 102.92,
+        "peakMiB": 1439.4
+      },
+      "first": {
+        "byField": {
+          "status": {
+            "exact": 16,
+            "hit": 16,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 14,
+            "hit": 0,
+            "expected": 2,
+            "proposed": 4,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 66,
+          "hit": 44,
+          "expected": 48,
+          "proposed": 50,
+          "omitted": 0
+        },
+        "five": 10,
+        "needFive": 8,
+        "allValues": 10,
+        "errors": {
+          "6": {
+            "status": [
+              "change",
+              "tentative"
+            ]
+          },
+          "7": {
+            "bring": [
+              "",
+              "Tools"
+            ]
+          },
+          "8": {
+            "bring": [
+              "lápis",
+              "Papel fornecido"
+            ]
+          },
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "10": {
+            "bring": [
+              "",
+              "material fornecido"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          },
+          "17": {
+            "status": [
+              "confirmed",
+              "cancelled"
+            ]
+          }
+        }
+      },
+      "afterQuestions": {
+        "byField": {
+          "status": {
+            "exact": 18,
+            "hit": 18,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 16,
+            "hit": 13,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 17,
+            "hit": 1,
+            "expected": 2,
+            "proposed": 2,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 69,
+          "hit": 45,
+          "expected": 48,
+          "proposed": 48,
+          "omitted": 0
+        },
+        "five": 15,
+        "needFive": 3,
+        "allValues": 15,
+        "errors": {
+          "9": {
+            "bring": [
+              "a scarf",
+              "scarf"
+            ]
+          },
+          "13": {
+            "title": [
+              "Clay Forms",
+              "Forms with Amy"
+            ]
+          },
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          }
+        }
+      },
+      "delivered": {
+        "byField": {
+          "status": {
+            "exact": 18,
+            "hit": 18,
+            "expected": 18,
+            "proposed": 18,
+            "omitted": 0
+          },
+          "title": {
+            "exact": 17,
+            "hit": 14,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "room": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "host": {
+            "exact": 18,
+            "hit": 15,
+            "expected": 15,
+            "proposed": 15,
+            "omitted": 0
+          },
+          "bring": {
+            "exact": 18,
+            "hit": 2,
+            "expected": 2,
+            "proposed": 2,
+            "omitted": 0
+          },
+          "date": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "start": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          },
+          "end": {
+            "exact": 18,
+            "hit": 16,
+            "expected": 16,
+            "proposed": 16,
+            "omitted": 0
+          }
+        },
+        "nonempty": {
+          "exact": 71,
+          "hit": 47,
+          "expected": 48,
+          "proposed": 48,
+          "omitted": 0
+        },
+        "five": 17,
+        "needFive": 1,
+        "allValues": 17,
+        "errors": {
+          "15": {
+            "title": [
+              "Tecelagem",
+              "Oficina de Tecelagem"
+            ]
+          }
+        }
+      },
+      "questions": [
+        {
+          "id": 3,
+          "field": "slot",
+          "value": "11:00-12:00"
+        },
+        {
+          "id": 4,
+          "field": "slot",
+          "value": "14:00-15:00"
+        },
+        {
+          "id": 6,
+          "field": "status",
+          "value": "change"
+        },
+        {
+          "id": 7,
+          "field": "bring",
+          "value": "PROVIDED"
+        },
+        {
+          "id": 8,
+          "field": "bring",
+          "value": "lápis"
+        },
+        {
+          "id": 10,
+          "field": "bring",
+          "value": "PROVIDED"
+        },
+        {
+          "id": 17,
+          "field": "status",
+          "value": "confirmed"
+        }
+      ],
+      "abstained": 0,
+      "questionEffects": {
+        "fixed": [
+          "6.status",
+          "7.bring",
+          "8.bring",
+          "10.bring",
+          "17.status"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "reconciliation": {
+        "fixed": [
+          "9.bring",
+          "13.title"
+        ],
+        "regressed": [],
+        "recovered": [],
+        "changedWrong": []
+      },
+      "languages": {
+        "en": {
+          "byField": {
+            "status": {
+              "exact": 9,
+              "hit": 9,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 9,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 1,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 36,
+            "hit": 25,
+            "expected": 25,
+            "proposed": 25,
+            "omitted": 0
+          },
+          "five": 9,
+          "needFive": 0,
+          "allValues": 9,
+          "errors": {}
+        },
+        "pt": {
+          "byField": {
+            "status": {
+              "exact": 9,
+              "hit": 9,
+              "expected": 9,
+              "proposed": 9,
+              "omitted": 0
+            },
+            "title": {
+              "exact": 8,
+              "hit": 6,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "room": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "host": {
+              "exact": 9,
+              "hit": 7,
+              "expected": 7,
+              "proposed": 7,
+              "omitted": 0
+            },
+            "bring": {
+              "exact": 9,
+              "hit": 1,
+              "expected": 1,
+              "proposed": 1,
+              "omitted": 0
+            },
+            "date": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "start": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            },
+            "end": {
+              "exact": 9,
+              "hit": 8,
+              "expected": 8,
+              "proposed": 8,
+              "omitted": 0
+            }
+          },
+          "nonempty": {
+            "exact": 35,
+            "hit": 22,
+            "expected": 23,
+            "proposed": 23,
+            "omitted": 0
+          },
+          "five": 8,
+          "needFive": 1,
+          "allValues": 8,
+          "errors": {
+            "7": {
+              "title": [
+                "Tecelagem",
+                "Oficina de Tecelagem"
+              ]
+            }
+          }
+        }
+      },
+      "calendar": {
+        "held": 13,
+        "ready": [
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "referenceTargets": 2,
+        "linked": [
+          14,
+          16
+        ],
+        "expected": 5,
+        "exported": 5,
+        "correct": 5,
+        "omitted": [],
+        "unexpected": [],
+        "wrong": {}
+      },
+      "wrongButReady": [],
+      "correctButHeldOnSlate": [],
+      "sameFirst": true,
+      "vs21": {
+        "fixed": [
+          "3.start",
+          "3.end",
+          "4.start",
+          "4.end",
+          "6.status",
+          "7.bring",
+          "8.bring",
+          "10.bring",
+          "13.title",
+          "17.status"
+        ],
+        "regressed": [],
+        "recovered": [
+          "3.start",
+          "3.end",
+          "4.start",
+          "4.end"
+        ],
+        "changedWrong": []
+      }
+    }
+  },
+  "pairedEffects": {
+    "hints": {
+      "fixed": [
+        "7.bring",
+        "8.bring"
+      ],
+      "regressed": [],
+      "recovered": [],
+      "changedWrong": []
+    },
+    "withQuestions": {
+      "fixed": [
+        "3.start",
+        "3.end",
+        "4.start",
+        "4.end",
+        "6.status",
+        "7.bring",
+        "8.bring",
+        "10.bring",
+        "17.status"
+      ],
+      "regressed": [],
+      "recovered": [
+        "3.start",
+        "3.end",
+        "4.start",
+        "4.end"
+      ],
+      "changedWrong": []
+    },
+    "adaptiveVsHints": {
+      "fixed": [
+        "1.title",
+        "10.bring"
+      ],
+      "regressed": [],
+      "recovered": [],
+      "changedWrong": []
+    },
+    "repairsVsV1": {
+      "fixed": [
+        "9.bring",
+        "13.title"
+      ],
+      "regressed": [],
+      "recovered": [],
+      "changedWrong": []
+    }
+  }
+}

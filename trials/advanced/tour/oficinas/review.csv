@@ -1,0 +1,11 @@
+﻿notice,lines,spark_status,title,room,host,bring,date,start,end,source_alerts,source
+1,1-1,confirmed,Gravura,Sala Azul,Ana,luvas,2027-04-10,09:00,10:00,,"2027-04-10, 09:00–10:00. Ana conduz Gravura na Sala Azul. Traga luvas."
+2,3-3,confirmed,Gravura,Sala Azul,Ana,luvas,2027-04-10,09:00,10:00,,"2027-04-10, 09:00–10:00. Ana conduz Gravura na Sala Azul. Traga luvas."
+3,5-5,change,Gravura,Sala Verde,Ana,luvas,2027-04-10,10:30,11:30,Check for an earlier version,A oficina Gravura foi transferida para a Sala Verde. Ana conduz a turma em 2027-04-10 das 10:30 às 11:30. Traga luvas.
+4,7-7,confirmed,Bordado,Ateliê,Bia,linha,2027-04-10,13:00,14:00,,Bia ensina Bordado no Ateliê em 2027-04-10 das 13:00 às 14:00. Traga linha.
+5,9-9,cancelled,Bordado,,Bia,,2027-04-10,,,Check withdrawal language,Cancelamos a oficina Bordado com Bia de 2027-04-10. Retire do cartaz.
+6,11-11,confirmed,Fotografia,Sala Norte,Caio,,2027-04-10,14:00,15:00,,"Em 2027-04-10, das 14:00 às 15:00, Caio ensina Fotografia na Sala Norte."
+7,13-13,change,Foto,Sala Norte,Caio,,2027-04-10,16:00,17:00,Check for an earlier version,"Mudança de horário para Foto (apelido de Fotografia). Caio atende na Sala Norte em 2027-04-10, das 16:00 às 17:00."
+8,15-15,confirmed,Costura,Sala Sul,Dani,,2027-04-10,18:00,19:00,Check clock or time zone,"Dani conduz Costura na Sala Sul, 2027-04-10, 18:00-19:00 UTC."
+9,17-17,tentative,Teatro,Palco,Leo,,,09:00,10:00,Check uncertainty,"A confirmar: Teatro com Leo no Palco, 09:00-10:00."
+10,19-19,tentative,Desenho,Sala Azul,Ivo,,2027-04-10,,,Multiple time options | Check uncertainty,2027-04-10 18:00-19:00 ou 19:00-20:00? Ivo dá Desenho na Sala Azul. Ainda sem horário definido.
