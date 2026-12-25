@@ -72,9 +72,13 @@ The batch took 11.0% longer. Using the primary counts, 60 × exact rows / applic
 
 Both hosts used the same Xeon E5-2690 v2, eight CPU threads, llama.cpp b13704, Q4_K_M, one 4,096-token slot, seed 17, temperature zero and reasoning off. Each launched an independent local server in sequence, 2.1 first. The original official Spark weights and Harness were unchanged. [2.1 runtime](../trials/external/v21/runtime.json) · [3.0 runtime](../trials/external/v3/runtime.json)
 
+## Why the five-field and eight-field gains differ
+
+The primary gain was one complete semantic row and four complete eight-field rows. In the delivered files, notices 5 and 19 illustrate the difference. Both hosts identified the change, but only 3.0 filled both ends of the updated interval. Notice 20 still had blank times. A correct intent alone does not make a usable calendar entry.
+
 ## Development results have different denominators
 
-On two known development panels with eight fields, 1.0 reached 20/46, 2.0 and 2.1 reached 28/46, and 3.0 reached 45/46. An additional historical comparison had only five labels and rose from 27/33 to 31/33. [Development measurements and ablations](advanced.md) explain the design choices. None of those examples count toward the independent 24. A single external bulletin and one timing per arm do not establish statistical significance or general performance.
+On two known development panels with eight fields, 1.0 reached 20/46, 2.0 and 2.1 reached 28/46, and 3.0 reached 45/46. An additional historical comparison had only five labels and rose from 27/33 to 31/33. [Release comparison and ablation](advanced.md#release-comparison) explain the design choices. None of those examples count toward the independent 24. A single external bulletin and one timing per arm do not establish statistical significance or general performance.
 
 ## Chain of evidence
 

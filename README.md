@@ -2,23 +2,41 @@
 
 **Turn conflicting workshop notices into a programme you can check.** A volunteer has two posters for Paper Fold. The 09:40 slot clashes with Ink Lab. Local Spark misses the new room on its first reading. SlotProof asks a narrower question, finds Studio B and shows the two announcements together. The coordinator decides which one goes on Saturday’s calendar.
 
-[Download the project](https://github.com/rafaelqas/slotproof/archive/refs/tags/slotproof-v3.0.zip) · [Illustrated walkthrough](docs/walkthrough.md) · [Independent results](docs/independent.md) · [Verify the files](docs/external-evidence.md)
+[Download the project](https://github.com/rafaelqas/slotproof/archive/refs/heads/main.zip) · [Illustrated walkthrough](docs/walkthrough.md) · [Independent results](docs/independent.md) · [Verify the files](docs/external-evidence.md)
 
 **Try it without installing a model.** Extract the download and open [index.html](index.html) in Chrome or Edge. Choose **Open review desk** to inspect the seven notices. Every field links back to a source or a recorded change. Only approved sessions enter the printable programme, CSV and calendar.
 
 ![The workshop desk compares the moved slot with its source and the earlier announcement](trials/advanced/tour/images/03-recovery.png)
 
-## How much was correct before review?
+## Harness Engineering · four releases, one local model
 
-| Evaluation | SlotProof 2.1 | SlotProof 3.0 |
+**The Spark-X2.6-1.7B weights stayed unchanged.** A room can occur in a message because the workshop just left it. SlotProof learned to ask which room is current, check the answer against the notice and show the coordinator what changed.
+
+| Release | What changed for the coordinator | 18 contrasts | 28 earlier notices |
+|---|---|---:|---:|
+| 1.0 | Inspect a single reading against source spans and conflict checks | 8/18 | 12/28 |
+| 2.0 | Ask Spark focused questions about omissions and reconcile quoted answers | 9/18 | 19/28 |
+| 2.1 | Revoke conflicting approvals after edits or resets and improve Portuguese warnings | 9/18 | 19/28 |
+| 3.0 | Challenge plausible but stale values, distinguish supplied items from requirements and recover whole time ranges | **17/18** | **28/28** |
+
+These are **development** counts with all eight fields correct before review. The 28-notice bulletin was originally unseen. Once we inspected its errors and used them to refine the workflow, it became development data. Across those two development panels only, the sequence was **20 → 28 → 28 → 45 out of 46**. Cumulative gains were nine and sixteen complete notices respectively. The step from 2.1 to 3.0 added eight and nine. The unchanged scores in 2.1 hide a [review safeguard](docs/integrity.md) that keeps a newly conflicting approval out of the calendar.
+
+**What did the extra questions buy?** A first-pass control kept the field repairs and disabled follow-ups. Against that control, adaptive questioning raised complete rows from 10 to 17 on the 18 notices and from 17 to 28 on the 28 notices. It cost seven and fifteen extra calls respectively. [Compare quality, omissions, false links, calendar exports and runtime](docs/advanced.md#release-comparison).
+
+## Independent validation after the freeze
+
+Gemini graded a separate bulletin after both versions sealed their predictions. All 24 notices counted, including blocked rows.
+
+| Original grading | 2.1 | 3.0 |
 |---|---:|---:|
-| **Independent blind bulletin, eight fields** | **12/24 (50.0%)** | **16/24 (66.7%)** |
-| Exact calendar entries on six intended events in that bulletin | 3/6 | 4/6 |
-| Two known development bulletins, eight fields | 28/46 | 45/46 |
+| Intent, title, room, instructor and attendee material correct | 17/24 | 18/24 |
+| **All five plus date, start and end correct** | **12/24 (50.0%)** | **16/24 (66.7%)** |
+| Exact calendar entries / intended | 3/6 | 4/6 |
+| False associations | 3 | 1 |
 
-Gemini graded the independent bulletin after predictions were sealed. With only the five semantic fields, the primary result was 17/24 versus 18/24. The table also requires date, start and end for a complete notice. Four more notices matched all eight fields, a gain of 16.7 percentage points. Eight still had an error. Materials precision and recall both reached 100% on this bulletin, yet an incorrect title remained available for approval. Gemini’s separate sensitivity analysis of the implied schedule in notice 15 and the title prefix in notices 2 and 6 gave 15/24 and 19/24 across eight fields. It does not replace the primary comparison.
+Four more notices were complete. Eight still needed correction. Material precision and recall both reached 100% on this bulletin, yet an incorrect title remained available for approval. The batch took 11.0% longer and used 24.2% more tokens. Complete notices per minute rose 20.1%, and tokens per complete notice fell 6.8%.
 
-On the same CPU, application time rose from 128.840 to 142.991 seconds. Complete rows per minute rose 20.1%. One run per version cannot establish general performance or time saved by a coordinator. See the [independent evaluation and its limits](docs/independent.md), including the missing advance record for the wrapper hash, and the [development experiments](docs/advanced.md).
+Gemini’s separate sensitivity analysis gave 15/24 and 19/24 across eight fields when alternative schedule and title conventions were applied. See the [primary results, limitations and commitment record](docs/independent.md). A single bulletin cannot establish general performance or human time savings.
 
 ## Try the delivered file
 

@@ -8,14 +8,78 @@ A visitor needs to know what to pack. “Papel fornecido. Traga lápis.” conta
 
 These development results led to a freeze of the adaptive desk. The [subsequent independent evaluation](independent.md) used a new bulletin and supported release of 3.0. The controlled live run found one heading mismatch in the contrast panel. It kept “Oficina de Tecelagem” where the key asked for “Tecelagem”. We kept the label and the error. A blanket prefix removal could damage genuine names such as “Oficina de Papel” in the historical sample.
 
-| Development panel | 2.1 complete | Adaptive complete | Initial holds | Exact ICS events / intended | Batch seconds |
+## Release comparison
+
+The first two tables use known development data. The 28-notice bulletin was initially reserved and became known when its results informed later design. Only the third table uses the subsequent independent bulletin. [Development records](../trials/advanced/scores.md) and [independent grading](independent.md) have different scopes.
+
+**Read each column down.** Exact counts are out of the panel size. Five fields cover intent, title, venue, instructor and attendee material. Eight adds date, start and end. Rows needing correction are the complement of eight-field matches, including blocked rows. Calendar denominators count intended events.
+
+**Content** covers the four text fields excluding intent. Precision and recall share a numerator of exact populated matches. Denominators are proposed and expected populated fields respectively. An omission leaves a required field blank. A spurious value fills an expected blank. A wrong nonempty replacement hurts both ratios but counts as neither a blank nor an extra field.
+
+**Links** count distinct pairs from a later notice to an earlier one, collapsing repeated warnings. Development false links here mean pairs outside the declared parent set, based on the archived browser audit files. They do not count every warning. External link counts follow Gemini’s original grading.
+
+**Cost** uses prompt tokens including cached tokens once, plus generated tokens. Divide the total by eight-field matches for tokens per exact row. Multiply matches by 60 and divide by batch seconds for throughput. Times cover server launch through delivery checks. Peak memory is the server working set. Each timing is one observation.
+
+### 18 contrasts · development
+
+| Measure | 1.0 | 2.0 | 2.1 | Control | 3.0 |
 |---|---:|---:|---:|---:|---:|
-| 18 contrasts | 9/18 | 17/18 | 13 → 13 | 2/5 → 5/5 | 81.4 → 109.1 |
-| 28 earlier examples | 19/28 | 28/28 | 23 → 22 | 4/6 → 6/6 | 132.0 → 161.7 |
+| Exact rows · five / eight | 10 / 8 | 11 / 9 | 11 / 9 | 12 / 10 | 17 / 17 |
+| Precision · recall | 44/50 · 44/48 | 45/50 · 45/48 | 45/50 · 45/48 | 46/50 · 46/48 | 47/48 · 47/48 |
+| Omissions / spurious values | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 2 | 0 / 0 |
+| References found · false links | 0/2 · 0 | 2/2 · 0 | 2/2 · 0 | 2/2 · 0 | 2/2 · 0 |
+| Rows needing correction | 10 | 9 | 9 | 8 | 1 |
+| Exact ICS / intended | 1/5 | 2/5 | 2/5 | 2/5 | 5/5 |
+| Calls | 18 | 18 | 18 | 18 | 25 |
+| Total tokens | 4,430 | 4,430 | 4,430 | 4,430 | 6,112 |
+| Tokens / exact row | 553.75 | 492.22 | 492.22 | 443.00 | 359.53 |
+| Batch seconds | 83.064 | 99.360 | 81.385 | 82.947 | 109.123 |
+| Exact rows / min | 5.78 | 5.43 | 6.64 | 7.23 | 9.35 |
+| Peak server MiB | 1,404.6 | 1,404.4 | 1,404.8 | 1,404.7 | 1,439.4 |
+
+### 28 formerly reserved notices · development
+
+| Measure | 1.0 | 2.0 | 2.1 | Control | 3.0 |
+|---|---:|---:|---:|---:|---:|
+| Exact rows · five / eight | 12 / 12 | 19 / 19 | 19 / 19 | 17 / 17 | 28 / 28 |
+| Precision · recall | 48/61 · 48/68 | 60/66 · 60/68 | 60/66 · 60/68 | 56/62 · 56/68 | 68/68 · 68/68 |
+| Omissions / spurious values | 9 / 2 | 4 / 2 | 4 / 2 | 8 / 2 | 0 / 0 |
+| References found · false links | 2/4 · 0 | 4/4 · 0 | 4/4 · 0 | 4/4 · 0 | 4/4 · 0 |
+| Rows needing correction | 16 | 9 | 9 | 11 | 0 |
+| Exact ICS / intended | 2/6 | 4/6 | 4/6 | 4/6 | 6/6 |
+| Calls | 28 | 34 | 34 | 28 | 43 |
+| Total tokens | 6,746 | 7,940 | 7,940 | 6,746 | 10,038 |
+| Tokens / exact row | 562.17 | 417.89 | 417.89 | 396.82 | 358.50 |
+| Batch seconds | 116.883 | 130.781 | 131.994 | 117.197 | 161.683 |
+| Exact rows / min | 6.16 | 8.72 | 8.64 | 8.70 | 10.39 |
+| Peak server MiB | 1,388.6 | 1,440.5 | 1,440.9 | 1,388.6 | 1,442.8 |
+
+### 24 independent notices · original key
+
+| Measure | 2.1 | 3.0 |
+|---|---:|---:|
+| Exact rows · five / eight | 17 / 12 | 18 / 16 |
+| Precision · recall | — | — |
+| Omissions / spurious values | — | — |
+| References found · false links | 4/5 · 3 | 4/5 · 1 |
+| Rows needing correction | 12 | 8 |
+| Exact ICS / intended | 3/6 | 4/6 |
+| Calls | 27 | 33 |
+| Total tokens | 6,711 | 8,338 |
+| Tokens / exact row | 559.25 | 521.13 |
+| Batch seconds | 128.840 | 142.991 |
+| Exact rows / min | 5.59 | 6.71 |
+| Peak server MiB | 1,442.8 | 1,444.9 |
+
+Dashes mean the independent excerpt did not report aggregate content precision, recall, omissions or spurious values. The 3.0 materials-only result was 100% precision and recall on this bulletin. The private key is unavailable for a public recomputation. External timing and usage come from the [2.1](../trials/external/v21/runtime.json) and [3.0](../trials/external/v3/runtime.json) records.
+
+### Ablation · what changed when Spark could ask again?
+
+The control retained deterministic field repairs. Switching on selective questions raised exact rows by seven on the contrasts and eleven on the earlier bulletin. The control used an earlier snapshot with the same field repairs and different warning logic. This comparison measures extraction with those repairs in place. It cannot isolate changes to approval policy or assign an independent effect to every prompt.
 
 The 18-case panel had 9/9 complete English notices and 8/9 Portuguese. In the 28-case panel both languages reached 14/14. Across these two known panels, classification was 46/46 and both nonempty precision and recall were 115/116. All proposed values and expected nonempty values count, including those outside the release slate. Initially approvable rows containing an error fell from four to zero. No previously correct field became wrong relative to 2.1. The candidate did not abstain on either panel. These small intentionally diagnostic samples have been used during development. The results cannot establish safety on unseen bulletins.
 
-The no-follow-up control reached 10/18 and 17/28 complete rows. With the same field repairs, targeted questions added seven and eleven complete rows, respectively. On the 18 contrasts, the two updated ranges account for four time fields. The remaining five corrected values relative to that control were two classifications and three materials. On the 28 earlier notices, eight previously blank delivered fields were recovered. No notes or human edits contributed to these scores.
+On the 18 contrasts, the two updated ranges account for four time fields. The remaining five corrected values relative to that control were two classifications and three materials. On the 28 earlier notices, eight previously blank delivered fields were recovered. No notes or human edits contributed to these scores.
 
 The adaptive route used 25 and 43 calls versus 31 and 45 for the hints experiment. It skipped six checks in the contrast bulletin, including already supported destination and instructor choices. The model confirmed the new time in each ordering. The material question selects an instruction or classifies responsibility. It cleared organizer supplies for notices 7 and 10 of the contrast panel and recovered the requested pencil in 8. In the [28-message desk](../trials/advanced/sealed/adaptive/review.html), the old room on 24 was replaced with Sala Coral and the intent changed to change. The notice still requires explicit verification.
 
