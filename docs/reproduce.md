@@ -19,6 +19,8 @@ The full script stages snapshots from Git. It runs each model host as a separate
 
 For a complete rollback use `git worktree add --detach ../SlotProof21 slotproof-v2.1-candidate` in the bundle clone. The remaining 2.0 and 2.1 instructions below describe the respective archived versions. Run them in those checkouts with their original scripts, which expect those versions' UI and receipts.
 
+The earlier 28-notice fixture had a Windows CRLF lock file when it was graded. Git distributes that fixture with LF. The [original lock bytes](../trials/advanced/sealed/original-lock.json) travel with the new evidence. The verifier checks their exact digest and compares them with the historical fixture allowing only line-ending conversion. External commitments always use exact bytes.
+
 ## Inspect recorded files without new inference
 
 From the root in PowerShell 7, with Git, uv, Python 3.12 and Node 24.17 available, run the following. Skip environment creation if it exists. No model is needed for these checks.

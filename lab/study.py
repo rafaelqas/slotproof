@@ -66,8 +66,16 @@ def paired(root,name):
     grade=dirs['adaptive']/'assessment.json'
     if grade.exists():
         stored=read(grade)
+        key=ROOT/'lab'/name/'lock.json'
+        if name=='sealed':
+            # Preserve the actual Windows file committed to by this development run.
+            # Git stores the older fixture with LF. Never normalize external commitments.
+            original=root/name/'original-lock.json'
+            ensure(original.read_bytes().replace(b'\r\n',b'\n')==key.read_bytes().replace(b'\r\n',b'\n'),
+                   'Historical lock differs from the evaluated fixture')
+            key=original
         ensure(stored['predictions']==hashes(grade.parent,['prediction-lock.json'])['prediction-lock.json']
-               and stored['key']==hashes(ROOT/'lab'/name,['lock.json'])['lock.json'],'Wrong commitment')
+               and stored['key']==hashes(key.parent,[key.name])[key.name],'Wrong commitment')
         ensure(stored['controls']==result['controls'],'Grading controls drift')
         actual={k:v for k,v in result['runs']['adaptive'].items() if k not in ('sameFirst','vs21')}
         ensure(stored['result']==json.loads(json.dumps(actual)),'External scoring drift')
