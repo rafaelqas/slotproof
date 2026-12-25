@@ -35,7 +35,25 @@ The [initial browser state](../trials/external/v3/initial.json) records both the
 
 Gemini also reported a combined alternative treatment of inconsistencies in the reference answers. The same frozen predictions then yielded **15/24 (62.5%)** for 2.1 and **19/24 (79.2%)** for 3.0. This adds three complete rows to each total. The gap remains four rows. No new run was made. These numbers do not replace the primary results or change the primary cost calculations.
 
-The available summary does not identify the disputed answer cells, original labels or alternative conventions. We cannot attribute those three net changes to specific notices from totals alone. The evaluator's itemized sensitivity note is required to reconstruct this analysis. The observed failures above are separate from any reference-key dispute.
+The following breakdown is transcribed from **Gemini’s independent evaluation report**, as supplied by the project owner. This excerpt is distinct from the full report and the evaluator’s private files. The original key and predictions remain unchanged. No grading was repeated for publication.
+
+| Gemini scenario | 2.1 five fields | 2.1 eight fields | 3.0 five fields | 3.0 eight fields |
+|---|---:|---:|---:|---:|
+| **Frozen primary** | **17/24** | **12/24** | **18/24** | **16/24** |
+| S1 · literal schedule | 17/24 | 13/24 | 18/24 | 17/24 |
+| S2 · title convention | 19/24 | 14/24 | 20/24 | 18/24 |
+| S3 · S1 and S2 | 19/24 | 15/24 | 20/24 | 19/24 |
+
+**S1 · Notice 15.** “Correction for the session above: move it to Patio Room, same date and time.” The original reference names notice 13 as parent and assigns 2031-03-14, 09:30–11:00. The paragraph contains no literal date or times. The [protocol](external.md) says “An intentionally absent literal span is empty” and SlotProof does not inherit dates across paragraphs. The preceding notice is 14, Serigrafia Básica. S1 leaves date, start and end empty and uses parent 14. The schedule affects only the eight-field count. Parent links are assessed separately.
+
+**S2 · Notices 2 and 6.** The original reference requires “Oficina de Xilogravura”. The historical convention and prompt tend to drop the generic “Oficina de” prefix. The same bank expects “Marcenaria Leve” without “oficina de” in notice 22. S2 accepts “Xilogravura” for 2 and 6. Each title counts in both measures. Notice 22 is the comparison example, not a third change.
+
+| Reference scoring reported by Gemini | 2.1 targets found | 2.1 false links | 3.0 targets found | 3.0 false links |
+|---|---:|---:|---:|---:|
+| Frozen primary | 4/5 | 3 | 4/5 | 1 |
+| S1 and S3, each | 5/5 | 2 | 5/5 | 0 |
+
+The five reference targets are independent of the five semantic fields per row. The alternative readings concern scoring only. They leave the observed coffee, Letterpress and Origami failures visible.
 
 ## Cost on the same machine
 

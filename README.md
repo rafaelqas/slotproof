@@ -16,7 +16,7 @@
 | Exact calendar entries on six intended events in that bulletin | 3/6 | 4/6 |
 | Two known development bulletins, eight fields | 28/46 | 45/46 |
 
-Gemini graded the independent bulletin after predictions were sealed. Four more notices matched all eight fields, a gain of 16.7 percentage points. Eight still had an error. Materials precision and recall both reached 100% on this bulletin, yet an incorrect title remained available for approval. A separate sensitivity analysis of the answer key gave 15/24 and 19/24. It does not replace the primary comparison.
+Gemini graded the independent bulletin after predictions were sealed. With only the five semantic fields, the primary result was 17/24 versus 18/24. The table also requires date, start and end for a complete notice. Four more notices matched all eight fields, a gain of 16.7 percentage points. Eight still had an error. Materials precision and recall both reached 100% on this bulletin, yet an incorrect title remained available for approval. Gemini’s separate sensitivity analysis of the implied schedule in notice 15 and the title prefix in notices 2 and 6 gave 15/24 and 19/24 across eight fields. It does not replace the primary comparison.
 
 On the same CPU, application time rose from 128.840 to 142.991 seconds. Complete rows per minute rose 20.1%. One run per version cannot establish general performance or time saved by a coordinator. See the [independent evaluation and its limits](docs/independent.md), including the missing advance record for the wrapper hash, and the [development experiments](docs/advanced.md).
 
