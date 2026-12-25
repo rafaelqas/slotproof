@@ -1,0 +1,40 @@
+{
+  "input": "675aad5f394fe6b90220af6ca060e8ae3c75e17e6d61ff51bfd9d2af0e6a3768",
+  "delivery": "b26264c659667d290946ddbcd7650d2d391d112c",
+  "order": [
+    "v21",
+    "v3"
+  ],
+  "implementations": {
+    "v21": {
+      "revision": "8d59d6a2fd03989bf0f0e2e951215e7a9194a0dd",
+      "files": {
+        "run.mjs": "2498325d5204ca1e74a1ec25826d497970e67c63fe40d7d21e1dad51e3516ccf",
+        "package.json": "d0b2b48ed23c8c046cfed5e4ebf6d76a29d32d6c46a4c79cde4fe9138703948b",
+        "skill/workshop.py": "b97904d1370be15771adeefd9af4f102543849c24fa6fa07d0608a88f90c4326",
+        "skill/SKILL.md": "27f884a837ad008b75f6ac0a190ebe9672599f0148f43c79b5887351364a102e",
+        "skill/operations.json": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908",
+        "ui/desk.html": "4d079465fb28063325d1021198782c018563b4e08eb4424dc49a299d07829565",
+        "ui/desk.js": "8c1c7c732024f2ef88be4fdd6c3e35700f933df1611b43980e7ca444fb924583",
+        "ui/logic.js": "97dce01da04d7aeee16b5f89a1f39c8f980ee88c22f1339a585ab3cd80cce257",
+        "ui/style.css": "602dd4158d7428a3dfe76d3ef6ccde97112f2a335f3d06a51d1cad8c85c1630e"
+      }
+    },
+    "v3": {
+      "revision": "440c3f25764ba31845b8fac4c6a7d52ca2bb3f38",
+      "files": {
+        "run.mjs": "b5f1b51957db216f9633057da5fed6f0f6fa36969ce22821d01bcb47e7d94ab3",
+        "package.json": "d31eed63b3beb21dc1cd519fce41cd771ef97319290e8dd0008896f4084cfa91",
+        "skill/workshop.py": "f76fbf88552f7466471a979f6f254f85eed46f550c7007efff61d6f1db553f22",
+        "skill/SKILL.md": "a8f4d66fe0427453fbcc950386cc0a6f96f4c3f90e1db3c1561a11e89e4a754a",
+        "skill/operations.json": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908",
+        "ui/desk.html": "4d079465fb28063325d1021198782c018563b4e08eb4424dc49a299d07829565",
+        "ui/desk.js": "8f5f3972984b126e8405532e69ba1b83e3f3d8f23ad71165fac94a375f6120ec",
+        "ui/logic.js": "524058cc2db58e6195c2b24045cf493c3cd01a3afa5c9279fa434fc92e3a6235",
+        "ui/style.css": "886603447e101887ded66af022413ae0712c51d44cd8ed62ea807df8ab5f2f8a"
+      }
+    }
+  },
+  "policy": "One complete execution per arm. Independent processes. Preserve every failure. No grading.",
+  "utc": "2026-12-25T00:38:09.820271+00:00"
+}

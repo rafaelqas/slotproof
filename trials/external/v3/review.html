@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SlotProof · Workshop review</title>
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+.exports{flex-wrap:wrap}
+dialog{width:min(800px,95vw);padding:clamp(18px,4vw,46px);color:inherit;border:0;border-radius:9px;background:#fff}
+dialog::backdrop{background:#092f2aab}
+dialog h1{margin-top:18px}
+#events h2{margin:24px 0 0;background:var(--ink);color:white;padding:7px 12px;font:16px Consolas,monospace}
+article{display:grid;grid-template-columns:30% 1fr;gap:12px;break-inside:avoid;padding:20px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+article b{color:var(--green);font:600 19px Consolas,monospace}
+article p{margin-top:6px}
+#print{margin-top:20px}
+@media print{
+  header,main,dialog button{display:none!important}
+  dialog[open]{display:block;position:static;max-width:none;max-height:none;width:100%;overflow:visible;padding:0}
+  dialog::backdrop{background:none}
+  #events h2{background:white;color:black;border-bottom:2px solid}
+}
+:root{--ink:#12342e;--paper:#f5f4ed;--line:#cdd8cd;--green:#006451;--acid:#d8fa74;--red:#9e391d;font:16px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body,h1,h2,h3,p,blockquote{margin:0}
+header,main{padding-inline:max(4vw,calc(50vw - 640px))}
+header,.heading,.row,.exports,.actions,#summary,header strong{display:flex;align-items:center;gap:12px}
+header{background:var(--ink);color:white;min-height:70px;flex-wrap:wrap;padding-block:10px}
+header strong{font-size:24px;letter-spacing:-1px;margin-right:auto}
+i{display:inline-block;width:26px;height:24px;transform:skewY(-15deg);background:linear-gradient(90deg,var(--acid) 40%,transparent 40%) center/100% 6px no-repeat;border-block:6px solid var(--acid)}
+button,select,input,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #a9bcb1;border-radius:5px;padding:8px 12px;min-width:0}
+button,select{cursor:pointer;font-weight:600;font-size:14px}
+button:hover:not(:disabled),select:hover{background:#edf6d6;color:var(--ink);border-color:var(--ink)}
+button:disabled{cursor:not-allowed;opacity:.46}
+header button{color:white;background:none;border-color:#709088}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #2481d7;outline-offset:2px}
+small,#ref,.tag,.time,dt{font:600 12px/1.6 Consolas,monospace;letter-spacing:.065em;text-transform:uppercase}
+#ref{color:var(--acid);margin-right:12px}
+.heading,.row{justify-content:space-between}
+.heading{margin:26px 0 20px;flex-wrap:wrap}
+h1,h3{font:normal clamp(30px,3.6vw,52px)/1.1 Georgia,serif;letter-spacing:-.04em}
+h2{font-size:18px} h3{font-size:31px}
+#summary{flex-wrap:wrap;gap:6px 24px;border-block:1px solid #96ac9f;padding:12px 0;font-size:14px}
+#summary b{font-size:17px;margin-right:4px}
+#summary span:last-child{margin-left:auto}
+.desk{display:grid;grid-template-columns:minmax(320px,37%) 1fr;gap:26px;margin:22px 0}
+.queue>.row{margin-bottom:12px}
+nav{max-height:76vh;overflow:auto}
+nav button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;padding:14px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+nav button[aria-current=true]{background:var(--ink);color:#fff;border-radius:6px}
+nav button[aria-current=true]:hover{background:#244c43;color:white}
+nav button:focus-visible{outline-offset:-4px}
+nav b{font-size:16px;overflow-wrap:anywhere}
+nav span{display:block}
+.time{letter-spacing:0;font-weight:400;opacity:.86;margin-top:4px;text-transform:none}
+.tag{padding:3px 6px;border-radius:3px;letter-spacing:0;color:#234740;background:#e1eae5;white-space:nowrap}
+.warn{background:#ffe2cd;color:var(--red)}
+.ok{background:var(--acid);color:var(--ink)}
+#detail{padding:22px 26px 26px;background:#fff;border:1px solid var(--line);border-radius:9px;min-width:0;overflow-wrap:anywhere}
+blockquote{font:19px/1.48 Georgia,serif;white-space:pre-wrap;margin-top:10px;padding:13px 17px;background:#f3f5ef;border-left:4px solid #98b093}
+mark{background:#ddf3aa;color:inherit}
+details{margin:10px 0;font-size:14px}
+summary{cursor:pointer;color:var(--green);font-weight:600}
+pre{overflow-wrap:anywhere;white-space:pre-wrap;background:var(--ink);color:#f3ffde;padding:14px;font:14px/1.4 Consolas,monospace}
+.alert{background:#fff1e5;border-left:4px solid #db7643;margin:10px 0;padding:10px 14px;font-size:14px;color:#853315}
+.alert button{background:none;border:0;color:inherit;text-decoration:underline;padding:2px 6px}
+.extra{font-size:12px;margin-top:3px;font-weight:500}
+.checks:not(:empty){margin:14px 0 8px;border-block:1px solid var(--line);padding:8px 0}
+.check{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0}
+.check span{font-size:13px;display:block;color:#4d655c}
+.check strong{background:var(--acid);padding:2px 4px}
+.check del{color:#855342}
+.check>div{min-width:0;overflow-wrap:anywhere}
+.check>div:last-child{text-align:right}
+.sibling{padding:10px 14px;background:#f8f6ea;border:1px solid #d8d6bd;margin-top:8px;font-size:15px}
+.sibling p{white-space:pre-wrap;margin-top:6px}
+.sibling button{font-size:13px;padding:4px 8px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;margin-block:14px}
+label{font-size:13px;font-weight:600;display:block;grid-column:span 2}
+label.wide{grid-column:span 3}
+input,textarea{width:100%;display:block;margin-top:4px;font-size:16px;font-weight:400}
+input.changed{border-color:#ac4c12;background:#fff9ea}
+.actions{margin-top:14px;flex-wrap:wrap}
+.actions .primary{margin-left:auto}
+#why,footer,.hint{font-size:14px;color:#526961;margin-top:8px}
+footer{padding-bottom:30px}
+#revoked:not(:empty){margin-bottom:14px;padding:10px 14px;background:#fff1df;color:#743a12;border-left:4px solid #c55c15}
+@media(max-width:850px){.desk{grid-template-columns:1fr;gap:12px}nav{max-height:240px}#ref{display:none}#detail{padding:14px}#summary span:last-child{margin-left:0}.heading{margin-block:14px}}
+@media(max-width:520px){label,label.wide{grid-column:span 3}label:first-child,label:nth-child(3){grid-column:span 6}header{gap:6px}button,header button,select{padding:8px;font-size:13px}.actions{gap:6px}.row{flex-wrap:wrap}#summary{gap:6px 12px}header strong{font-size:20px}i{width:20px}}
+</style>
+<body>
+<header><strong><i></i>SlotProof</strong><span id="ref"></span><button id="save">Save decisions</button><button id="load">Restore</button><input id="file" type="file" accept=".json" hidden></header>
+<main>
+  <section class="heading"><div><small>WORKSHOP COORDINATOR</small><h1>Check the programme</h1></div>
+    <div class="exports"><button id="preview">Run sheet</button><button id="csv">Approved CSV</button><button class="primary" id="ics">Download calendar</button></div>
+  </section>
+  <div id="summary" role="status"></div>
+  <div id="revoked" role="status"></div>
+  <div class="desk">
+    <section class="queue"><div class="row"><h2>Notices</h2><select id="filter" aria-label="Filter notices"><option value="all">All notices</option><option value="checked">Rechecked fields</option><option value="related">Related notices</option><option value="pending">Pending</option><option value="accepted">Approved</option><option value="excluded">Excluded</option></select></div><nav id="list"></nav></section>
+    <section id="detail" aria-label="Review notice"></section>
+  </div>
+  <footer>Times follow the venue clock. Check all messages for changes before sharing. Save decisions before closing this file.</footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="row"><small>SlotProof / Approved sessions</small><button id="close">Back to review</button></div>
+  <h1 id="sheetTitle">Workshop programme</h1>
+  <p>All times are local to the venue.</p>
+  <section id="events"></section>
+  <button id="print" class="primary">Print programme</button>
+</dialog>
+<script>// Pure functions shared by the offline desk and the test suite.
+globalThis.SlotProof = (() => {
+  // Compare in a folded form only. Quotes and approved fields retain their spelling.
+  const foldName = text => text.normalize('NFKD').toLowerCase().replace(/\p{Mn}/gu,'')
+  const key = text => foldName(text).replace(/[^\p{L}\p{N}]/gu,'')
+  const clock = value => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
+  function validDate(value) {
+    if (!/^[1-9]\d{3}-\d\d-\d\d$/.test(value)) return false
+    const d = new Date(value+'T00:00:00Z')
+    return Number.isFinite(+d) && d.toISOString().slice(0,10)===value
+  }
+  function begin(rows) {
+    return rows.map(r=>({...r,original:{...r.fields},fields:{...r.fields},decision:'pending',note:''}))
+  }
+  const edited = row => Object.keys(row.fields).filter(k=>row.fields[k]!==row.original[k])
+  // A correction may shorten the name or fail span validation. Compare the old
+  // title with entire word sequences in the revision, never arbitrary substrings.
+  const words = s => foldName(s).match(/[\p{L}\p{N}]+/gu)?.join(' ') || ''
+  const revisionCue = row => ['change','cancelled'].includes(row.status) ||
+    row.flags.some(f=>f==='Check withdrawal language'||f==='Check for an earlier version')
+  function references(revision, original) {
+    if(!revisionCue(revision)) return false
+    const title=words(original.fields.title)
+    return !!title && (' '+words(revision.source||'')+' ').includes(' '+title+' ')
+  }
+  // Retrieve source context, without copying old values into a new event.
+  // Original fields remain stable as the reviewer edits or excludes a notice.
+  function link(later, earlier) {
+    if(later.id<=earlier.id || ['other','invalid','cancelled'].includes(earlier.status)) return ''
+    const a=later.original, b=earlier.original
+    const same=k=>key(a[k]) && key(a[k])===key(b[k])
+    const revision=revisionCue(later)
+    if(same('title') && (revision || same('date'))) return 'Same workshop name'
+    if(references(later,{fields:b})) return 'Earlier title in this notice'
+    const sentence=' '+words(later.source||'')+' '
+    const pronoun=/\b(that|this|same|previous|it|its|essa|esse|esta|este|mesmo|mesma|anterior|dela|dele)\b/u.test(sentence)
+    const mentionsHost=words(b.host) && sentence.includes(' '+words(b.host)+' ')
+    if(!revision && !(pronoun && /\b(cancel\w*|moved|move|off|mudou|transferida|adiada|remarcada)\b/u.test(sentence))) return ''
+    // "Take it off" following a named cancellation usually refers to that
+    // same class. Do not join distinct named classes on a room and day alone.
+    const refersBack=/\b(?:that|this|same|previous|essa|esse|esta|este|mesma|mesmo)\s+(?:class|workshop|session|one|turma|oficina|aula|sessao|curso)\b/u.test(sentence)
+    if(a.title && !refersBack) return ''
+    if(same('host') || mentionsHost) return 'Instructor in earlier notice'
+    if(same('room') && same('date')) return 'Same room and date'
+    if(pronoun && later.id===earlier.id+1) return 'Possible reference to preceding notice'
+    return ''
+  }
+  function context(row,rows) {
+    return rows.flatMap(other=>{
+      const reason=link(row,other)||link(other,row)
+      return reason?[{other,reason}]:[]
+    })
+  }
+  function conflicts(row, rows) {
+    const a = row.fields, matches = []
+    for (const other of rows) {
+      if (row.id===other.id || other.decision==='excluded') continue
+      const b = other.fields
+      const same = k => key(a[k]) && key(a[k])===key(b[k])
+      if (same('title') && (a.date===b.date || !a.date || !b.date ||
+          [row,other].some(revisionCue))) {
+        matches.push({id:other.id,why:'Competing notice'})
+      } else if(references(row,other)||references(other,row)||link(row,other)||link(other,row)) {
+        matches.push({id:other.id,why:'Possible revision'})
+      }
+      if (!a.date || a.date!==b.date || ![a.start,a.end,b.start,b.end].every(clock)) continue
+      if (a.start < b.end && b.start < a.end) {
+        for (const k of ['room','host']) if (same(k))
+          matches.push({id:other.id,why:k==='room'?'Room overlap':'Host overlap'})
+      }
+    }
+    return matches
+  }
+  function blockers(row, rows) {
+    const f = row.fields, reasons = []
+    if (['cancelled','other','invalid'].includes(row.status)) reasons.push('Excluded from scheduling by Spark status')
+    for (const k of ['title','room','host']) if(!key(f[k])) reasons.push('Missing '+k)
+    if (!validDate(f.date)) reasons.push('Supply a valid date')
+    if (!clock(f.start)||!clock(f.end)||f.start>=f.end) reasons.push('Check start and end')
+    for (const c of conflicts(row, rows)) reasons.push(c.why+' · #'+c.id)
+    if ((row.flags.length || row.status!=='confirmed' || edited(row).length) && !row.note.trim())
+      reasons.push('Record a verification note')
+    return reasons
+  }
+  function approved(rows) {
+    const selected = rows.filter(r=>r.decision==='accepted')
+    if (selected.some(r=>blockers(r,rows).length)) throw Error('Resolve conflicts before export')
+    if (!selected.length) throw Error('No approved sessions')
+    return selected.sort((a,b)=>(a.fields.date+a.fields.start).localeCompare(b.fields.date+b.fields.start))
+  }
+  const escape = value => value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'')
+    .replace(/\\/g,'\\\\').replace(/\r\n?|\n/g,'\\n').replace(/[,;]/g,'\\$&')
+  function fold(line) {
+    const encoder = new TextEncoder()
+    let length = 0, out = ''
+    for (const char of line) {
+      const n = encoder.encode(char).length
+      if(length+n>75) {out+='\r\n ';length=1}
+      out+=char
+      length+=n
+    }
+    return out
+  }
+  function calendar(rows,hash,now=new Date()) {
+    const stamp = now.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z')
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SlotProof//Workshop Desk 1.0//EN','CALSCALE:GREGORIAN']
+    for(const row of approved(rows)) {
+      const f=row.fields
+      const time=t=>f.date.replaceAll('-','')+'T'+t.replace(':','')+'00'
+      lines.push('BEGIN:VEVENT','UID:'+hash+'-'+row.id+'@slotproof.local','DTSTAMP:'+stamp,
+        'DTSTART:'+time(f.start),'DTEND:'+time(f.end),'SUMMARY:'+escape(f.title),'LOCATION:'+escape(f.room),
+        'DESCRIPTION:'+escape('Host: '+f.host+(f.bring?'\nBring: '+f.bring:'')),
+        'X-SLOTPROOF-NOTICE:'+row.id,'END:VEVENT')
+    }
+    return [...lines,'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'
+  }
+  function csv(rows) {
+    const safe = value => '"'+(/^\s*[=+\-@]/.test(value)?"'":'')+String(value).replaceAll('"','""')+'"'
+    const keys = ['date','start','end','title','room','host','bring']
+    return '\ufeff'+[['notice',...keys],...approved(rows).map(r=>[r.id,...keys.map(k=>r.fields[k])])]
+      .map(row=>row.map(safe).join(',')).join('\r\n')+'\r\n'
+  }
+  return {begin,edited,validDate,context,conflicts,blockers,approved,calendar,csv}
+})()
+</script>
+<script id="data" type="application/json">{"sourceHash": "675aad5f394fe6b90220af6ca060e8ae3c75e17e6d61ff51bfd9d2af0e6a3768", "rows": [{"id": 1, "source": "2031-03-10, 09:00-10:30. Lin teaches Bookbinding at Loft 4. Boards and thread are provided.", "lines": [1, 1], "status": "confirmed", "fields": {"title": "Bookbinding", "room": "Loft 4", "host": "Lin", "bring": "", "date": "2031-03-10", "start": "09:00", "end": "10:30"}, "flags": [], "spans": {"title": [37, 48], "room": [52, 58], "host": [25, 28]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Bookbinding\",\"room\":\"Loft 4\",\"host\":\"Lin\",\"bring\":\"boards,thread\"}", "changes": [{"key": "bring", "before": "boards,thread", "proposed": "", "reason": "Spark · Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.", "applied": true}], "checks": [{"notice": 1, "key": "bring", "question": "Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.", "options": ["PROVIDED", "REQUIRED", ""], "request": "\"2031-03-10, 09:00-10:30. Lin teaches Bookbinding at Loft 4. Boards and thread are provided.\"\nRole clues: [[\"Organizer supplies\", \"provided\"]]\nItem responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it. Options: [\"PROVIDED\", \"REQUIRED\", \"\"]", "id": "chatcmpl-rKGC5UGlFTyCiM4rgpGKMOG4gkD8f7Mz", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"PROVIDED\"}", "finish": "stop", "usage": {"completion_tokens": 8, "prompt_tokens": 235, "total_tokens": 243, "prompt_tokens_details": {"cached_tokens": 0}}, "timings": {"cache_n": 0, "prompt_n": 235, "prompt_ms": 4980.515, "prompt_per_token_ms": 21.19368085106383, "prompt_per_second": 47.18387556306928, "predicted_n": 8, "predicted_ms": 680.99, "predicted_per_token_ms": 97.28428571428572, "predicted_per_second": 10.27915241046124}, "seconds": 5.656}], "seconds": 7.484}, {"id": 2, "source": "2031-03-10, 11:00-12:30. Oficina de Xilogravura com Caio no Galpão Sul. Traga avental.", "lines": [3, 3], "status": "confirmed", "fields": {"title": "Xilogravura", "room": "Galpão Sul", "host": "Caio", "bring": "avental", "date": "2031-03-10", "start": "11:00", "end": "12:30"}, "flags": [], "spans": {"title": [36, 47], "room": [60, 70], "host": [52, 56], "bring": [78, 85]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Xilogravura\",\"room\":\"Galpão Sul\",\"host\":\"Caio\",\"bring\":\"avental\"}", "changes": [], "checks": [], "seconds": 4.547}, {"id": 3, "source": "2031-03-11, 14:00-16:00. Watercolor Sketching with Noor in North Porch. Paper is supplied. Please bring a fine brush.", "lines": [5, 5], "status": "confirmed", "fields": {"title": "Watercolor Sketching", "room": "North Porch", "host": "Noor", "bring": "a fine brush", "date": "2031-03-11", "start": "14:00", "end": "16:00"}, "flags": [], "spans": {"title": [25, 45], "room": [59, 70], "host": [51, 55], "bring": [104, 116]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Watercolor Sketching with Noor\",\"room\":\"North Porch\",\"host\":\"Noor\",\"bring\":\"fine brush\"}", "changes": [{"key": "title", "before": "Watercolor Sketching with Noor", "proposed": "Watercolor Sketching", "reason": "Separate the quoted instructor", "applied": true}, {"key": "bring", "before": "fine brush", "proposed": "a fine brush", "reason": "Keep the requested noun phrase", "applied": true}], "checks": [], "seconds": 4.563}, {"id": 4, "source": "2031-03-11, 16:30-18:00. Bia conduz Encadernação Japonesa na Sala Brisa. Cola fornecida; traga régua metálica.", "lines": [7, 7], "status": "confirmed", "fields": {"title": "Encadernação Japonesa", "room": "Sala Brisa", "host": "Bia", "bring": "régua metálica", "date": "2031-03-11", "start": "16:30", "end": "18:00"}, "flags": [], "spans": {"title": [36, 57], "room": [61, 71], "host": [25, 28], "bring": [95, 109]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Encadernação Japonesa\",\"room\":\"Sala Brisa\",\"host\":\"Bia\",\"bring\":\"cola fornecida, traga régua metálica\"}", "changes": [{"key": "bring", "before": "cola fornecida, traga régua metálica", "proposed": "régua metálica", "reason": "Spark · Which item does the attendee need to bring?", "applied": true}], "checks": [{"notice": 4, "key": "bring", "question": "Which item does the attendee need to bring?", "options": ["régua metálica", ""], "request": "\"2031-03-11, 16:30-18:00. Bia conduz Encadernação Japonesa na Sala Brisa. Cola fornecida; traga régua metálica.\"\nRole clues: [[\"Attendee instruction\", \"traga régua metálica\"], [\"Organizer supplies\", \"fornecida\"]]\nWhich item does the attendee need to bring? Options: [\"régua metálica\", \"\"]", "id": "chatcmpl-cwui3BqFT0gLoXdlMyC1Yqoxl0U9NNed", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"régua metálica\"}", "finish": "stop", "usage": {"completion_tokens": 11, "prompt_tokens": 253, "total_tokens": 264, "prompt_tokens_details": {"cached_tokens": 136}}, "timings": {"cache_n": 136, "prompt_n": 117, "prompt_ms": 2485.014, "prompt_per_token_ms": 21.2394358974359, "prompt_per_second": 47.0822297178205, "predicted_n": 11, "predicted_ms": 985.066, "predicted_per_token_ms": 98.5066, "predicted_per_second": 10.151604054956724}, "seconds": 3.469}], "seconds": 5.797}, {"id": 5, "source": "Update: Bookbinding on 2031-03-10 now runs 13:00-14:30 instead of 09:00-10:30 at Loft 4 with Lin.", "lines": [9, 9], "status": "change", "fields": {"title": "Bookbinding", "room": "Loft 4", "host": "Lin", "bring": "", "date": "2031-03-10", "start": "13:00", "end": "14:30"}, "flags": ["Verify the revised time range", "Check for an earlier version"], "spans": {"title": [8, 19], "room": [81, 87], "host": [93, 96], "slot": [43, 54]}, "raw": "{\"status\":\"change\",\"title\":\"Bookbinding\",\"room\":\"Loft 4\",\"host\":\"Lin\",\"bring\":\"\"}", "changes": [{"key": "slot", "before": "", "proposed": "13:00-14:30", "reason": "Spark · Current time range? Select the latest, never the superseded one.", "applied": true}], "checks": [{"notice": 5, "key": "slot", "question": "Current time range? Select the latest, never the superseded one.", "options": ["13:00-14:30", "09:00-10:30", ""], "request": "\"Update: Bookbinding on 2031-03-10 now runs 13:00-14:30 instead of 09:00-10:30 at Loft 4 with Lin.\"\nCurrent time range? Select the latest, never the superseded one. Options: [\"13:00-14:30\", \"09:00-10:30\", \"\"]", "id": "chatcmpl-VjUBIuiDI7bvVSdwFgQd0f9FfgHz61NC", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"13:00-14:30\"}", "finish": "stop", "usage": {"completion_tokens": 16, "prompt_tokens": 241, "total_tokens": 257, "prompt_tokens_details": {"cached_tokens": 136}}, "timings": {"cache_n": 136, "prompt_n": 105, "prompt_ms": 2480.886, "prompt_per_token_ms": 23.627485714285715, "prompt_per_second": 42.3235892338463, "predicted_n": 16, "predicted_ms": 1441.4, "predicted_per_token_ms": 96.09333333333333, "predicted_per_second": 10.406549188289164}, "seconds": 3.922}], "seconds": 3.75}, {"id": 6, "source": "Atenção: Oficina de Xilogravura do dia 2031-03-10 (11:00-12:30, com Caio) saiu do Galpão Sul e passou para o Anexo Norte.", "lines": [11, 11], "status": "change", "fields": {"title": "Xilogravura", "room": "Anexo Norte", "host": "Caio", "bring": "", "date": "2031-03-10", "start": "11:00", "end": "12:30"}, "flags": [], "spans": {"title": [20, 31], "room": [109, 120], "host": [68, 72]}, "raw": "{\"status\":\"change\",\"title\":\"Xilogravura\",\"room\":\"\",\"host\":\"Caio\",\"bring\":\"\"}", "changes": [{"key": "room", "before": "", "proposed": "Anexo Norte", "reason": "Spark · Venue? Select the latest, never the superseded one.", "applied": true}], "checks": [{"notice": 6, "key": "room", "question": "Venue? Select the latest, never the superseded one.", "options": ["Anexo Norte", ""], "request": "\"Atenção: Oficina de Xilogravura do dia 2031-03-10 (11:00-12:30, com Caio) saiu do Galpão Sul e passou para o Anexo Norte.\"\nVenue? Select the latest, never the superseded one. Options: [\"Anexo Norte\", \"\"]", "id": "chatcmpl-3Ajuvbtb0ijNsiXcPfySTKEDFlohHDQp", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"Anexo Norte\"}", "finish": "stop", "usage": {"completion_tokens": 9, "prompt_tokens": 227, "total_tokens": 236, "prompt_tokens_details": {"cached_tokens": 136}}, "timings": {"cache_n": 136, "prompt_n": 91, "prompt_ms": 2130.748, "prompt_per_token_ms": 23.414813186813188, "prompt_per_second": 42.70800676569918, "predicted_n": 9, "predicted_ms": 773.16, "predicted_per_token_ms": 96.645, "predicted_per_second": 10.347146774276993}, "seconds": 2.922}], "seconds": 3.828}, {"id": 7, "source": "2031-03-12, 10:00-11:30. Clay Glazing in Kiln Room with Omar is cancelled. We will reschedule it next month.", "lines": [13, 13], "status": "change", "fields": {"title": "Clay Glazing", "room": "Kiln Room", "host": "Omar", "bring": "", "date": "2031-03-12", "start": "10:00", "end": "11:30"}, "flags": ["Check withdrawal language"], "spans": {"title": [25, 37], "room": [41, 50], "host": [56, 60]}, "raw": "{\"status\":\"change\",\"title\":\"Clay Glazing\",\"room\":\"Kiln Room\",\"host\":\"Omar\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 3.718}, {"id": 8, "source": "Cancelada a sessão de Desenho Urbano marcada para 2031-03-12, das 15:00 às 17:00, na Varanda Oeste com Rui.", "lines": [15, 15], "status": "cancelled", "fields": {"title": "Desenho Urbano", "room": "Varanda Oeste", "host": "Rui", "bring": "", "date": "2031-03-12", "start": "15:00", "end": "17:00"}, "flags": ["Check withdrawal language"], "spans": {"title": [22, 36], "room": [85, 98], "host": [103, 106]}, "raw": "{\"status\":\"cancelled\",\"title\":\"Desenho Urbano\",\"room\":\"Varanda Oeste\",\"host\":\"Rui\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 4.375}, {"id": 9, "source": "We may run Zine Layout on 2031-03-13 in Annex B with Tessa, either 10:00-11:30 or 14:00-15:30. Not confirmed yet.", "lines": [17, 17], "status": "tentative", "fields": {"title": "Zine Layout", "room": "Annex B", "host": "Tessa", "bring": "", "date": "2031-03-13", "start": "", "end": ""}, "flags": ["Multiple time options"], "spans": {"title": [11, 22], "room": [40, 47], "host": [53, 58]}, "raw": "{\"status\":\"tentative\",\"title\":\"Zine Layout\",\"room\":\"\",\"host\":\"Tessa\",\"bring\":\"\"}", "changes": [{"key": "room", "before": "", "proposed": "Annex B", "reason": "Spark · Venue? Select the latest, never the superseded one.", "applied": true}], "checks": [{"notice": 9, "key": "room", "question": "Venue? Select the latest, never the superseded one.", "options": ["Annex B", ""], "request": "\"We may run Zine Layout on 2031-03-13 in Annex B with Tessa, either 10:00-11:30 or 14:00-15:30. Not confirmed yet.\"\nVenue? Select the latest, never the superseded one. Options: [\"Annex B\", \"\"]", "id": "chatcmpl-cbnLIksYZ8zLx8cezcHMKRc9iWcTGeOJ", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"Annex B\"}", "finish": "stop", "usage": {"completion_tokens": 8, "prompt_tokens": 223, "total_tokens": 231, "prompt_tokens_details": {"cached_tokens": 136}}, "timings": {"cache_n": 136, "prompt_n": 87, "prompt_ms": 2105.87, "prompt_per_token_ms": 24.205402298850572, "prompt_per_second": 41.31309150137473, "predicted_n": 8, "predicted_ms": 706.813, "predicted_per_token_ms": 100.97328571428571, "predicted_per_second": 9.903609582732633}, "seconds": 2.812}], "seconds": 3.938}, {"id": 10, "source": "Talvez haja Fotografia Analógica em 2031-03-13 no Laboratório 2, horário ainda a definir.", "lines": [19, 19], "status": "tentative", "fields": {"title": "Fotografia Analógica", "room": "Laboratório 2", "host": "", "bring": "", "date": "2031-03-13", "start": "", "end": ""}, "flags": [], "spans": {"title": [12, 32], "room": [50, 63]}, "raw": "{\"status\":\"tentative\",\"title\":\"Fotografia Analógica\",\"room\":\"Laboratório 2\",\"host\":\"\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 4.266}, {"id": 11, "source": "Reminder: doors unlock at 08:30 and free coffee is available near reception before sessions begin.", "lines": [21, 21], "status": "tentative", "fields": {"title": "", "room": "", "host": "", "bring": "", "date": "", "start": "08:30", "end": ""}, "flags": [], "spans": {}, "raw": "{\"status\":\"tentative\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 2.718}, {"id": 12, "source": "Aviso geral: o estacionamento interno estará em manutenção durante todo o fim de semana.", "lines": [23, 23], "status": "other", "fields": {"title": "", "room": "", "host": "", "bring": "", "date": "", "start": "", "end": ""}, "flags": [], "spans": {}, "raw": "{\"status\":\"other\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 2.563}, {"id": 13, "source": "2031-03-14, 09:30-11:00. Mosaic Cutting hosted by Diego at Courtyard Shed.", "lines": [25, 25], "status": "confirmed", "fields": {"title": "Mosaic Cutting", "room": "Courtyard Shed", "host": "Diego", "bring": "", "date": "2031-03-14", "start": "09:30", "end": "11:00"}, "flags": [], "spans": {"title": [25, 39], "room": [59, 73], "host": [50, 55]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Mosaic Cutting\",\"room\":\"Courtyard Shed\",\"host\":\"Diego\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 4.015}, {"id": 14, "source": "2031-03-14, 14:00-15:30. Serigrafia Básica no Ateliê Claro com Helena. Traga uma camiseta lisa.", "lines": [27, 27], "status": "confirmed", "fields": {"title": "Serigrafia Básica", "room": "Ateliê Claro", "host": "Helena", "bring": "uma camiseta lisa", "date": "2031-03-14", "start": "14:00", "end": "15:30"}, "flags": [], "spans": {"title": [25, 42], "room": [46, 58], "host": [63, 69], "bring": [77, 94]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Serigrafia Básica\",\"room\":\"Ateliê Claro\",\"host\":\"Helena\",\"bring\":\"camiseta lisa\"}", "changes": [{"key": "bring", "before": "camiseta lisa", "proposed": "uma camiseta lisa", "reason": "Keep the requested noun phrase", "applied": true}], "checks": [], "seconds": 4.844}, {"id": 15, "source": "Correction for the session above: move it to Patio Room, same date and time.", "lines": [29, 29], "status": "change", "fields": {"title": "", "room": "Patio Room", "host": "", "bring": "", "date": "", "start": "", "end": ""}, "flags": ["Unsupported title", "Check for an earlier version"], "spans": {"room": [45, 55]}, "raw": "{\"status\":\"change\",\"title\":\"workshop\",\"room\":\"Patio Room\",\"host\":\"\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 2.985}, {"id": 16, "source": "Não cancelem a reserva das mesas; apenas reorganizem as cadeiras antes de sair.", "lines": [31, 31], "status": "other", "fields": {"title": "", "room": "", "host": "", "bring": "", "date": "", "start": "", "end": ""}, "flags": ["Check withdrawal language"], "spans": {}, "raw": "{\"status\":\"other\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 2.515}, {"id": 17, "source": "2031-03-15, 13:00-14:30. Letterpress Demo with Priya in Press Bay. Ink and rollers are supplied; no need to bring anything.", "lines": [33, 33], "status": "confirmed", "fields": {"title": "Letterpress Demo", "room": "Press Bay", "host": "Priya", "bring": "", "date": "2031-03-15", "start": "13:00", "end": "14:30"}, "flags": ["Check negative material instruction"], "spans": {"title": [25, 41], "room": [56, 65], "host": [47, 52]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Letterpress Demo\",\"room\":\"Press Bay\",\"host\":\"Priya\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 3.922}, {"id": 18, "source": "2031-03-15, 16:00-17:30. Origami Modular na Sala Pinho com Yuri. Papéis e dobradeiras fornecidos pela organização.", "lines": [35, 35], "status": "confirmed", "fields": {"title": "Origami Modular na Sala Pinho", "room": "Sala Pinho", "host": "Yuri", "bring": "", "date": "2031-03-15", "start": "16:00", "end": "17:30"}, "flags": [], "spans": {"title": [25, 54], "room": [44, 54], "host": [59, 63]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Origami Modular na Sala Pinho\",\"room\":\"Sala Pinho\",\"host\":\"Yuri\",\"bring\":\"Papéis e dobradeiras\"}", "changes": [{"key": "bring", "before": "Papéis e dobradeiras", "proposed": "", "reason": "Spark · Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.", "applied": true}], "checks": [{"notice": 18, "key": "bring", "question": "Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.", "options": ["PROVIDED", "REQUIRED", ""], "request": "\"2031-03-15, 16:00-17:30. Origami Modular na Sala Pinho com Yuri. Papéis e dobradeiras fornecidos pela organização.\"\nRole clues: [[\"Organizer supplies\", \"fornecidos\"]]\nItem responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it. Options: [\"PROVIDED\", \"REQUIRED\", \"\"]", "id": "chatcmpl-XyFUN8bg1gkMBY7mXrihoYgGQlOrQfeH", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"PROVIDED\"}", "finish": "stop", "usage": {"completion_tokens": 8, "prompt_tokens": 246, "total_tokens": 254, "prompt_tokens_details": {"cached_tokens": 136}}, "timings": {"cache_n": 136, "prompt_n": 110, "prompt_ms": 2431.587, "prompt_per_token_ms": 22.105336363636365, "prompt_per_second": 45.23794542412013, "predicted_n": 8, "predicted_ms": 697.425, "predicted_per_token_ms": 99.63214285714285, "predicted_per_second": 10.036921532781303}, "seconds": 3.156}], "seconds": 5.813}, {"id": 19, "source": "Schedule change for Mosaic Cutting on 2031-03-14: instead of 09:30-11:00, it runs 15:00-16:30 at Courtyard Shed with Maya.", "lines": [37, 37], "status": "change", "fields": {"title": "Mosaic Cutting", "room": "Courtyard Shed", "host": "Maya", "bring": "", "date": "2031-03-14", "start": "15:00", "end": "16:30"}, "flags": ["Verify the revised time range", "Check for an earlier version"], "spans": {"title": [20, 34], "room": [97, 111], "host": [117, 121], "slot": [82, 93]}, "raw": "{\"status\":\"change\",\"title\":\"Mosaic Cutting\",\"room\":\"Courtyard Shed\",\"host\":\"Maya\",\"bring\":\"\"}", "changes": [{"key": "slot", "before": "", "proposed": "15:00-16:30", "reason": "Spark · Current time range? Select the latest, never the superseded one.", "applied": true}], "checks": [{"notice": 19, "key": "slot", "question": "Current time range? Select the latest, never the superseded one.", "options": ["09:30-11:00", "15:00-16:30", ""], "request": "\"Schedule change for Mosaic Cutting on 2031-03-14: instead of 09:30-11:00, it runs 15:00-16:30 at Courtyard Shed with Maya.\"\nCurrent time range? Select the latest, never the superseded one. Options: [\"09:30-11:00\", \"15:00-16:30\", \"\"]", "id": "chatcmpl-dq2sxfrjt9hLl03ONs5UWCbhYETHsOLH", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"15:00-16:30\"}", "finish": "stop", "usage": {"completion_tokens": 16, "prompt_tokens": 246, "total_tokens": 262, "prompt_tokens_details": {"cached_tokens": 136}}, "timings": {"cache_n": 136, "prompt_n": 110, "prompt_ms": 2491.597, "prompt_per_token_ms": 22.65088181818182, "prompt_per_second": 44.14839157375771, "predicted_n": 16, "predicted_ms": 1392.247, "predicted_per_token_ms": 92.81646666666667, "predicted_per_second": 10.773950311977687}, "seconds": 3.891}], "seconds": 4.484}, {"id": 20, "source": "Alteração: Serigrafia Básica em 2031-03-14 passa para 16:00-17:30 (antes 14:00-15:30) no Ateliê Claro com Helena.", "lines": [39, 39], "status": "change", "fields": {"title": "Serigrafia Básica", "room": "Ateliê Claro", "host": "Helena", "bring": "", "date": "2031-03-14", "start": "", "end": ""}, "flags": ["Multiple time options", "Check for an earlier version"], "spans": {"title": [11, 28], "room": [89, 101], "host": [106, 112]}, "raw": "{\"status\":\"change\",\"title\":\"Serigrafia Básica\",\"room\":\"Ateliê Claro\",\"host\":\"Helena\",\"bring\":\"\"}", "changes": [], "checks": [], "seconds": 4.672}, {"id": 21, "source": "2031-03-16, starting at 10:00. Cyanotype Walk led by Ken at Garden Gate. Bring a cap.", "lines": [41, 41], "status": "confirmed", "fields": {"title": "Cyanotype Walk", "room": "Garden Gate", "host": "Ken", "bring": "a cap", "date": "2031-03-16", "start": "10:00", "end": ""}, "flags": [], "spans": {"title": [31, 45], "room": [60, 71], "host": [53, 56], "bring": [79, 84]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Cyanotype Walk\",\"room\":\"Garden Gate\",\"host\":\"Ken\",\"bring\":\"cap\"}", "changes": [{"key": "bring", "before": "cap", "proposed": "a cap", "reason": "Keep the requested noun phrase", "applied": true}], "checks": [], "seconds": 3.89}, {"id": 22, "source": "Estamos avaliando se cancelamos a oficina de Marcenaria Leve de 2031-03-16 no Barracão 3; aguardem confirmação.", "lines": [43, 43], "status": "tentative", "fields": {"title": "oficina de Marcenaria Leve de 2031-03-16", "room": "Barracão 3", "host": "", "bring": "", "date": "2031-03-16", "start": "", "end": ""}, "flags": ["Unresolved field check", "Check withdrawal language"], "spans": {"title": [34, 74], "room": [78, 88]}, "raw": "{\"status\":\"tentative\",\"title\":\"Oficina de Marcenaria Leve de 2031-03-16\",\"room\":\"Barracão 3\",\"host\":\"\",\"bring\":\"\"}", "changes": [{"key": "bring", "before": "", "proposed": "", "reason": "Spark · Which item does the attendee need to bring?", "applied": false}, {"key": "title", "before": "Oficina de Marcenaria Leve de 2031-03-16", "proposed": "oficina de Marcenaria Leve de 2031-03-16", "reason": "Match the original wording", "applied": true}], "checks": [{"notice": 22, "key": "bring", "question": "Which item does the attendee need to bring?", "options": ["de 2031-03-16 no Barracão 3", ""], "request": "\"Estamos avaliando se cancelamos a oficina de Marcenaria Leve de 2031-03-16 no Barracão 3; aguardem confirmação.\"\nRole clues: [[\"Attendee instruction\", \"Leve de 2031-03-16 no Barracão 3\"]]\nWhich item does the attendee need to bring? Options: [\"de 2031-03-16 no Barracão 3\", \"\"]", "id": "chatcmpl-XVIPmleJgwbAw5YXyQknspwGhh85PWJo", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"\"}", "finish": "stop", "usage": {"completion_tokens": 5, "prompt_tokens": 257, "total_tokens": 262, "prompt_tokens_details": {"cached_tokens": 136}}, "timings": {"cache_n": 136, "prompt_n": 121, "prompt_ms": 2667.668, "prompt_per_token_ms": 22.046842975206612, "prompt_per_second": 45.35796808298484, "predicted_n": 5, "predicted_ms": 408.833, "predicted_per_token_ms": 102.20825, "predicted_per_second": 9.783946012185904}, "seconds": 3.093}], "seconds": 5.5}, {"id": 23, "source": "2031-03-17, 14:00-15:30. Paper Casting with Eva in Studio North. Bring a towel.", "lines": [45, 45], "status": "confirmed", "fields": {"title": "Paper Casting", "room": "Studio North", "host": "Eva", "bring": "a towel", "date": "2031-03-17", "start": "14:00", "end": "15:30"}, "flags": [], "spans": {"title": [25, 38], "room": [51, 63], "host": [44, 47], "bring": [71, 78]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Paper Casting with Eva\",\"room\":\"Studio North\",\"host\":\"Eva\",\"bring\":\"towel\"}", "changes": [{"key": "title", "before": "Paper Casting with Eva", "proposed": "Paper Casting", "reason": "Separate the quoted instructor", "applied": true}, {"key": "bring", "before": "towel", "proposed": "a towel", "reason": "Keep the requested noun phrase", "applied": true}], "checks": [], "seconds": 3.782}, {"id": 24, "source": "2031-03-17, 18:00-19:30. Cerâmica em Placas no Pátio Azul com Léo. Argila incluída.", "lines": [47, 47], "status": "confirmed", "fields": {"title": "Cerâmica em Placas", "room": "Pátio Azul", "host": "Léo", "bring": "", "date": "2031-03-17", "start": "18:00", "end": "19:30"}, "flags": [], "spans": {"title": [25, 43], "room": [47, 57], "host": [62, 65]}, "raw": "{\"status\":\"confirmed\",\"title\":\"Cerâmica em Placas\",\"room\":\"Pátio Azul\",\"host\":\"Léo\",\"bring\":\"Argila\"}", "changes": [{"key": "bring", "before": "Argila", "proposed": "", "reason": "Spark · Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.", "applied": true}], "checks": [{"notice": 24, "key": "bring", "question": "Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.", "options": ["PROVIDED", "REQUIRED", ""], "request": "\"2031-03-17, 18:00-19:30. Cerâmica em Placas no Pátio Azul com Léo. Argila incluída.\"\nRole clues: [[\"Organizer supplies\", \"incluída\"]]\nItem responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it. Options: [\"PROVIDED\", \"REQUIRED\", \"\"]", "id": "chatcmpl-uQ4O3dhc9Qqh6ZYgEnyqfFoTe7TzSVzt", "model": "Spark-X2.6-1.7B-Q4_K_M", "raw": "{\"answer\":\"PROVIDED\"}", "finish": "stop", "usage": {"completion_tokens": 8, "prompt_tokens": 243, "total_tokens": 251, "prompt_tokens_details": {"cached_tokens": 136}}, "timings": {"cache_n": 136, "prompt_n": 107, "prompt_ms": 2521.242, "prompt_per_token_ms": 23.563009345794395, "prompt_per_second": 42.43940089844608, "predicted_n": 8, "predicted_ms": 687.617, "predicted_per_token_ms": 98.231, "predicted_per_second": 10.18008571632173}, "seconds": 3.219}], "seconds": 4.781}]}</script>
+<script>const $ = id => document.getElementById(id)
+const api = globalThis.SlotProof
+const data = JSON.parse($('data').textContent)
+let rows = api.begin(data.rows), current = 1
+const names = {title:'Workshop',host:'Instructor',date:'Date',start:'Start',end:'End',room:'Room',bring:'Bring'}
+const checkName = key => key==='slot'?'Time range':names[key]||'Intent'
+const selected = () => rows[current-1]
+const pad = id => String(id).padStart(2,'0')
+function el(tag,text,cls) {
+  const element = document.createElement(tag)
+  if(text!==undefined) element.textContent = text
+  if(cls) element.className = cls
+  return element
+}
+function button(label,fn,cls) {
+  const b=el('button',label,cls)
+  b.onclick=fn
+  return b
+}
+function choose(id) {
+  current=id
+  if(!visible(selected())) $('filter').value='all'
+  render()
+}
+function visible(r) {
+  if($('filter').value==='checked') return !!r.changes?.length
+  if($('filter').value==='related') return !!api.context(r,rows).length
+  return $('filter').value==='all'||$('filter').value===r.decision
+}
+function comparison(row) {
+  const section=el('section',undefined,'comparison')
+  for(const {other,reason} of api.context(row,rows)){
+    const card=el('div',undefined,'sibling')
+    const title=el('div',undefined,'row')
+    title.append(el('small',reason+' · '+other.decision),
+      button('See #'+pad(other.id),()=>choose(other.id)))
+    card.append(title,el('p',other.source))
+    section.append(card)
+  }
+  return section
+}
+function checks(row) {
+  const section=el('section',undefined,'checks')
+  if(!row.changes?.length) return section
+  section.append(el('small','Field checks before review'))
+  for(const action of row.changes) {
+    const line=el('div',undefined,'check')
+    const record=el('div')
+    record.append(el('b',checkName(action.key)),el('span',action.reason))
+    const result=el('div')
+    const provided=action.key==='bring' && !action.proposed && action.applied
+    if(action.applied) {
+      const old=action.before||(action.key==='slot'?'Two ranges':'Missing')
+      result.append(el('del',old),' → ',el('strong',provided?'Provided on site':action.proposed))
+    } else result.append(el('span',action.proposed?'Kept original':'No supported answer'))
+    line.append(record,result)
+    section.append(line)
+  }
+  return section
+}
+// Revalidate every accepted row on edits, resets and decisions. Never reinstate
+// an approval automatically, even if a later keystroke removes the collision.
+function revokeBlocked() {
+  const revoked=[]
+  for(const item of rows) if(item.decision==='accepted' && api.blockers(item,rows).length) {
+    item.decision='pending'
+    revoked.push('#'+item.id)
+  }
+  if(revoked.length) {
+    $('revoked').textContent='Returned to review after a conflict: '+revoked.join(', ')+'. Check again before approving.'
+    $('detail').querySelector('.comparison')?.replaceWith(comparison(selected()))
+  }
+}
+function refresh() {
+  const accepted=rows.filter(r=>r.decision==='accepted')
+  const excluded=rows.filter(r=>r.decision==='excluded')
+  const total=rows.length, pending=total-accepted.length-excluded.length
+  $('summary').replaceChildren()
+  for(const [n,t] of [[pending,'pending'],[accepted.length,'approved'],[excluded.length,'excluded']]) {
+    const s=el('span')
+    s.append(el('b',n),t)
+    $('summary').append(s)
+  }
+  $('summary').append(el('span',accepted.length?'Only approved sessions will be exported':'No sessions selected for export'))
+  const clash=accepted.some(r=>api.blockers(r,rows).length)
+  if(clash) $('summary').lastChild.textContent='Resolve the new conflict to export.'
+  $('preview').disabled=$('ics').disabled=$('csv').disabled=!accepted.length||clash
+  $('list').replaceChildren()
+  for(const r of rows.filter(visible)) {
+    const b=button('',()=>choose(r.id))
+    b.dataset.id=r.id
+    b.setAttribute('aria-current',String(current===r.id))
+    const f=r.fields, label=el('span')
+    label.append(el('b',f.title||'Untitled notice'),el('span',[f.date,f.start,f.room].filter(Boolean).join(' · ')||'No slot','time'))
+    if(r.changes?.length) label.append(el('span','↳ '+[...new Set(r.changes.map(c=>checkName(c.key)))].join(', ')+' checked','extra'))
+    const alert=api.blockers(r,rows).length||r.flags.length
+    const [tag,cls]=r.decision==='accepted'?['Approved','ok']:r.decision==='excluded'?['Excluded','']:alert?['Check','warn']:['Ready','']
+    b.append(el('small',pad(r.id)),label,el('span',tag,'tag '+cls))
+    $('list').append(b)
+  }
+  if(!$('list').children.length) $('list').append(el('p','No matching notices.','hint'))
+}
+function validate() {
+  const r=selected(), reasons=api.blockers(r,rows)
+  $('approve').disabled=!!reasons.length || r.decision!=='pending'
+  $('why').textContent=r.decision==='pending'? reasons.join(' · ')||'Compare all fields with the source before approving.' : 'Reopen this decision to make changes.'
+  const panel=$('alerts')
+  panel.replaceChildren()
+  if(r.decision==='pending') {
+    for(const flag of r.flags) panel.append(el('div',flag))
+    for(const c of api.conflicts(r,rows)) {
+      const line=el('div',c.why+' with ')
+      line.append(button('#'+c.id+' '+rows[c.id-1].fields.title,()=>choose(c.id)))
+      panel.append(line)
+    }
+  }
+  panel.hidden=!panel.childElementCount
+  refresh()
+}
+function decide(action) {
+  const r=selected()
+  if(action==='accepted' && api.blockers(r,rows).length) return
+  if(action==='excluded'&&!r.note.trim()) {
+    $('why').textContent='Add a reason for excluding this notice.'
+    $('note').focus()
+    return
+  }
+  r.decision=action
+  $('revoked').textContent=''
+  revokeBlocked()
+  if(!visible(r)) current=rows.find(visible)?.id??r.id
+  if(!visible(selected())) $('filter').value='all'
+  render()
+}
+function render() {
+  const r=selected(), locked=r.decision!=='pending'
+  const pane=$('detail'), head=el('div',undefined,'row')
+  head.append(el('small','Notice '+pad(r.id)+'  /  '+(r.lines[0]===r.lines[1]?'Line '+r.lines[0]:'Lines '+r.lines.join('–'))),el('span','Spark · '+r.status,'tag'))
+  const quote=el('blockquote'), chars=Array.from(r.source)
+  let mark
+  chars.forEach((char,i)=>{
+    const hit=Object.values(r.spans).some(([a,b])=>i>=a&&i<b)
+    if(hit&&!mark) {mark=el('mark');quote.append(mark)}
+    if(!hit) mark=null
+    ;(mark||quote).append(char)
+  })
+  const raw=el('details')
+  raw.append(el('summary','Spark response · first pass '+r.seconds.toFixed(1)+' s'),el('pre',r.raw))
+  for(const c of r.checks||[]) {
+    raw.append(el('b',checkName(c.key)+' · '+c.seconds.toFixed(1)+' s'),el('pre',c.request),el('pre',c.raw))
+  }
+  const alerts=el('div',undefined,'alert')
+  alerts.id='alerts'
+  const grid=el('div',undefined,'grid')
+  for(const [k,title] of Object.entries(names)) {
+    const label=el('label',title,['title','host','room','bring'].includes(k)?'wide':'')
+    const input=el('input')
+    input.id=k
+    input.type=k==='date'?'date':['start','end'].includes(k)?'time':'text'
+    input.value=r.fields[k]
+    input.disabled=locked
+    input.classList.toggle('changed',api.edited(r).includes(k))
+    input.oninput=()=>{
+      r.fields[k]=input.value.replace(/\0/g,'').trim()
+      revokeBlocked()
+      input.classList.toggle('changed',api.edited(r).includes(k))
+      validate()
+    }
+    label.append(input)
+    grid.append(label)
+  }
+  const label=el('label','Verification note'),note=el('textarea')
+  note.id='note'
+  note.rows=2
+  note.disabled=locked
+  note.value=r.note
+  note.placeholder='Record the correction, confirmation or reason for exclusion.'
+  note.oninput=()=>{r.note=note.value;validate()}
+  label.append(note)
+  const actions=el('div',undefined,'actions')
+  const approve=button('Approve session',()=>decide('accepted'),'primary')
+  approve.id='approve'
+  const exclude=button('Exclude',()=>decide('excluded'))
+  exclude.id='exclude'
+  exclude.hidden=locked
+  const reopen=button('Reopen',()=>decide('pending'))
+  reopen.hidden=!locked
+  approve.hidden=locked
+  const why=el('p')
+  why.id='why'
+  why.setAttribute('role','status')
+  actions.append(reopen,exclude,button('Reset fields',()=>{
+    r.fields={...r.original}
+    revokeBlocked()
+    render()
+  }),approve)
+  actions.children[2].hidden=locked
+  pane.replaceChildren(head,quote,checks(r),raw,comparison(r),alerts,grid,label,why,actions)
+  validate()
+}
+function download(name,text,type) {
+  const a=el('a')
+  a.href=URL.createObjectURL(new Blob([text],{type}))
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+$('filter').onchange=()=>{
+  if(rows.some(visible)) choose(rows.find(visible).id)
+  else { refresh(); $('detail').replaceChildren(el('p','Change the filter to review another notice.')) }
+}
+$('ref').textContent='Local file / '+data.sourceHash.slice(0,8)
+$('preview').onclick=()=>{
+  $('events').replaceChildren()
+  let date
+  for(const {fields:f} of api.approved(rows)) {
+    if(f.date!==date) {
+      date=f.date
+      $('events').append(el('h2',date))
+    }
+    const item=el('article'), info=el('div')
+    info.append(el('h3',f.title),el('p',f.room+' · '+f.host))
+    if(f.bring) info.append(el('p','Bring '+f.bring))
+    item.append(el('b',f.start+' – '+f.end),info)
+    $('events').append(item)
+  }
+  $('sheet').showModal()
+}
+$('close').onclick=()=>$('sheet').close()
+$('print').onclick=()=>window.print()
+$('ics').onclick=()=>download('workshops.ics',api.calendar(rows,data.sourceHash),'text/calendar')
+$('csv').onclick=()=>download('approved.csv',api.csv(rows),'text/csv')
+$('save').onclick=()=>{
+  revokeBlocked()
+  refresh()
+  download('decisions.json',JSON.stringify({sourceHash:data.sourceHash,rows},null,2),'application/json')
+}
+$('load').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+  try {
+    const saved=JSON.parse(await $('file').files[0].text())
+    if(saved.sourceHash!==data.sourceHash||saved.rows.length!==rows.length) throw Error()
+    const restored=api.begin(data.rows)
+    for(const r of restored) {
+      const v=saved.rows[r.id-1]
+      if(v.id!==r.id||v.raw!==r.raw||v.status!==r.status||typeof v.note!=='string'||!['pending','accepted','excluded'].includes(v.decision)) throw Error()
+      for(const k of Object.keys(names)) {
+        if(v.original[k]!==r.original[k] || typeof v.fields[k]!=='string' ||
+           (v.fields[k]!==r.original[k] && /[\r\n\0]/.test(v.fields[k]))) throw Error()
+        r.fields[k]=v.fields[k]
+      }
+      r.note=v.note
+      r.decision=v.decision
+    }
+    if(restored.some(r=>r.decision==='accepted'&&api.blockers(r,restored).length||r.decision==='excluded'&&!r.note.trim())) throw Error()
+    if(confirm('Replace current decisions with this saved review?')) {
+      rows=restored
+      $('revoked').textContent=''
+      choose(1)
+    }
+  } catch {alert('Cannot restore this review. Check its source and decisions.')}
+  $('file').value=''
+}
+render()
+</script>
+</body></html>

@@ -1,0 +1,30 @@
+{
+  "frozen": {
+    "revision": "440c3f25764ba31845b8fac4c6a7d52ca2bb3f38",
+    "files": {
+      "run.mjs": "b5f1b51957db216f9633057da5fed6f0f6fa36969ce22821d01bcb47e7d94ab3",
+      "package.json": "d31eed63b3beb21dc1cd519fce41cd771ef97319290e8dd0008896f4084cfa91",
+      "skill/workshop.py": "f76fbf88552f7466471a979f6f254f85eed46f550c7007efff61d6f1db553f22",
+      "skill/SKILL.md": "a8f4d66fe0427453fbcc950386cc0a6f96f4c3f90e1db3c1561a11e89e4a754a",
+      "skill/operations.json": "2bab90fa220a8732e2dcccb7b1009c5d3a0dda1ef299024329ec9c7b06661908",
+      "ui/desk.html": "4d079465fb28063325d1021198782c018563b4e08eb4424dc49a299d07829565",
+      "ui/desk.js": "8f5f3972984b126e8405532e69ba1b83e3f3d8f23ad71165fac94a375f6120ec",
+      "ui/logic.js": "524058cc2db58e6195c2b24045cf493c3cd01a3afa5c9279fa434fc92e3a6235",
+      "ui/style.css": "886603447e101887ded66af022413ae0712c51d44cd8ed62ea807df8ab5f2f8a"
+    }
+  },
+  "delivery": "b26264c659667d290946ddbcd7650d2d391d112c",
+  "inputSHA256": "675aad5f394fe6b90220af6ca060e8ae3c75e17e6d61ff51bfd9d2af0e6a3768",
+  "blindRuns": {
+    "v21": {
+      "revision": "8d59d6a2fd03989bf0f0e2e951215e7a9194a0dd",
+      "predictionLockSHA256": "c2b28bf10f33f597fc8af80b6ed9b89d5cb30c9e33e3a6fa2ae1f4f9fc19038c",
+      "operatorArchiveSHA256": "0e47bd2334a7505aa6180ba3b90a00456919d5c3adbc1a8bc20c646c72b3fd66"
+    },
+    "v3": {
+      "revision": "440c3f25764ba31845b8fac4c6a7d52ca2bb3f38",
+      "predictionLockSHA256": "8101abcfa8b8c5a604d65a1b12ced0be5cf53287b85cf3515c39e68e896ca030",
+      "operatorArchiveSHA256": "7bee477505816e1b1ecc03ba8615052f90a863872750f2288f1ccff33f7773d4"
+    }
+  }
+}

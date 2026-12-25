@@ -1,0 +1,90 @@
+{
+  "session": {
+    "version": "v3",
+    "startedUTC": "2026-12-25T00:40:28.664825+00:00",
+    "finishedUTC": "2026-12-25T00:43:00.368483+00:00",
+    "pid": 1176,
+    "exitCode": 0,
+    "wallSeconds": 151.706,
+    "predictionDigest": "8101abcfa8b8c5a604d65a1b12ced0be5cf53287b85cf3515c39e68e896ca030"
+  },
+  "revision": "440c3f25764ba31845b8fac4c6a7d52ca2bb3f38",
+  "delivery": "b26264c659667d290946ddbcd7650d2d391d112c",
+  "controls": {
+    "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "cpu": "Intel(R) Xeon(R) CPU E5-2690 v2 @ 3.00GHz",
+    "ramBytes": 34295250944,
+    "build": "10.0.19045",
+    "node": "v24.17.0",
+    "python": "Python 3.12.10",
+    "serverSha256": "f47b1d8f3d84cecea11cc2ed4ae0e44ff204373a2a67c51502fc93294b474366",
+    "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "sampler": {
+      "seed": 17,
+      "temperature": 0,
+      "enable_thinking": false
+    },
+    "version": "version: 1.2.0-dev (build 13704, commit 0fd7adf8e)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+    "args": [
+      "llama-server",
+      "-m",
+      "Spark-X2.6-1.7B-Q4_K_M.gguf",
+      "--alias",
+      "Spark-X2.6-1.7B-Q4_K_M",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "PORT",
+      "-t",
+      "8",
+      "-tb",
+      "8",
+      "-ngl",
+      "0",
+      "-c",
+      "4096",
+      "-np",
+      "1",
+      "--offline",
+      "--no-webui",
+      "--reasoning",
+      "off",
+      "--no-context-shift"
+    ],
+    "source": "675aad5f394fe6b90220af6ca060e8ae3c75e17e6d61ff51bfd9d2af0e6a3768"
+  },
+  "accounting": {
+    "calls": 33,
+    "prompt": 7532,
+    "cached": 5067,
+    "generated": 806,
+    "seconds": 142.991,
+    "extract": 136.808,
+    "peakMiB": 1444.9
+  },
+  "totalTokens": 8338,
+  "firstCalls": 24,
+  "firstTokens": {
+    "prompt_tokens": 5361,
+    "completion_tokens": 717
+  },
+  "additionalCalls": 9,
+  "additionalTokens": {
+    "prompt_tokens": 2171,
+    "completion_tokens": 89
+  },
+  "peakServerWorkingSetBytes": 1515085824,
+  "durationsMs": {
+    "startupMs": 1969,
+    "extractMs": 136808,
+    "deliverMs": 3824,
+    "totalMs": 142991
+  },
+  "initial": {
+    "held": 19,
+    "ready": 5,
+    "approved": 0
+  }
+}

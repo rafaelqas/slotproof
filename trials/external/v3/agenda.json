@@ -1,0 +1,1340 @@
+{
+  "sourceHash": "675aad5f394fe6b90220af6ca060e8ae3c75e17e6d61ff51bfd9d2af0e6a3768",
+  "rows": [
+    {
+      "id": 1,
+      "source": "2031-03-10, 09:00-10:30. Lin teaches Bookbinding at Loft 4. Boards and thread are provided.",
+      "lines": [
+        1,
+        1
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Bookbinding",
+        "room": "Loft 4",
+        "host": "Lin",
+        "bring": "",
+        "date": "2031-03-10",
+        "start": "09:00",
+        "end": "10:30"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          37,
+          48
+        ],
+        "room": [
+          52,
+          58
+        ],
+        "host": [
+          25,
+          28
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Bookbinding\",\"room\":\"Loft 4\",\"host\":\"Lin\",\"bring\":\"boards,thread\"}",
+      "changes": [
+        {
+          "key": "bring",
+          "before": "boards,thread",
+          "proposed": "",
+          "reason": "Spark · Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 1,
+          "key": "bring",
+          "question": "Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.",
+          "options": [
+            "PROVIDED",
+            "REQUIRED",
+            ""
+          ],
+          "request": "\"2031-03-10, 09:00-10:30. Lin teaches Bookbinding at Loft 4. Boards and thread are provided.\"\nRole clues: [[\"Organizer supplies\", \"provided\"]]\nItem responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it. Options: [\"PROVIDED\", \"REQUIRED\", \"\"]",
+          "id": "chatcmpl-rKGC5UGlFTyCiM4rgpGKMOG4gkD8f7Mz",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"PROVIDED\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 235,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 235,
+            "prompt_ms": 4980.515,
+            "prompt_per_token_ms": 21.19368085106383,
+            "prompt_per_second": 47.18387556306928,
+            "predicted_n": 8,
+            "predicted_ms": 680.99,
+            "predicted_per_token_ms": 97.28428571428572,
+            "predicted_per_second": 10.27915241046124
+          },
+          "seconds": 5.656
+        }
+      ],
+      "seconds": 7.484
+    },
+    {
+      "id": 2,
+      "source": "2031-03-10, 11:00-12:30. Oficina de Xilogravura com Caio no Galpão Sul. Traga avental.",
+      "lines": [
+        3,
+        3
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Xilogravura",
+        "room": "Galpão Sul",
+        "host": "Caio",
+        "bring": "avental",
+        "date": "2031-03-10",
+        "start": "11:00",
+        "end": "12:30"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          36,
+          47
+        ],
+        "room": [
+          60,
+          70
+        ],
+        "host": [
+          52,
+          56
+        ],
+        "bring": [
+          78,
+          85
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Xilogravura\",\"room\":\"Galpão Sul\",\"host\":\"Caio\",\"bring\":\"avental\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 4.547
+    },
+    {
+      "id": 3,
+      "source": "2031-03-11, 14:00-16:00. Watercolor Sketching with Noor in North Porch. Paper is supplied. Please bring a fine brush.",
+      "lines": [
+        5,
+        5
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Watercolor Sketching",
+        "room": "North Porch",
+        "host": "Noor",
+        "bring": "a fine brush",
+        "date": "2031-03-11",
+        "start": "14:00",
+        "end": "16:00"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          25,
+          45
+        ],
+        "room": [
+          59,
+          70
+        ],
+        "host": [
+          51,
+          55
+        ],
+        "bring": [
+          104,
+          116
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Watercolor Sketching with Noor\",\"room\":\"North Porch\",\"host\":\"Noor\",\"bring\":\"fine brush\"}",
+      "changes": [
+        {
+          "key": "title",
+          "before": "Watercolor Sketching with Noor",
+          "proposed": "Watercolor Sketching",
+          "reason": "Separate the quoted instructor",
+          "applied": true
+        },
+        {
+          "key": "bring",
+          "before": "fine brush",
+          "proposed": "a fine brush",
+          "reason": "Keep the requested noun phrase",
+          "applied": true
+        }
+      ],
+      "checks": [],
+      "seconds": 4.563
+    },
+    {
+      "id": 4,
+      "source": "2031-03-11, 16:30-18:00. Bia conduz Encadernação Japonesa na Sala Brisa. Cola fornecida; traga régua metálica.",
+      "lines": [
+        7,
+        7
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Encadernação Japonesa",
+        "room": "Sala Brisa",
+        "host": "Bia",
+        "bring": "régua metálica",
+        "date": "2031-03-11",
+        "start": "16:30",
+        "end": "18:00"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          36,
+          57
+        ],
+        "room": [
+          61,
+          71
+        ],
+        "host": [
+          25,
+          28
+        ],
+        "bring": [
+          95,
+          109
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Encadernação Japonesa\",\"room\":\"Sala Brisa\",\"host\":\"Bia\",\"bring\":\"cola fornecida, traga régua metálica\"}",
+      "changes": [
+        {
+          "key": "bring",
+          "before": "cola fornecida, traga régua metálica",
+          "proposed": "régua metálica",
+          "reason": "Spark · Which item does the attendee need to bring?",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 4,
+          "key": "bring",
+          "question": "Which item does the attendee need to bring?",
+          "options": [
+            "régua metálica",
+            ""
+          ],
+          "request": "\"2031-03-11, 16:30-18:00. Bia conduz Encadernação Japonesa na Sala Brisa. Cola fornecida; traga régua metálica.\"\nRole clues: [[\"Attendee instruction\", \"traga régua metálica\"], [\"Organizer supplies\", \"fornecida\"]]\nWhich item does the attendee need to bring? Options: [\"régua metálica\", \"\"]",
+          "id": "chatcmpl-cwui3BqFT0gLoXdlMyC1Yqoxl0U9NNed",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"régua metálica\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 253,
+            "total_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 117,
+            "prompt_ms": 2485.014,
+            "prompt_per_token_ms": 21.2394358974359,
+            "prompt_per_second": 47.0822297178205,
+            "predicted_n": 11,
+            "predicted_ms": 985.066,
+            "predicted_per_token_ms": 98.5066,
+            "predicted_per_second": 10.151604054956724
+          },
+          "seconds": 3.469
+        }
+      ],
+      "seconds": 5.797
+    },
+    {
+      "id": 5,
+      "source": "Update: Bookbinding on 2031-03-10 now runs 13:00-14:30 instead of 09:00-10:30 at Loft 4 with Lin.",
+      "lines": [
+        9,
+        9
+      ],
+      "status": "change",
+      "fields": {
+        "title": "Bookbinding",
+        "room": "Loft 4",
+        "host": "Lin",
+        "bring": "",
+        "date": "2031-03-10",
+        "start": "13:00",
+        "end": "14:30"
+      },
+      "flags": [
+        "Verify the revised time range",
+        "Check for an earlier version"
+      ],
+      "spans": {
+        "title": [
+          8,
+          19
+        ],
+        "room": [
+          81,
+          87
+        ],
+        "host": [
+          93,
+          96
+        ],
+        "slot": [
+          43,
+          54
+        ]
+      },
+      "raw": "{\"status\":\"change\",\"title\":\"Bookbinding\",\"room\":\"Loft 4\",\"host\":\"Lin\",\"bring\":\"\"}",
+      "changes": [
+        {
+          "key": "slot",
+          "before": "",
+          "proposed": "13:00-14:30",
+          "reason": "Spark · Current time range? Select the latest, never the superseded one.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 5,
+          "key": "slot",
+          "question": "Current time range? Select the latest, never the superseded one.",
+          "options": [
+            "13:00-14:30",
+            "09:00-10:30",
+            ""
+          ],
+          "request": "\"Update: Bookbinding on 2031-03-10 now runs 13:00-14:30 instead of 09:00-10:30 at Loft 4 with Lin.\"\nCurrent time range? Select the latest, never the superseded one. Options: [\"13:00-14:30\", \"09:00-10:30\", \"\"]",
+          "id": "chatcmpl-VjUBIuiDI7bvVSdwFgQd0f9FfgHz61NC",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"13:00-14:30\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 241,
+            "total_tokens": 257,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 105,
+            "prompt_ms": 2480.886,
+            "prompt_per_token_ms": 23.627485714285715,
+            "prompt_per_second": 42.3235892338463,
+            "predicted_n": 16,
+            "predicted_ms": 1441.4,
+            "predicted_per_token_ms": 96.09333333333333,
+            "predicted_per_second": 10.406549188289164
+          },
+          "seconds": 3.922
+        }
+      ],
+      "seconds": 3.75
+    },
+    {
+      "id": 6,
+      "source": "Atenção: Oficina de Xilogravura do dia 2031-03-10 (11:00-12:30, com Caio) saiu do Galpão Sul e passou para o Anexo Norte.",
+      "lines": [
+        11,
+        11
+      ],
+      "status": "change",
+      "fields": {
+        "title": "Xilogravura",
+        "room": "Anexo Norte",
+        "host": "Caio",
+        "bring": "",
+        "date": "2031-03-10",
+        "start": "11:00",
+        "end": "12:30"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          20,
+          31
+        ],
+        "room": [
+          109,
+          120
+        ],
+        "host": [
+          68,
+          72
+        ]
+      },
+      "raw": "{\"status\":\"change\",\"title\":\"Xilogravura\",\"room\":\"\",\"host\":\"Caio\",\"bring\":\"\"}",
+      "changes": [
+        {
+          "key": "room",
+          "before": "",
+          "proposed": "Anexo Norte",
+          "reason": "Spark · Venue? Select the latest, never the superseded one.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 6,
+          "key": "room",
+          "question": "Venue? Select the latest, never the superseded one.",
+          "options": [
+            "Anexo Norte",
+            ""
+          ],
+          "request": "\"Atenção: Oficina de Xilogravura do dia 2031-03-10 (11:00-12:30, com Caio) saiu do Galpão Sul e passou para o Anexo Norte.\"\nVenue? Select the latest, never the superseded one. Options: [\"Anexo Norte\", \"\"]",
+          "id": "chatcmpl-3Ajuvbtb0ijNsiXcPfySTKEDFlohHDQp",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"Anexo Norte\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 227,
+            "total_tokens": 236,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 91,
+            "prompt_ms": 2130.748,
+            "prompt_per_token_ms": 23.414813186813188,
+            "prompt_per_second": 42.70800676569918,
+            "predicted_n": 9,
+            "predicted_ms": 773.16,
+            "predicted_per_token_ms": 96.645,
+            "predicted_per_second": 10.347146774276993
+          },
+          "seconds": 2.922
+        }
+      ],
+      "seconds": 3.828
+    },
+    {
+      "id": 7,
+      "source": "2031-03-12, 10:00-11:30. Clay Glazing in Kiln Room with Omar is cancelled. We will reschedule it next month.",
+      "lines": [
+        13,
+        13
+      ],
+      "status": "change",
+      "fields": {
+        "title": "Clay Glazing",
+        "room": "Kiln Room",
+        "host": "Omar",
+        "bring": "",
+        "date": "2031-03-12",
+        "start": "10:00",
+        "end": "11:30"
+      },
+      "flags": [
+        "Check withdrawal language"
+      ],
+      "spans": {
+        "title": [
+          25,
+          37
+        ],
+        "room": [
+          41,
+          50
+        ],
+        "host": [
+          56,
+          60
+        ]
+      },
+      "raw": "{\"status\":\"change\",\"title\":\"Clay Glazing\",\"room\":\"Kiln Room\",\"host\":\"Omar\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 3.718
+    },
+    {
+      "id": 8,
+      "source": "Cancelada a sessão de Desenho Urbano marcada para 2031-03-12, das 15:00 às 17:00, na Varanda Oeste com Rui.",
+      "lines": [
+        15,
+        15
+      ],
+      "status": "cancelled",
+      "fields": {
+        "title": "Desenho Urbano",
+        "room": "Varanda Oeste",
+        "host": "Rui",
+        "bring": "",
+        "date": "2031-03-12",
+        "start": "15:00",
+        "end": "17:00"
+      },
+      "flags": [
+        "Check withdrawal language"
+      ],
+      "spans": {
+        "title": [
+          22,
+          36
+        ],
+        "room": [
+          85,
+          98
+        ],
+        "host": [
+          103,
+          106
+        ]
+      },
+      "raw": "{\"status\":\"cancelled\",\"title\":\"Desenho Urbano\",\"room\":\"Varanda Oeste\",\"host\":\"Rui\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 4.375
+    },
+    {
+      "id": 9,
+      "source": "We may run Zine Layout on 2031-03-13 in Annex B with Tessa, either 10:00-11:30 or 14:00-15:30. Not confirmed yet.",
+      "lines": [
+        17,
+        17
+      ],
+      "status": "tentative",
+      "fields": {
+        "title": "Zine Layout",
+        "room": "Annex B",
+        "host": "Tessa",
+        "bring": "",
+        "date": "2031-03-13",
+        "start": "",
+        "end": ""
+      },
+      "flags": [
+        "Multiple time options"
+      ],
+      "spans": {
+        "title": [
+          11,
+          22
+        ],
+        "room": [
+          40,
+          47
+        ],
+        "host": [
+          53,
+          58
+        ]
+      },
+      "raw": "{\"status\":\"tentative\",\"title\":\"Zine Layout\",\"room\":\"\",\"host\":\"Tessa\",\"bring\":\"\"}",
+      "changes": [
+        {
+          "key": "room",
+          "before": "",
+          "proposed": "Annex B",
+          "reason": "Spark · Venue? Select the latest, never the superseded one.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 9,
+          "key": "room",
+          "question": "Venue? Select the latest, never the superseded one.",
+          "options": [
+            "Annex B",
+            ""
+          ],
+          "request": "\"We may run Zine Layout on 2031-03-13 in Annex B with Tessa, either 10:00-11:30 or 14:00-15:30. Not confirmed yet.\"\nVenue? Select the latest, never the superseded one. Options: [\"Annex B\", \"\"]",
+          "id": "chatcmpl-cbnLIksYZ8zLx8cezcHMKRc9iWcTGeOJ",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"Annex B\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 223,
+            "total_tokens": 231,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 87,
+            "prompt_ms": 2105.87,
+            "prompt_per_token_ms": 24.205402298850572,
+            "prompt_per_second": 41.31309150137473,
+            "predicted_n": 8,
+            "predicted_ms": 706.813,
+            "predicted_per_token_ms": 100.97328571428571,
+            "predicted_per_second": 9.903609582732633
+          },
+          "seconds": 2.812
+        }
+      ],
+      "seconds": 3.938
+    },
+    {
+      "id": 10,
+      "source": "Talvez haja Fotografia Analógica em 2031-03-13 no Laboratório 2, horário ainda a definir.",
+      "lines": [
+        19,
+        19
+      ],
+      "status": "tentative",
+      "fields": {
+        "title": "Fotografia Analógica",
+        "room": "Laboratório 2",
+        "host": "",
+        "bring": "",
+        "date": "2031-03-13",
+        "start": "",
+        "end": ""
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          12,
+          32
+        ],
+        "room": [
+          50,
+          63
+        ]
+      },
+      "raw": "{\"status\":\"tentative\",\"title\":\"Fotografia Analógica\",\"room\":\"Laboratório 2\",\"host\":\"\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 4.266
+    },
+    {
+      "id": 11,
+      "source": "Reminder: doors unlock at 08:30 and free coffee is available near reception before sessions begin.",
+      "lines": [
+        21,
+        21
+      ],
+      "status": "tentative",
+      "fields": {
+        "title": "",
+        "room": "",
+        "host": "",
+        "bring": "",
+        "date": "",
+        "start": "08:30",
+        "end": ""
+      },
+      "flags": [],
+      "spans": {},
+      "raw": "{\"status\":\"tentative\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 2.718
+    },
+    {
+      "id": 12,
+      "source": "Aviso geral: o estacionamento interno estará em manutenção durante todo o fim de semana.",
+      "lines": [
+        23,
+        23
+      ],
+      "status": "other",
+      "fields": {
+        "title": "",
+        "room": "",
+        "host": "",
+        "bring": "",
+        "date": "",
+        "start": "",
+        "end": ""
+      },
+      "flags": [],
+      "spans": {},
+      "raw": "{\"status\":\"other\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 2.563
+    },
+    {
+      "id": 13,
+      "source": "2031-03-14, 09:30-11:00. Mosaic Cutting hosted by Diego at Courtyard Shed.",
+      "lines": [
+        25,
+        25
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Mosaic Cutting",
+        "room": "Courtyard Shed",
+        "host": "Diego",
+        "bring": "",
+        "date": "2031-03-14",
+        "start": "09:30",
+        "end": "11:00"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          25,
+          39
+        ],
+        "room": [
+          59,
+          73
+        ],
+        "host": [
+          50,
+          55
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Mosaic Cutting\",\"room\":\"Courtyard Shed\",\"host\":\"Diego\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 4.015
+    },
+    {
+      "id": 14,
+      "source": "2031-03-14, 14:00-15:30. Serigrafia Básica no Ateliê Claro com Helena. Traga uma camiseta lisa.",
+      "lines": [
+        27,
+        27
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Serigrafia Básica",
+        "room": "Ateliê Claro",
+        "host": "Helena",
+        "bring": "uma camiseta lisa",
+        "date": "2031-03-14",
+        "start": "14:00",
+        "end": "15:30"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          25,
+          42
+        ],
+        "room": [
+          46,
+          58
+        ],
+        "host": [
+          63,
+          69
+        ],
+        "bring": [
+          77,
+          94
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Serigrafia Básica\",\"room\":\"Ateliê Claro\",\"host\":\"Helena\",\"bring\":\"camiseta lisa\"}",
+      "changes": [
+        {
+          "key": "bring",
+          "before": "camiseta lisa",
+          "proposed": "uma camiseta lisa",
+          "reason": "Keep the requested noun phrase",
+          "applied": true
+        }
+      ],
+      "checks": [],
+      "seconds": 4.844
+    },
+    {
+      "id": 15,
+      "source": "Correction for the session above: move it to Patio Room, same date and time.",
+      "lines": [
+        29,
+        29
+      ],
+      "status": "change",
+      "fields": {
+        "title": "",
+        "room": "Patio Room",
+        "host": "",
+        "bring": "",
+        "date": "",
+        "start": "",
+        "end": ""
+      },
+      "flags": [
+        "Unsupported title",
+        "Check for an earlier version"
+      ],
+      "spans": {
+        "room": [
+          45,
+          55
+        ]
+      },
+      "raw": "{\"status\":\"change\",\"title\":\"workshop\",\"room\":\"Patio Room\",\"host\":\"\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 2.985
+    },
+    {
+      "id": 16,
+      "source": "Não cancelem a reserva das mesas; apenas reorganizem as cadeiras antes de sair.",
+      "lines": [
+        31,
+        31
+      ],
+      "status": "other",
+      "fields": {
+        "title": "",
+        "room": "",
+        "host": "",
+        "bring": "",
+        "date": "",
+        "start": "",
+        "end": ""
+      },
+      "flags": [
+        "Check withdrawal language"
+      ],
+      "spans": {},
+      "raw": "{\"status\":\"other\",\"title\":\"\",\"room\":\"\",\"host\":\"\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 2.515
+    },
+    {
+      "id": 17,
+      "source": "2031-03-15, 13:00-14:30. Letterpress Demo with Priya in Press Bay. Ink and rollers are supplied; no need to bring anything.",
+      "lines": [
+        33,
+        33
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Letterpress Demo",
+        "room": "Press Bay",
+        "host": "Priya",
+        "bring": "",
+        "date": "2031-03-15",
+        "start": "13:00",
+        "end": "14:30"
+      },
+      "flags": [
+        "Check negative material instruction"
+      ],
+      "spans": {
+        "title": [
+          25,
+          41
+        ],
+        "room": [
+          56,
+          65
+        ],
+        "host": [
+          47,
+          52
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Letterpress Demo\",\"room\":\"Press Bay\",\"host\":\"Priya\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 3.922
+    },
+    {
+      "id": 18,
+      "source": "2031-03-15, 16:00-17:30. Origami Modular na Sala Pinho com Yuri. Papéis e dobradeiras fornecidos pela organização.",
+      "lines": [
+        35,
+        35
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Origami Modular na Sala Pinho",
+        "room": "Sala Pinho",
+        "host": "Yuri",
+        "bring": "",
+        "date": "2031-03-15",
+        "start": "16:00",
+        "end": "17:30"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          25,
+          54
+        ],
+        "room": [
+          44,
+          54
+        ],
+        "host": [
+          59,
+          63
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Origami Modular na Sala Pinho\",\"room\":\"Sala Pinho\",\"host\":\"Yuri\",\"bring\":\"Papéis e dobradeiras\"}",
+      "changes": [
+        {
+          "key": "bring",
+          "before": "Papéis e dobradeiras",
+          "proposed": "",
+          "reason": "Spark · Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 18,
+          "key": "bring",
+          "question": "Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.",
+          "options": [
+            "PROVIDED",
+            "REQUIRED",
+            ""
+          ],
+          "request": "\"2031-03-15, 16:00-17:30. Origami Modular na Sala Pinho com Yuri. Papéis e dobradeiras fornecidos pela organização.\"\nRole clues: [[\"Organizer supplies\", \"fornecidos\"]]\nItem responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it. Options: [\"PROVIDED\", \"REQUIRED\", \"\"]",
+          "id": "chatcmpl-XyFUN8bg1gkMBY7mXrihoYgGQlOrQfeH",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"PROVIDED\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 246,
+            "total_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 110,
+            "prompt_ms": 2431.587,
+            "prompt_per_token_ms": 22.105336363636365,
+            "prompt_per_second": 45.23794542412013,
+            "predicted_n": 8,
+            "predicted_ms": 697.425,
+            "predicted_per_token_ms": 99.63214285714285,
+            "predicted_per_second": 10.036921532781303
+          },
+          "seconds": 3.156
+        }
+      ],
+      "seconds": 5.813
+    },
+    {
+      "id": 19,
+      "source": "Schedule change for Mosaic Cutting on 2031-03-14: instead of 09:30-11:00, it runs 15:00-16:30 at Courtyard Shed with Maya.",
+      "lines": [
+        37,
+        37
+      ],
+      "status": "change",
+      "fields": {
+        "title": "Mosaic Cutting",
+        "room": "Courtyard Shed",
+        "host": "Maya",
+        "bring": "",
+        "date": "2031-03-14",
+        "start": "15:00",
+        "end": "16:30"
+      },
+      "flags": [
+        "Verify the revised time range",
+        "Check for an earlier version"
+      ],
+      "spans": {
+        "title": [
+          20,
+          34
+        ],
+        "room": [
+          97,
+          111
+        ],
+        "host": [
+          117,
+          121
+        ],
+        "slot": [
+          82,
+          93
+        ]
+      },
+      "raw": "{\"status\":\"change\",\"title\":\"Mosaic Cutting\",\"room\":\"Courtyard Shed\",\"host\":\"Maya\",\"bring\":\"\"}",
+      "changes": [
+        {
+          "key": "slot",
+          "before": "",
+          "proposed": "15:00-16:30",
+          "reason": "Spark · Current time range? Select the latest, never the superseded one.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 19,
+          "key": "slot",
+          "question": "Current time range? Select the latest, never the superseded one.",
+          "options": [
+            "09:30-11:00",
+            "15:00-16:30",
+            ""
+          ],
+          "request": "\"Schedule change for Mosaic Cutting on 2031-03-14: instead of 09:30-11:00, it runs 15:00-16:30 at Courtyard Shed with Maya.\"\nCurrent time range? Select the latest, never the superseded one. Options: [\"09:30-11:00\", \"15:00-16:30\", \"\"]",
+          "id": "chatcmpl-dq2sxfrjt9hLl03ONs5UWCbhYETHsOLH",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"15:00-16:30\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 246,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 110,
+            "prompt_ms": 2491.597,
+            "prompt_per_token_ms": 22.65088181818182,
+            "prompt_per_second": 44.14839157375771,
+            "predicted_n": 16,
+            "predicted_ms": 1392.247,
+            "predicted_per_token_ms": 92.81646666666667,
+            "predicted_per_second": 10.773950311977687
+          },
+          "seconds": 3.891
+        }
+      ],
+      "seconds": 4.484
+    },
+    {
+      "id": 20,
+      "source": "Alteração: Serigrafia Básica em 2031-03-14 passa para 16:00-17:30 (antes 14:00-15:30) no Ateliê Claro com Helena.",
+      "lines": [
+        39,
+        39
+      ],
+      "status": "change",
+      "fields": {
+        "title": "Serigrafia Básica",
+        "room": "Ateliê Claro",
+        "host": "Helena",
+        "bring": "",
+        "date": "2031-03-14",
+        "start": "",
+        "end": ""
+      },
+      "flags": [
+        "Multiple time options",
+        "Check for an earlier version"
+      ],
+      "spans": {
+        "title": [
+          11,
+          28
+        ],
+        "room": [
+          89,
+          101
+        ],
+        "host": [
+          106,
+          112
+        ]
+      },
+      "raw": "{\"status\":\"change\",\"title\":\"Serigrafia Básica\",\"room\":\"Ateliê Claro\",\"host\":\"Helena\",\"bring\":\"\"}",
+      "changes": [],
+      "checks": [],
+      "seconds": 4.672
+    },
+    {
+      "id": 21,
+      "source": "2031-03-16, starting at 10:00. Cyanotype Walk led by Ken at Garden Gate. Bring a cap.",
+      "lines": [
+        41,
+        41
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Cyanotype Walk",
+        "room": "Garden Gate",
+        "host": "Ken",
+        "bring": "a cap",
+        "date": "2031-03-16",
+        "start": "10:00",
+        "end": ""
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          31,
+          45
+        ],
+        "room": [
+          60,
+          71
+        ],
+        "host": [
+          53,
+          56
+        ],
+        "bring": [
+          79,
+          84
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Cyanotype Walk\",\"room\":\"Garden Gate\",\"host\":\"Ken\",\"bring\":\"cap\"}",
+      "changes": [
+        {
+          "key": "bring",
+          "before": "cap",
+          "proposed": "a cap",
+          "reason": "Keep the requested noun phrase",
+          "applied": true
+        }
+      ],
+      "checks": [],
+      "seconds": 3.89
+    },
+    {
+      "id": 22,
+      "source": "Estamos avaliando se cancelamos a oficina de Marcenaria Leve de 2031-03-16 no Barracão 3; aguardem confirmação.",
+      "lines": [
+        43,
+        43
+      ],
+      "status": "tentative",
+      "fields": {
+        "title": "oficina de Marcenaria Leve de 2031-03-16",
+        "room": "Barracão 3",
+        "host": "",
+        "bring": "",
+        "date": "2031-03-16",
+        "start": "",
+        "end": ""
+      },
+      "flags": [
+        "Unresolved field check",
+        "Check withdrawal language"
+      ],
+      "spans": {
+        "title": [
+          34,
+          74
+        ],
+        "room": [
+          78,
+          88
+        ]
+      },
+      "raw": "{\"status\":\"tentative\",\"title\":\"Oficina de Marcenaria Leve de 2031-03-16\",\"room\":\"Barracão 3\",\"host\":\"\",\"bring\":\"\"}",
+      "changes": [
+        {
+          "key": "bring",
+          "before": "",
+          "proposed": "",
+          "reason": "Spark · Which item does the attendee need to bring?",
+          "applied": false
+        },
+        {
+          "key": "title",
+          "before": "Oficina de Marcenaria Leve de 2031-03-16",
+          "proposed": "oficina de Marcenaria Leve de 2031-03-16",
+          "reason": "Match the original wording",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 22,
+          "key": "bring",
+          "question": "Which item does the attendee need to bring?",
+          "options": [
+            "de 2031-03-16 no Barracão 3",
+            ""
+          ],
+          "request": "\"Estamos avaliando se cancelamos a oficina de Marcenaria Leve de 2031-03-16 no Barracão 3; aguardem confirmação.\"\nRole clues: [[\"Attendee instruction\", \"Leve de 2031-03-16 no Barracão 3\"]]\nWhich item does the attendee need to bring? Options: [\"de 2031-03-16 no Barracão 3\", \"\"]",
+          "id": "chatcmpl-XVIPmleJgwbAw5YXyQknspwGhh85PWJo",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 5,
+            "prompt_tokens": 257,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 121,
+            "prompt_ms": 2667.668,
+            "prompt_per_token_ms": 22.046842975206612,
+            "prompt_per_second": 45.35796808298484,
+            "predicted_n": 5,
+            "predicted_ms": 408.833,
+            "predicted_per_token_ms": 102.20825,
+            "predicted_per_second": 9.783946012185904
+          },
+          "seconds": 3.093
+        }
+      ],
+      "seconds": 5.5
+    },
+    {
+      "id": 23,
+      "source": "2031-03-17, 14:00-15:30. Paper Casting with Eva in Studio North. Bring a towel.",
+      "lines": [
+        45,
+        45
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Paper Casting",
+        "room": "Studio North",
+        "host": "Eva",
+        "bring": "a towel",
+        "date": "2031-03-17",
+        "start": "14:00",
+        "end": "15:30"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          25,
+          38
+        ],
+        "room": [
+          51,
+          63
+        ],
+        "host": [
+          44,
+          47
+        ],
+        "bring": [
+          71,
+          78
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Paper Casting with Eva\",\"room\":\"Studio North\",\"host\":\"Eva\",\"bring\":\"towel\"}",
+      "changes": [
+        {
+          "key": "title",
+          "before": "Paper Casting with Eva",
+          "proposed": "Paper Casting",
+          "reason": "Separate the quoted instructor",
+          "applied": true
+        },
+        {
+          "key": "bring",
+          "before": "towel",
+          "proposed": "a towel",
+          "reason": "Keep the requested noun phrase",
+          "applied": true
+        }
+      ],
+      "checks": [],
+      "seconds": 3.782
+    },
+    {
+      "id": 24,
+      "source": "2031-03-17, 18:00-19:30. Cerâmica em Placas no Pátio Azul com Léo. Argila incluída.",
+      "lines": [
+        47,
+        47
+      ],
+      "status": "confirmed",
+      "fields": {
+        "title": "Cerâmica em Placas",
+        "room": "Pátio Azul",
+        "host": "Léo",
+        "bring": "",
+        "date": "2031-03-17",
+        "start": "18:00",
+        "end": "19:30"
+      },
+      "flags": [],
+      "spans": {
+        "title": [
+          25,
+          43
+        ],
+        "room": [
+          47,
+          57
+        ],
+        "host": [
+          62,
+          65
+        ]
+      },
+      "raw": "{\"status\":\"confirmed\",\"title\":\"Cerâmica em Placas\",\"room\":\"Pátio Azul\",\"host\":\"Léo\",\"bring\":\"Argila\"}",
+      "changes": [
+        {
+          "key": "bring",
+          "before": "Argila",
+          "proposed": "",
+          "reason": "Spark · Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.",
+          "applied": true
+        }
+      ],
+      "checks": [
+        {
+          "notice": 24,
+          "key": "bring",
+          "question": "Item responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it.",
+          "options": [
+            "PROVIDED",
+            "REQUIRED",
+            ""
+          ],
+          "request": "\"2031-03-17, 18:00-19:30. Cerâmica em Placas no Pátio Azul com Léo. Argila incluída.\"\nRole clues: [[\"Organizer supplies\", \"incluída\"]]\nItem responsibility? PROVIDED = organizer supplies it. REQUIRED = participant must bring it. Options: [\"PROVIDED\", \"REQUIRED\", \"\"]",
+          "id": "chatcmpl-uQ4O3dhc9Qqh6ZYgEnyqfFoTe7TzSVzt",
+          "model": "Spark-X2.6-1.7B-Q4_K_M",
+          "raw": "{\"answer\":\"PROVIDED\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 8,
+            "prompt_tokens": 243,
+            "total_tokens": 251,
+            "prompt_tokens_details": {
+              "cached_tokens": 136
+            }
+          },
+          "timings": {
+            "cache_n": 136,
+            "prompt_n": 107,
+            "prompt_ms": 2521.242,
+            "prompt_per_token_ms": 23.563009345794395,
+            "prompt_per_second": 42.43940089844608,
+            "predicted_n": 8,
+            "predicted_ms": 687.617,
+            "predicted_per_token_ms": 98.231,
+            "predicted_per_second": 10.18008571632173
+          },
+          "seconds": 3.219
+        }
+      ],
+      "seconds": 4.781
+    }
+  ]
+}

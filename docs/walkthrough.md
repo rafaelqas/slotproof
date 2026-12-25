@@ -2,6 +2,8 @@
 
 A print shop coordinator normally copies messages into a calendar, then tries to remember which poster is obsolete. In this synthetic Saturday bulletin the original Paper Fold overlaps another class for 20 minutes. The update also overlaps its own old slot for five minutes. Before running we required three specific sessions, no obsolete slot and explicit evidence for any recovered field. [Pre-run protocol](protocol.md) · [Source](../trials/advanced/tour/studio/source.txt)
 
+This seven-notice demonstration shows a scripted review. In the separate [blind evaluation](independent.md), 3.0 matched eight fields on 16/24 notices before review. A wrong title could still pass the desk checks.
+
 ### Three decisions behind a reminder
 
 Open the [interactive tour](../index.html) to switch between three captured examples. All three come from synthetic development bulletins. No person has edited the fields in these images.

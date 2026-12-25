@@ -31,11 +31,17 @@ button:focus-visible{outline:3px solid #bf6021}
 article h3{margin-bottom:0;font:normal 30px Georgia,serif}
 article p{margin-top:8px}
 @media print{.tabs{display:none}article[hidden]{display:block}}
+.study{border-top:2px solid #12342e;padding-top:28px}
+.study table{border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;width:100%;max-width:760px}
+.study td,.study th{padding:10px 6px;border-bottom:1px solid #bdcdbe}
+.study th:last-child,.study td:last-child{background:#e4edce}
+.study td:first-child{width:55%}
+@media(max-width:560px){.study table{font-size:15px}.study td:first-child{width:47%}}
 </style>
 </head>
 <body>
 <header>
-<strong>SlotProof</strong> &nbsp; / &nbsp; HER Hack-Astron #10
+<strong>SlotProof 3.0</strong> &nbsp; / &nbsp; HER Hack-Astron #10
 <h1>Which Paper Fold belongs<br>on Saturday’s calendar?</h1>
 <p>Jo appears on two announcements for the same class. A volunteer needs the current room, the right time and a printable schedule. Explore three common questions and the six-step local run below, then try the review yourself.</p>
 <nav><a href="trials/advanced/tour/studio/review.html">Open review desk →</a>
@@ -77,6 +83,15 @@ article p{margin-top:8px}
 <section><small>06 &nbsp; Verification</small><h2>What survived the export?</h2>
 <p>A separate Python parser reopens the downloaded calendar. The <a href="trials/advanced/tour/exports/verification.txt">check</a> includes the correct time, room, instructor and materials for all three events.</p>
 <img src="trials/advanced/tour/images/06-verification.png" alt="Independent reader passes three events with no extras."></section>
+<section class="study"><small>Independent check · 24 new notices</small>
+<h2>Four more notices were correct on the first handoff</h2>
+<p>Gemini checked the proposals before anyone edited them. The same local Spark model ran on both versions. SlotProof 3.0 asked nine focused follow-up questions across the bulletin, up from three.</p>
+<table aria-label="Original independent results"><thead><tr><th scope="col">Primary check</th><th scope="col">2.1</th><th scope="col">3.0</th></tr></thead>
+<tbody><tr><td>All eight fields correct</td><td>12/24</td><td><strong>16/24</strong></td></tr>
+<tr><td>Exact calendar entries</td><td>3/6</td><td>4/6</td></tr>
+<tr><td>Batch time</td><td>128.8 s</td><td>143.0 s</td></tr></tbody></table>
+<p><strong>Why keep the reviewer?</strong> Open <a href="trials/external/v3/review.html">notice 18 in the external desk</a>. The model recognized that supplies were provided. The title still includes the room, and Approve is available. Check both fields before accepting.</p>
+<p>The two familiar development bulletins gave 28/46 and 45/46 complete notices. A separate sensitivity analysis of the external answer key gave 15/24 and 19/24. See the <a href="docs/independent.md">original results and limitations</a> before comparing these figures.</p></section>
 <section><small>Explore the evidence</small><h2>Check the original before approving</h2>
 <p>Open the <a href="trials/advanced/tour/oficinas/review.html">Portuguese bulletin</a> and compare notices 6 and 7. Does “Foto” refer to “Fotografia”? SlotProof surfaces both sources and leaves that decision to you. The <a href="trials/advanced/scores.md">development tables</a> report errors, omissions and export checks separately.</p></section>
 </main>

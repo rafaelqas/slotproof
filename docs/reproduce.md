@@ -1,10 +1,12 @@
 # Reproduce and audit
 
-The current product is on advanced-harness. The previous release stays on harness-engineering at 8d59d6a, also tagged slotproof-v2.1-candidate. The V1 evidence remains in evidence/. The [latest measurements](../trials/advanced/scores.md) use a [frozen host](../lab/frozen.json). The [external handoff](external.md) keeps answers with the evaluator.
+The publication branch main and advanced-harness both present 3.0 at release. The [external artifacts](external-evidence.md) can be checked without running a model. The previous release stays on harness-engineering at 8d59d6a, also tagged slotproof-v2.1-candidate. The V1 evidence remains in evidence/. The [development measurements](../trials/advanced/scores.md) use a [frozen host](../lab/frozen.json). The [external handoff](external.md) keeps answers with the evaluator.
+
+The repository preserves V1 on legacy-v1 and its original tag. The original bundle utility in tools/bundle.py describes the older delivery layout where main pointed at V1. Use the [publication checks](external-evidence.md) for this tree. The sections about the old bundles below apply only to their respective historical checkouts.
 
 ## Run the current product and development study
 
-For the tour, extract the ZIP and open index.html in Chrome or Edge. For new inference, follow [installation](../README.md) in the extracted directory. For historical runs use the bundle instead, with `git clone SlotProof-v3.bundle SlotProof` and `Set-Location SlotProof` before installation. The scripts require Windows x64, PowerShell 7, Git, Node.js 24.17, uv, curl.exe and Chrome. For Edge set `$env:BROWSER_CHANNEL='msedge'`. Use the same CPU runtime and Python 3.12.10 to compare with the archived matched runs. The stage command needs a local NTFS volume, junctions and a hard link to the verified model.
+For the tour, extract the ZIP and open index.html in Chrome or Edge. For new inference, follow [installation](../README.md) in the extracted directory. For historical runs use a full clone instead, with `git clone https://github.com/rafaelqas/slotproof.git SlotProof` and `Set-Location SlotProof` before installation. The scripts require Windows x64, PowerShell 7, Git, Node.js 24.17, uv, curl.exe and Chrome. For Edge set `$env:BROWSER_CHANNEL='msedge'`. Use the same CPU runtime and Python 3.12.10 to compare with the archived matched runs. The stage command needs a local NTFS volume, junctions and a hard link to the verified model.
 
 ```powershell
 node run.mjs examples/studio.txt runs/tour/studio

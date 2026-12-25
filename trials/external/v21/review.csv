@@ -1,0 +1,25 @@
+﻿notice,lines,spark_status,title,room,host,bring,date,start,end,source_alerts,source
+1,1-1,confirmed,Bookbinding,Loft 4,Lin,,2031-03-10,09:00,10:30,Unsupported bring,"2031-03-10, 09:00-10:30. Lin teaches Bookbinding at Loft 4. Boards and thread are provided."
+2,3-3,confirmed,Xilogravura,Galpão Sul,Caio,avental,2031-03-10,11:00,12:30,,"2031-03-10, 11:00-12:30. Oficina de Xilogravura com Caio no Galpão Sul. Traga avental."
+3,5-5,confirmed,Watercolor Sketching,North Porch,Noor,a fine brush,2031-03-11,14:00,16:00,,"2031-03-11, 14:00-16:00. Watercolor Sketching with Noor in North Porch. Paper is supplied. Please bring a fine brush."
+4,7-7,confirmed,Encadernação Japonesa,Sala Brisa,Bia,,2031-03-11,16:30,18:00,Unsupported bring,"2031-03-11, 16:30-18:00. Bia conduz Encadernação Japonesa na Sala Brisa. Cola fornecida; traga régua metálica."
+5,9-9,change,Bookbinding,Loft 4,Lin,,2031-03-10,,,Multiple time options | Check for an earlier version,Update: Bookbinding on 2031-03-10 now runs 13:00-14:30 instead of 09:00-10:30 at Loft 4 with Lin.
+6,11-11,change,Xilogravura,Anexo Norte,Caio,,2031-03-10,11:00,12:30,,"Atenção: Oficina de Xilogravura do dia 2031-03-10 (11:00-12:30, com Caio) saiu do Galpão Sul e passou para o Anexo Norte."
+7,13-13,change,Clay Glazing,Kiln Room,Omar,,2031-03-12,10:00,11:30,Check withdrawal language,"2031-03-12, 10:00-11:30. Clay Glazing in Kiln Room with Omar is cancelled. We will reschedule it next month."
+8,15-15,cancelled,Desenho Urbano,Varanda Oeste,Rui,,2031-03-12,15:00,17:00,Check withdrawal language,"Cancelada a sessão de Desenho Urbano marcada para 2031-03-12, das 15:00 às 17:00, na Varanda Oeste com Rui."
+9,17-17,tentative,Zine Layout,Annex B,Tessa,,2031-03-13,,,Multiple time options,"We may run Zine Layout on 2031-03-13 in Annex B with Tessa, either 10:00-11:30 or 14:00-15:30. Not confirmed yet."
+10,19-19,tentative,Fotografia Analógica,Laboratório 2,,,2031-03-13,,,,"Talvez haja Fotografia Analógica em 2031-03-13 no Laboratório 2, horário ainda a definir."
+11,21-21,other,,,,,,08:30,,,Reminder: doors unlock at 08:30 and free coffee is available near reception before sessions begin.
+12,23-23,other,,,,,,,,,Aviso geral: o estacionamento interno estará em manutenção durante todo o fim de semana.
+13,25-25,confirmed,Mosaic Cutting,Courtyard Shed,Diego,,2031-03-14,09:30,11:00,,"2031-03-14, 09:30-11:00. Mosaic Cutting hosted by Diego at Courtyard Shed."
+14,27-27,confirmed,Serigrafia Básica,Ateliê Claro,Helena,uma camiseta lisa,2031-03-14,14:00,15:30,,"2031-03-14, 14:00-15:30. Serigrafia Básica no Ateliê Claro com Helena. Traga uma camiseta lisa."
+15,29-29,change,,Patio Room,,,,,,Unsupported title | Check for an earlier version,"Correction for the session above: move it to Patio Room, same date and time."
+16,31-31,other,,,,,,,,Check withdrawal language,Não cancelem a reserva das mesas; apenas reorganizem as cadeiras antes de sair.
+17,33-33,confirmed,Letterpress Demo,Press Bay,Priya,,2031-03-15,13:00,14:30,,"2031-03-15, 13:00-14:30. Letterpress Demo with Priya in Press Bay. Ink and rollers are supplied; no need to bring anything."
+18,35-35,confirmed,Origami Modular na Sala Pinho,Sala Pinho,Yuri,Papéis e dobradeiras,2031-03-15,16:00,17:30,,"2031-03-15, 16:00-17:30. Origami Modular na Sala Pinho com Yuri. Papéis e dobradeiras fornecidos pela organização."
+19,37-37,change,Mosaic Cutting,Courtyard Shed,Maya,,2031-03-14,,,Multiple time options | Check for an earlier version,"Schedule change for Mosaic Cutting on 2031-03-14: instead of 09:30-11:00, it runs 15:00-16:30 at Courtyard Shed with Maya."
+20,39-39,change,Serigrafia Básica,Ateliê Claro,Helena,,2031-03-14,,,Multiple time options | Check for an earlier version,Alteração: Serigrafia Básica em 2031-03-14 passa para 16:00-17:30 (antes 14:00-15:30) no Ateliê Claro com Helena.
+21,41-41,confirmed,Cyanotype Walk,Garden Gate,Ken,a cap,2031-03-16,10:00,,,"2031-03-16, starting at 10:00. Cyanotype Walk led by Ken at Garden Gate. Bring a cap."
+22,43-43,tentative,oficina de Marcenaria Leve de 2031-03-16,Barracão 3,,,2031-03-16,,,Check withdrawal language,Estamos avaliando se cancelamos a oficina de Marcenaria Leve de 2031-03-16 no Barracão 3; aguardem confirmação.
+23,45-45,confirmed,Paper Casting,Studio North,Eva,a towel,2031-03-17,14:00,15:30,,"2031-03-17, 14:00-15:30. Paper Casting with Eva in Studio North. Bring a towel."
+24,47-47,confirmed,Cerâmica em Placas,Pátio Azul,Léo,Argila,2031-03-17,18:00,19:30,,"2031-03-17, 18:00-19:30. Cerâmica em Placas no Pátio Azul com Léo. Argila incluída."

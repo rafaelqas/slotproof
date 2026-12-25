@@ -1,0 +1,145 @@
+{
+  "count": 24,
+  "ready": [
+    3,
+    17,
+    23,
+    24
+  ],
+  "held": [
+    [
+      1,
+      "Competing notice · #5 · Record a verification note"
+    ],
+    [
+      2,
+      "Competing notice · #6 · Host overlap · #6"
+    ],
+    [
+      4,
+      "Record a verification note"
+    ],
+    [
+      5,
+      "Check start and end · Competing notice · #1 · Record a verification note"
+    ],
+    [
+      6,
+      "Competing notice · #2 · Host overlap · #2 · Possible revision · #7 · Record a verification note"
+    ],
+    [
+      7,
+      "Possible revision · #6 · Record a verification note"
+    ],
+    [
+      8,
+      "Excluded from scheduling by Spark status · Record a verification note"
+    ],
+    [
+      9,
+      "Check start and end · Record a verification note"
+    ],
+    [
+      10,
+      "Missing host · Check start and end · Record a verification note"
+    ],
+    [
+      11,
+      "Excluded from scheduling by Spark status · Missing title · Missing room · Missing host · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      12,
+      "Excluded from scheduling by Spark status · Missing title · Missing room · Missing host · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      13,
+      "Competing notice · #19"
+    ],
+    [
+      14,
+      "Possible revision · #15 · Competing notice · #20"
+    ],
+    [
+      15,
+      "Missing title · Missing host · Supply a valid date · Check start and end · Possible revision · #14 · Record a verification note"
+    ],
+    [
+      16,
+      "Excluded from scheduling by Spark status · Missing title · Missing room · Missing host · Supply a valid date · Check start and end · Record a verification note"
+    ],
+    [
+      18,
+      "Possible revision · #19"
+    ],
+    [
+      19,
+      "Check start and end · Competing notice · #13 · Possible revision · #18 · Record a verification note"
+    ],
+    [
+      20,
+      "Check start and end · Competing notice · #14 · Record a verification note"
+    ],
+    [
+      21,
+      "Check start and end"
+    ],
+    [
+      22,
+      "Missing host · Check start and end · Record a verification note"
+    ]
+  ],
+  "links": {
+    "1": [
+      5
+    ],
+    "2": [
+      6,
+      6
+    ],
+    "3": [],
+    "4": [],
+    "5": [
+      1
+    ],
+    "6": [
+      2,
+      2,
+      7
+    ],
+    "7": [
+      6
+    ],
+    "8": [],
+    "9": [],
+    "10": [],
+    "11": [],
+    "12": [],
+    "13": [
+      19
+    ],
+    "14": [
+      15,
+      20
+    ],
+    "15": [
+      14
+    ],
+    "16": [],
+    "17": [],
+    "18": [
+      19
+    ],
+    "19": [
+      13,
+      18
+    ],
+    "20": [
+      14
+    ],
+    "21": [],
+    "22": [],
+    "23": [],
+    "24": []
+  },
+  "approved": []
+}

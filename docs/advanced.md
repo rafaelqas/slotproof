@@ -4,9 +4,9 @@ A visitor needs to know what to pack. “Papel fornecido. Traga lápis.” conta
 
 [Full paired tables](../trials/advanced/scores.md) · [Reproduction](reproduce.md) · [External grading contract](external.md)
 
-## Decision
+## Development decision
 
-Advance the adaptive desk to independent evaluation. Retain 2.1 as the fallback pending results on unseen inputs. Nothing here predicts a competition result. The controlled live run found one heading mismatch in the contrast panel. It kept “Oficina de Tecelagem” where the key asked for “Tecelagem”. We kept the label and the error. A blanket prefix removal could damage genuine names such as “Oficina de Papel” in the historical sample.
+These development results led to a freeze of the adaptive desk. The [subsequent independent evaluation](independent.md) used a new bulletin and supported release of 3.0. The controlled live run found one heading mismatch in the contrast panel. It kept “Oficina de Tecelagem” where the key asked for “Tecelagem”. We kept the label and the error. A blanket prefix removal could damage genuine names such as “Oficina de Papel” in the historical sample.
 
 | Development panel | 2.1 complete | Adaptive complete | Initial holds | Exact ICS events / intended | Batch seconds |
 |---|---:|---:|---:|---:|---:|
@@ -43,7 +43,7 @@ In a **separate** comparison with five labels, 27/33 older notices were correct 
 
 ## How to interpret the comparisons
 
-The [plan and examples](../lab/advanced.md) were recorded before running the new contrast panel. The 18 cases were written to expose failure modes, then inspected during development. The 28 formerly reserved examples and the earlier 33 historical notices are also development data. No external test has been scored. The 18 and 28 panels have eight labels, the older 33 have five. Do not combine their denominators.
+The [plan and examples](../lab/advanced.md) were recorded before running the new contrast panel. The 18 cases were written to expose failure modes, then inspected during development. The 28 formerly reserved examples and the earlier 33 historical notices are also development data. The subsequent blind test is reported separately. The 18 and 28 panels have eight labels, the older 33 have five. Do not combine their denominators.
 
 The comparison uses XHToken/Spark-X2.6-1.7B-GGUF at 547ea7e236a6021ff027eab8e393f1bc38b6de81, Q4_K_M, llama.cpp b13704 CPU, Xeon E5-2690 v2, eight threads, one slot, 4096 context, no GPU, seed 17, temperature zero and thinking disabled. All measured predictions came from real local requests. Run folders contain input, trace, server log, both Harness receipts and delivered files. The script verifies input bytes, runtime controls, initial prompt, schema, raw labels, executor and asset digests. V1, V2 and 2.1 ran fresh on the 18 examples. On the 28 examples we used the previously measured matched baselines and fresh experimental runs. Their archived results are for comparison only. No prediction is fed back as an inference response.
 

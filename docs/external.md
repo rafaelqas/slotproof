@@ -1,5 +1,7 @@
 # Independent evaluation handoff
 
+This is the original prospective protocol. See [completed evaluation](independent.md) and [evidence](external-evidence.md) for the actual commitments, the missing external advance record of the wrapper hash and the historical 2.1 adapter.
+
 This is a two-party protocol. The evaluator holds the labels and publication of a new test remains a separate decision. The application never imports a scorer. The operator must not receive the key or calendar before prediction. Keep those on the evaluator's computer. A separate checkout alone is not an access-control boundary.
 
 ## Before sharing any inputs
