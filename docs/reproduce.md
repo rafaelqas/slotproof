@@ -1,6 +1,23 @@
 # Reproduce and audit
 
-The V1 evidence remains in evidence/. The new product demo and comparisons live under trials/. The branch harness-engineering preserves the original main branch. Use the review bundle for historical comparisons, or obtain the full Git history. Version numbers in the tables refer to the source snapshots, not to a service running on another machine.
+The current product is on advanced-harness. The previous release stays on harness-engineering at 8d59d6a, also tagged slotproof-v2.1-candidate. The V1 evidence remains in evidence/. The [latest measurements](../trials/advanced/scores.md) use a [frozen host](../lab/frozen.json). The [external handoff](external.md) keeps answers with the evaluator.
+
+## Run the current product and development study
+
+For the tour, extract the ZIP and open index.html in Chrome or Edge. For new inference, follow [installation](../README.md) in the extracted directory. For historical runs use the bundle instead, with `git clone SlotProof-v3.bundle SlotProof` and `Set-Location SlotProof` before installation. The scripts require Windows x64, PowerShell 7, Git, Node.js 24.17, uv, curl.exe and Chrome. For Edge set `$env:BROWSER_CHANNEL='msedge'`. Use the same CPU runtime and Python 3.12.10 to compare with the archived matched runs. The stage command needs a local NTFS volume, junctions and a hard link to the verified model.
+
+```powershell
+node run.mjs examples/studio.txt runs/tour/studio
+node tools/walkthrough.mjs runs/tour
+node lab/journal.mjs runs/tour
+.venv/Scripts/python -X utf8 tools/verify.py runs/tour
+# Optional full development replication in a fresh directory
+./lab/reproduce.ps1 -Name independentcopy
+```
+
+The full script stages snapshots from Git. It runs each model host as a separate process, reads the calendar downloads in a separate Python process and writes new tables under runs/independentcopy. The 28-message historical baselines are checked from the shipped receipts. For fresh historical 28-message predictions use b3433f0, 70c8df3 and 8d59d6a as in the earlier protocols below. The script rejects changes to the paired hardware and runtime controls. The demo driver checks an observed outcome. It never supplies a missing answer if the local run differs.
+
+For a complete rollback use `git worktree add --detach ../SlotProof21 slotproof-v2.1-candidate` in the bundle clone. The remaining 2.0 and 2.1 instructions below describe the respective archived versions. Run them in those checkouts with their original scripts, which expect those versions' UI and receipts.
 
 ## Inspect recorded files without new inference
 
@@ -71,7 +88,7 @@ node lab/calendar.mjs sealed runs/check choice single
 
 With setup complete, use `npm run test:journal` for a quick offline browser regression on the shipped examples. The archived desk intentionally fails both journal scenarios. The reproduction test expects those failures. The corrected desk must preserve other approvals, reject an inconsistent import and restore the saved journal. The verification script expects the same raw decisions on this hardware and fails explicitly if they differ. To inspect the release bundle from the new clone, run `.venv/Scripts/python -X utf8 tools/bundle.py ../SlotProof-v2.1.bundle`. It tests a default clone in a temporary directory.
 
-## Run the product demo
+## Archived 2.1 demo
 
 ```powershell
 node run.mjs examples/studio.txt runs/tour/studio

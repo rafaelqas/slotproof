@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'">
 <title>SlotProof · A workshop moved</title>
 <style>
 *{box-sizing:border-box}
@@ -23,41 +23,73 @@ section{padding-bottom:45px}
 small{font:600 14px Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
 footer{border-top:1px solid #bdcdbe}
 @media print{section{break-inside:avoid}header{color:black}nav{display:none}}
+.fieldnotes{padding-top:20px;border-bottom:1px solid #bdcdbe;margin-bottom:44px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{cursor:pointer;border:1px solid #77968b;border-radius:6px;padding:10px 14px;background:none;font:600 15px "Segoe UI",sans-serif;color:#12342e}
+button[aria-pressed=true]{background:#12342e;color:#e1ff8a}
+button:focus-visible{outline:3px solid #bf6021}
+article h3{margin-bottom:0;font:normal 30px Georgia,serif}
+article p{margin-top:8px}
+@media print{.tabs{display:none}article[hidden]{display:block}}
 </style>
 </head>
 <body>
 <header>
 <strong>SlotProof</strong> &nbsp; / &nbsp; HER Hack-Astron #10
 <h1>Which Paper Fold belongs<br>on Saturday’s calendar?</h1>
-<p>Jo appears on two announcements for the same class. A volunteer needs the current room, the right time and a printable schedule. Follow the real local run below, then try the review yourself.</p>
-<nav><a href="trials/maintenance/studio/review.html">Open review desk →</a>
-<a href="trials/maintenance/studio/source.txt">Read the notices</a>
-<a href="trials/maintenance/exports/workshops.ics" download>Download checked ICS</a></nav>
+<p>Jo appears on two announcements for the same class. A volunteer needs the current room, the right time and a printable schedule. Explore three common questions and the six-step local run below, then try the review yourself.</p>
+<nav><a href="trials/advanced/tour/studio/review.html">Open review desk →</a>
+<a href="trials/advanced/tour/studio/source.txt">Read the notices</a>
+<a href="trials/advanced/tour/exports/workshops.ics" download>Download checked ICS</a></nav>
 </header>
 <main>
+<section class="fieldnotes">
+<small>Try a different bulletin · English and Portuguese</small>
+<h2>What goes in the reminder?</h2>
+<p>Click a question to inspect a real reading. The highlighted answers are suggestions. Only a coordinator can approve a session.</p>
+<div class="tabs" role="group" aria-label="Choose a notice">
+<button data-key="materials" aria-pressed="true">What should I bring?</button>
+<button data-key="time" aria-pressed="false">Which time is current?</button>
+<button data-key="room" aria-pressed="false">Where did it move?</button>
+</div>
+<article id="materials"><h3>Bring pencils. The paper is provided.</h3><p>“Papel fornecido. Traga lápis.” The first reading put the supplied paper on the packing list. A focused question asks Spark what the visitor must bring. <a href="trials/advanced/contrast/adaptive/review.html">Inspect notice 8</a>.</p>
+<img src="trials/advanced/tour/images/materials.png" alt="The materials field changes from Papel fornecido to lápis."></article>
+<article id="time"><h3>Basketry starts at 11:00.</h3><p>The correction lists the new time before the old one. Spark chooses one whole interval so a start and end from different versions cannot be spliced together. The coordinator must still verify the change. <a href="trials/advanced/contrast/adaptive/review.html">Inspect notice 3</a>.</p>
+<img src="trials/advanced/tour/images/time.png" alt="Two time ranges from the same notice and the selected new time."></article>
+<article id="room"><h3>Two rooms, one destination.</h3><p>Both Sala 7 and Sala Coral occur in the update. The desk shows the first answer and the proposed revision together. <a href="trials/advanced/sealed/adaptive/review.html">Inspect notice 24</a>.</p>
+<img src="trials/advanced/tour/images/room.png" alt="Reviewing the original and proposed room for Encadernação."></article>
+</section>
 <section><small>01 &nbsp; Local inference</small><h2>A second look at the room</h2>
-<p>The official 1.7B model recognized a change but missed the room. Asked to choose between a source quotation and a blank answer, the same model selected Studio B. The panel reads the <a href="trials/maintenance/studio/trace.json">actual response</a> and <a href="trials/maintenance/studio/run.json">Harness receipts</a> on this Windows CPU run.</p>
-<img src="trials/maintenance/images/01-inference.png" alt="Spark returns a change with a blank room despite the mention of Studio B."></section>
+<p>The official 1.7B model recognized a change but missed the room. Asked to choose between a source quotation and a blank answer, the same model selected Studio B. The panel reads the <a href="trials/advanced/tour/studio/trace.json">actual response</a> and <a href="trials/advanced/tour/studio/run.json">Harness receipts</a> on this Windows CPU run.</p>
+<img src="trials/advanced/tour/images/01-inference.png" alt="Spark returns a change with a blank room despite the mention of Studio B."></section>
 <section><small>02 &nbsp; Initial review</small><h2>Twenty minutes in the same room</h2>
 <p>Ink Lab runs until 10:00. The first Paper Fold poster starts at 09:40. Neither session is approved.</p>
-<img src="trials/maintenance/images/02-conflict.png" alt="Room overlap with notice 2."></section>
+<img src="trials/advanced/tour/images/02-conflict.png" alt="Room overlap with notice 2."></section>
 <section><small>03 &nbsp; Source check</small><h2>Read the update before approving</h2>
 <p>Compare notice 3 with the earlier version. Both model answers and the source are available before a decision.</p>
-<img src="trials/maintenance/images/03-recovery.png" alt="Spark response and original source side by side in the review process."></section>
+<img src="trials/advanced/tour/images/03-recovery.png" alt="Spark response and original source side by side in the review process."></section>
 <section><small>04 &nbsp; Scripted operator</small><h2>Confirm the move without retyping</h2>
-<p>The automated example excludes the superseded notice and confirms the recovered Studio B without editing any fields. A coordinator performs these actions in live use. The <a href="trials/maintenance/exports/decisions.json">saved review</a> preserves the original fields. Book Arts still needs an end time. Editing or resetting a pending notice can revoke an approval if a conflict appears.</p>
-<img src="trials/maintenance/images/04-confirmation.png" alt="A corrected room with a note citing the source line."></section>
+<p>The automated example excludes the superseded notice and confirms the recovered Studio B without editing any fields. A coordinator performs these actions in live use. The <a href="trials/advanced/tour/exports/decisions.json">saved review</a> preserves the original fields. Book Arts still needs an end time. Editing or resetting a pending notice can revoke an approval if a conflict appears.</p>
+<img src="trials/advanced/tour/images/04-confirmation.png" alt="A corrected room with a note citing the source line."></section>
 <section><small>05 &nbsp; Delivery</small><h2>Three workshops for the door</h2>
-<p>Only approved sessions appear in the printable programme, <a href="trials/maintenance/exports/approved.csv">approved CSV</a> and <a href="trials/maintenance/exports/workshops.ics" download>calendar</a>. The times are local to the venue.</p>
-<img src="trials/maintenance/images/05-programme.png" alt="Ink Lab, Paper Fold and Screen Print on the printable programme."></section>
+<p>Only approved sessions appear in the printable programme, <a href="trials/advanced/tour/exports/approved.csv">approved CSV</a> and <a href="trials/advanced/tour/exports/workshops.ics" download>calendar</a>. The times are local to the venue.</p>
+<img src="trials/advanced/tour/images/05-programme.png" alt="Ink Lab, Paper Fold and Screen Print on the printable programme."></section>
 <section><small>06 &nbsp; Verification</small><h2>What survived the export?</h2>
-<p>A separate Python parser reopens the downloaded calendar. The <a href="trials/maintenance/exports/verification.txt">check</a> includes the correct time, room, instructor and materials for all three events.</p>
-<img src="trials/maintenance/images/06-verification.png" alt="Independent reader passes three events with no extras."></section>
-<section><small>English and Portuguese · reserved test</small><h2>19 of 28 notices correct before review</h2>
-<p>The original desk got 12 right. Six extra Spark requests and source checks improved the result in both languages. Some errors still look convincing. Open <a href="trials/maintenance/choice/review.html">notice 24 in the new desk</a> and compare Sala 7 with the new venue, Sala Coral. The desk now asks for verification. The suggested room is still wrong. <a href="trials/sealed/scores.md">See all scores</a>.</p></section>
-<section><small>Portuguese stress test</small><h2>Foto is short for Fotografia</h2>
-<p>Open notice 6 in the <a href="evidence/before/oficinas/review.html">earlier version</a>, then in the <a href="trials/maintenance/oficinas/review.html">revised version</a>. The old name inside notice 7 now triggers review even when the two titles differ. Notice 7 also carries a Portuguese change warning. The first readings matched across the four runs.</p>
-<img src="trials/maintenance/images/alias-after.png" alt="A possible revision links Fotografia to Foto."></section>
+<p>A separate Python parser reopens the downloaded calendar. The <a href="trials/advanced/tour/exports/verification.txt">check</a> includes the correct time, room, instructor and materials for all three events.</p>
+<img src="trials/advanced/tour/images/06-verification.png" alt="Independent reader passes three events with no extras."></section>
+<section><small>Explore the evidence</small><h2>Check the original before approving</h2>
+<p>Open the <a href="trials/advanced/tour/oficinas/review.html">Portuguese bulletin</a> and compare notices 6 and 7. Does “Foto” refer to “Fotografia”? SlotProof surfaces both sources and leaves that decision to you. The <a href="trials/advanced/scores.md">development tables</a> report errors, omissions and export checks separately.</p></section>
 </main>
-<footer>Original synthetic scenarios. See README.md for installation and docs/measurement.md for methodology and limitations. No calendar account was accessed.</footer>
+<script>
+const buttons=document.querySelectorAll('.tabs button')
+function show(active){
+  for(const button of buttons){
+    button.setAttribute('aria-pressed',String(button===active))
+    document.getElementById(button.dataset.key).hidden=button!==active
+  }
+}
+for(const button of buttons) button.onclick=()=>show(button)
+show(buttons[0])
+</script>
+<footer>Original synthetic scenarios. See README.md for installation and docs/advanced.md for methodology and limitations. No calendar account was accessed.</footer>
 </body></html>
