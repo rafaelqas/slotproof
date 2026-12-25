@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 from skill.workshop import questions, evidence, task, refine
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'lab'))
-from blind import validate_key, input_digest, write
+from blind import validate_key, input_digest, write, grade, OUTPUTS, ROOT, hashes
 from assessment import changes
 
 
@@ -64,6 +64,26 @@ class Semantics(unittest.TestCase):
 
 
 class ReviewProtocol(unittest.TestCase):
+    def test_grade_rejects_mismatched_commitments_and_changed_predictions(self):
+        from shutil import copyfile
+        source=ROOT/'trials/advanced/contrast/adaptive'
+        answers=ROOT/'lab/contrast'
+        with TemporaryDirectory() as tmp:
+            base=Path(tmp)
+            for name in (*OUTPUTS,'prediction-lock.json'):
+                copyfile(source/name,base/name)
+            digest=hashes(base,['prediction-lock.json'])['prediction-lock.json']
+            key=hashes(answers,['lock.json'])['lock.json']
+            with self.assertRaisesRegex(ValueError,'prediction lock'):
+                grade(base,answers,'bad',key)
+            with self.assertRaisesRegex(ValueError,'key commitment'):
+                grade(base,answers,digest,'bad')
+            with (base/'agenda.json').open('a') as f:
+                f.write(' ')
+            with self.assertRaisesRegex(ValueError,'Changed predictions'):
+                grade(base,answers,digest,key)
+            self.assertFalse((base/'assessment.json').exists())
+
     def test_bad_label_count_and_duplicate_slate(self):
         row=dict(language='pt',labels=['confirmed']+['']*7)
         valid=dict(id=1,fields=['']*6)

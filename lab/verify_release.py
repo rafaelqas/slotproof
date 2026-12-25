@@ -11,6 +11,7 @@ from check import check
 from readback import audit
 from field_report import table
 from integrity import report
+from study import study
 
 root=Path(__file__).resolve().parents[1]
 for file in (root/'trials').rglob('run.json'):
@@ -61,12 +62,15 @@ first=check_output([executable,'-X','utf8',str(root/'tools/evaluate.py'),str(mai
 ensure(json.loads(first)==read(maintenance/'first-pass.json'),'Five-run first-pass drift')
 ensure(json.loads(json.dumps(report(maintenance)))==read(maintenance/'integrity.json'),
        'Maintenance report drift')
-print('Verified current UI, skill hashes, replication, live control and delivery comparison')
+print('Verified 2.1 UI, skill hashes, replication, live control and delivery comparison')
 check_call([executable,'-X','utf8',str(root/'tools'/'verify.py'),str(maintenance)])
 check_call([executable,'-X','utf8',str(root/'tools'/'verify.py'),str(root/'trials'/'demo')])
 check_call([executable,'-X','utf8',str(root/'tools'/'verify.py'),str(root/'evidence')])
-for md in [root/'README.md',*(root/'docs').glob('*.md'),root/'trials/sealed/scores.md']:
+advanced=root/'trials'/'advanced'
+study(advanced)
+check_call([executable,'-X','utf8',str(root/'tools'/'verify.py'),str(advanced/'tour')])
+for md in [root/'README.md',*(root/'docs').glob('*.md'),root/'trials/sealed/scores.md',advanced/'scores.md']:
     for href in re.findall(r'\]\(([^)]+)\)',md.read_text(encoding='utf8')):
         if '://' not in href:
             ensure((md.parent/href.split('#')[0]).exists(),f'Broken link {href} in {md.name}')
-print('OK: paired results, frozen bank, all three demo revisions and local document links')
+print('OK: paired results, frozen host, historical evidence, four demo revisions and local document links')
